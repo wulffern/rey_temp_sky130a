@@ -1,6 +1,6 @@
 # REY_TEMP plan
 
-Status 2026-12-31: schematics drawn and simulated. Four blocks have a layout,
+Status 2026-12-31: schematics drawn and simulated. Six blocks have a layout,
 clean in DRC, LVS and antenna. The rows are 32 um:
 
 | Block | um | What |
@@ -9,6 +9,8 @@ clean in DRC, LVS and antenna. The rows are 32 um:
 | `REYTEMP_OTA` | 80 x 32 | The chopped amplifier, with 8 of the capacitors. The input pair is a `DiffPair` in the middle |
 | `REYTEMP_BIP` | 24 x 24 | Q1 in the middle of the eight of Q2, `REYTEMP_PNP` on the 8 um grid |
 | `REYTEMP_MIR` | 40 x 32 | The pmos of `REYTEMP_BIAS`: mirror, cascodes, start-up. A block of the layout only |
+| `REYTEMP_RES` | 64 x 32 | The resistors of `REYTEMP_BIAS`, with 32 capacitors above. A block of the layout only |
+| `REYTEMP_SWP` | 8 x 32 | The nmos of `REYTEMP_BIAS`: SWAP, SEL_REF, start-up. A block of the layout only |
 
 The rest has no layout yet, `REY_TEMP.mag` and the Tiny Tapeout `.mag` are the
 empty template.
@@ -74,18 +76,16 @@ tile.
 
 Layout first, few simulations until it is done.
 
-1. **The rest of `REYTEMP_BIAS`**, one row, about 144 um of the 161. The sidecar has
-   only `REYTEMP_MIR` in it so far, so its `.mag` is not in the repository:
-
-   | What | um |
-   |:--|--:|
-   | `REYTEMP_MIR`, done | 40 |
-   | 7 nmos in one column | 8 |
-   | Tap cells between them, with 3 or 4 capacitors above | 8 |
-   | 26 resistors in four columns of seven, with up to 32 capacitors above | 64 |
-   | `REYTEMP_BIP`, with 3 capacitors in the 8 um above it | 24 |
-
-   All 35 capacitors fit. The nmos and the tap cells come next.
+1. **Join `REYTEMP_BIAS`.** Its blocks are done, and stand beside each other in
+   `REYTEMP_BIAS.py` without wires, so its `.mag` is not in the repository. One row
+   is 144 um: `REYTEMP_BIP` 24, `REYTEMP_RES` 64, `REYTEMP_SWP` 8, tap cells 8 and
+   `REYTEMP_MIR` 40. Left to do:
+   - The tap cells between nmos and pmos, with the 3 capacitors `xc_lpb` above them or
+     above the bipolars.
+   - `REYTEMP_OTA` in the row above, and a channel between the rows. The oscillator
+     stands beside the amplifier at the top level. M2 is free in the capacitor
+     columns of the amplifier, for VR1, VC, LPO, VCP and VTAIL.
+   - The two supply bars.
 2. **Layout of `REYTEMP_SD`**, flip-flops as far from the timing capacitors as the
    tile allows, then the top. The oscillator and the amplifier are one row,
    `REYTEMP_BIAS` the second, and the third is free for the logic.
@@ -118,6 +118,12 @@ The README still has the numbers from before that.
 - One sample showed -60 C, since cicsim deleted its raw file for 85 C: it cleans
   up `_8*` before sample 8. The raw files are now named `_T85`. That has not been
   run yet.
+
+## Decided about the layout of the transistors
+
+- **The source pin stays on the lower source.** In the middle of the bar up the side
+  it is at the height of the drain. That is simpler for a cascode beside its mirror,
+  but a pair and the switches need two heights for their wires.
 
 ## Open
 

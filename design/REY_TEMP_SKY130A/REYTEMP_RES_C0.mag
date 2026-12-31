@@ -1,0 +1,30 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 6400
+<< metal4 >>
+rect 80 4800 1520 4900
+<< metal3 >>
+rect 80 0 1520 100
+use REYATR_CAPX1 xc_lpa<0> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 1600
+use REYATR_CAPX1 xc_lpa<1> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 1600
+box 0 1600 1600 3200
+use REYATR_CAPX1 xc_lpa<2> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 3200
+box 0 3200 1600 4800
+use REYATR_CAPX1 xc_lpa<3> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 4800
+box 0 4800 1600 6400
+<< labels >>
+flabel metal4 s 80 4800 1520 4900 0 FreeSans 400 0 0 0 LPI
+port 1 nsew signal bidirectional
+flabel metal3 s 80 0 1520 100 0 FreeSans 400 0 0 0 VDD_1V8
+port 2 nsew power bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 6400
+<< end >>

@@ -198,6 +198,8 @@ def bias():
          VB2="VB2", VSS=VSS)
     string(s, "xr_one", x + 520, y + 430, "VR1", "VD2", "RA", NR1)
     string(s, "xr_two", x + 520, y + 560, "VD2", "RB0", "RB", NR2)
+    s.inst(A + "RES_36C2F0.sym", bus("xr_dum", 2), x + 520, y + 690, B=VSS,
+           P=VSS, N=VSS)
     nch(s, "4C5F0", "xn_su0", x + 900, y + 430, "VR1", "VR1", "VD2")
     x = -200
     s.text("Amplifier", x - 60, y - 150)
@@ -229,7 +231,9 @@ def bias():
         pch(s, "4C5F0", f"xfill_{c}_0", x + 1760 + 240*i, y + 250, VDD, VDD, VDD)
     pch(s, "4C5F0", "xfill_start", x + 2240, y + 250, VDD, VDD, VDD, 3)
     s.text("Compensation", x - 60, y + 400)
-    cap(s, "xc_lpi", x + 40, y + 540, VDD, "LPI", NC_LPI)
+    #- the first ones are above the resistors
+    cap(s, "xc_lpa", x + 40, y + 540, VDD, "LPI", 8)
+    cap(s, "xc_lpb", x + 40, y + 700, VDD, "LPI", NC_LPI - 8)
     cap(s, "xc_vdt", x + 300, y + 540, VSS, "VD2", NC_VD2)
     return s
 

@@ -1,0 +1,113 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 6400
+<< locali >>
+rect 1054 3192 1118 3360
+rect 1054 4792 1118 4960
+rect 1088 4050 1298 4110
+rect 1234 3992 1298 4160
+rect 1234 5592 1298 5760
+rect 1058 5650 1268 5710
+rect 744 3166 912 3230
+rect 744 5566 912 5630
+rect 932 3960 992 4840
+rect 544 4440 604 5320
+rect 544 2840 604 3720
+rect 896 2370 1022 2430
+rect 962 2400 1022 2910
+rect 674 2850 992 2910
+rect 0 1240 736 1320
+rect 0 440 736 520
+rect 672 3160 992 3240
+rect 672 3960 992 4040
+rect 544 4440 864 4520
+rect 416 760 1312 840
+rect 1376 840 1440 920
+rect 1376 1640 1440 1720
+rect 1056 4040 1120 4120
+rect 1056 3240 1120 3320
+rect 416 1560 1312 1640
+rect 480 2040 928 2120
+rect 608 2360 1184 2440
+rect -96 760 96 840
+<< viali >>
+rect 1060 3204 1112 3256
+rect 1060 3296 1112 3348
+rect 1060 4804 1112 4856
+rect 1060 4896 1112 4948
+rect 1240 4004 1292 4056
+rect 1240 4096 1292 4148
+rect 1240 5604 1292 5656
+rect 1240 5696 1292 5748
+rect 756 3172 808 3224
+rect 848 3172 900 3224
+rect 756 5572 808 5624
+rect 848 5572 900 5624
+<< metal1 >>
+rect 1054 3192 1122 3368
+rect 1058 3280 1118 4910
+rect 1054 4792 1122 4968
+rect 1234 3992 1302 4168
+rect 1238 4080 1298 5710
+rect 1234 5592 1302 5768
+rect 744 3166 920 3234
+rect 802 3200 862 5630
+rect 744 5566 920 5634
+use REYATR_NCH_11C5F0 xn_sel2 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 400
+box 0 400 1600 1200
+use REYATR_NCH_11C5F0 xn_sel1 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 1200
+box 0 1200 1600 2000
+use REYATR_NCH_4C5F0D xn_su0 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 2000
+box 0 2000 1600 2800
+use REYATR_LVT_NCH_2C5F0 xn_swp0 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 2800
+box 0 2800 1600 3600
+use REYATR_LVT_NCH_2C5F0 xn_swp3 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 3600
+box 0 3600 1600 4400
+use REYATR_LVT_NCH_2C5F0 xn_swp1 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 4400
+box 0 4400 1600 5200
+use REYATR_LVT_NCH_2C5F0 xn_swp2 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 5200
+box 0 5200 1600 6000
+use REYATR_NCH_11CTAPBOTS xstack_col_bot ../REY_ATR_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 400
+use REYATR_NCH_11CTAPTOPS xstack_col_top ../REY_ATR_SKY130A
+transform 1 0 0 0 1 6000
+box 0 6000 1600 6400
+<< labels >>
+flabel locali s 672 3160 992 3240 0 FreeSans 400 0 0 0 I0
+port 1 nsew signal bidirectional
+flabel locali s 672 3960 992 4040 0 FreeSans 400 0 0 0 I1
+port 2 nsew signal bidirectional
+flabel locali s 544 4440 864 4520 0 FreeSans 400 0 0 0 IT
+port 3 nsew signal bidirectional
+flabel locali s 416 760 1312 840 0 FreeSans 400 0 0 0 RB0
+port 4 nsew signal bidirectional
+flabel locali s 1376 840 1440 920 0 FreeSans 400 0 0 0 SEL
+port 5 nsew signal bidirectional
+flabel locali s 1376 1640 1440 1720 0 FreeSans 400 0 0 0 SEL_N
+port 6 nsew signal bidirectional
+flabel locali s 1056 4040 1120 4120 0 FreeSans 400 0 0 0 SWAP
+port 7 nsew signal bidirectional
+flabel locali s 1056 3240 1120 3320 0 FreeSans 400 0 0 0 SWAP_N
+port 8 nsew signal bidirectional
+flabel locali s 416 1560 1312 1640 0 FreeSans 400 0 0 0 VB2
+port 9 nsew signal bidirectional
+flabel locali s 480 2040 928 2120 0 FreeSans 400 0 0 0 VD2
+port 10 nsew signal bidirectional
+flabel locali s 608 2360 1184 2440 0 FreeSans 400 0 0 0 VR1
+port 11 nsew signal bidirectional
+flabel locali s -96 760 96 840 0 FreeSans 400 0 0 0 VSS
+port 12 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 6400
+<< end >>

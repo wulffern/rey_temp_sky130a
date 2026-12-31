@@ -1,0 +1,50 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1792 6400
+<< locali >>
+rect 768 3160 1088 3240
+rect 768 3960 1088 4040
+rect 640 4440 960 4520
+rect 512 760 1408 840
+rect 1472 840 1536 920
+rect 1472 1640 1536 1720
+rect 1152 4040 1216 4120
+rect 1152 3240 1216 3320
+rect 512 1560 1408 1640
+rect 576 2040 1024 2120
+rect 704 2360 1280 2440
+rect 0 760 192 840
+use REYTEMP_SWP_COL xcol 
+transform 1 0 96 0 1 0
+box 96 0 1792 6400
+<< labels >>
+flabel locali s 768 3160 1088 3240 0 FreeSans 400 0 0 0 I0
+port 1 nsew signal bidirectional
+flabel locali s 768 3960 1088 4040 0 FreeSans 400 0 0 0 I1
+port 2 nsew signal bidirectional
+flabel locali s 640 4440 960 4520 0 FreeSans 400 0 0 0 IT
+port 3 nsew signal bidirectional
+flabel locali s 512 760 1408 840 0 FreeSans 400 0 0 0 RB0
+port 4 nsew signal bidirectional
+flabel locali s 1472 840 1536 920 0 FreeSans 400 0 0 0 SEL
+port 5 nsew signal bidirectional
+flabel locali s 1472 1640 1536 1720 0 FreeSans 400 0 0 0 SEL_N
+port 6 nsew signal bidirectional
+flabel locali s 1152 4040 1216 4120 0 FreeSans 400 0 0 0 SWAP
+port 7 nsew signal bidirectional
+flabel locali s 1152 3240 1216 3320 0 FreeSans 400 0 0 0 SWAP_N
+port 8 nsew signal bidirectional
+flabel locali s 512 1560 1408 1640 0 FreeSans 400 0 0 0 VB2
+port 9 nsew signal bidirectional
+flabel locali s 576 2040 1024 2120 0 FreeSans 400 0 0 0 VD2
+port 10 nsew signal bidirectional
+flabel locali s 704 2360 1280 2440 0 FreeSans 400 0 0 0 VR1
+port 11 nsew signal bidirectional
+flabel locali s 0 760 192 840 0 FreeSans 400 0 0 0 VSS
+port 12 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1792 6400
+<< end >>
