@@ -188,10 +188,15 @@ C {devices/lab_pin.sym} 460 -10 3 0 {name=l125 sig_type=std_logic lab=LPI}
 C {REY_ATR_SKY130A/REYATR_CAPX1.sym} 460 140 0 0 {name=xc_lpb[2:0]}
 C {devices/lab_pin.sym} 460 80 1 0 {name=l126 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} 460 150 3 0 {name=l127 sig_type=std_logic lab=LPI}
-C {REY_TR_SKY130A/REYTR_TAPCELLB_CV.sym} 1020 140 0 0 {name=xtap_c[16:0]}
+C {REY_TR_SKY130A/REYTR_TAPCELLB_CV.sym} 1020 140 0 0 {name=xtap_c[15:0]}
 C {devices/lab_pin.sym} 1020 120 1 0 {name=l128 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} 1020 160 3 0 {name=l129 sig_type=std_logic lab=VSS}
+C {REY_TEMP_SKY130A/REYTEMP_TAPPD.sym} 1280 140 0 0 {name=xtap_vsu}
+C {devices/lab_pin.sym} 1130 70 0 0 {name=l130 sig_type=std_logic lab=VSU}
+C {devices/lab_pin.sym} 1130 90 0 0 {name=l131 sig_type=std_logic lab=PWRUP_N_1V8}
+C {devices/lab_pin.sym} 1130 110 0 0 {name=l132 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 1130 130 0 0 {name=l133 sig_type=std_logic lab=VSS}
 C {REY_ATR_SKY130A/REYATR_CAPX1.sym} 720 -20 0 0 {name=xc_vdt[23:0]}
-C {devices/lab_pin.sym} 720 -80 1 0 {name=l130 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} 720 -10 3 0 {name=l131 sig_type=std_logic lab=VD2}
-P 4 5 -1540 -860 2820 -860 2820 250 -1540 250 -1540 -860 {dash=4}
+C {devices/lab_pin.sym} 720 -80 1 0 {name=l134 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 720 -10 3 0 {name=l135 sig_type=std_logic lab=VD2}
+P 4 5 -1540 -860 2820 -860 2820 270 -1540 270 -1540 -860 {dash=4}

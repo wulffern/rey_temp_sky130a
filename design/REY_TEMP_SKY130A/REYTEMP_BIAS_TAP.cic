@@ -483,6 +483,77 @@
             "class": "cIcCore::Cell",
             "x1": 0,
             "y1": 0,
+            "x2": 8800,
+            "y2": 8800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M2M3_2x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 8800,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 600,
+                    "x2": 3400,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 5400,
+                    "x2": 3400,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 600,
+                    "x2": 8200,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 5400,
+                    "x2": 8200,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 8800,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
             "x2": 4800,
             "y2": 9600,
             "layer": "PR",
@@ -576,8 +647,10 @@
                 "class": "",
                 "name": "REYTEMP_BIAS_TAP",
                 "nodes": [
+                    "PWRUP_N_1V8",
                     "VDD_1V8",
-                    "VSS"
+                    "VSS",
+                    "VSU"
                 ],
                 "properties": {},
                 "devices": [],
@@ -672,19 +745,6 @@
                         "groupName": "xtap_c",
                         "deviceName": "subckt",
                         "groupTag": "<15>"
-                    },
-                    {
-                        "class": "",
-                        "name": "xtap_c<16>",
-                        "nodes": [
-                            "VDD_1V8",
-                            "VSS"
-                        ],
-                        "properties": {},
-                        "subcktName": "REYTR_TAPCELLB_CV",
-                        "groupName": "xtap_c",
-                        "deviceName": "subckt",
-                        "groupTag": "<16>"
                     },
                     {
                         "class": "",
@@ -802,6 +862,21 @@
                         "groupName": "xtap_c",
                         "deviceName": "subckt",
                         "groupTag": "<9>"
+                    },
+                    {
+                        "class": "",
+                        "name": "xtap_vsu",
+                        "nodes": [
+                            "VSU",
+                            "PWRUP_N_1V8",
+                            "VDD_1V8",
+                            "VSS"
+                        ],
+                        "properties": {},
+                        "subcktName": "REYTEMP_TAPPD",
+                        "groupName": "xtap_vsu",
+                        "deviceName": "subckt",
+                        "groupTag": null
                     }
                 ]
             },
@@ -910,10 +985,10 @@
                             "y2": 24000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<10>"
+                            "name": "xtap_c<1>"
                         }
                     ],
-                    "instanceName": "xtap_c<10>",
+                    "instanceName": "xtap_c<1>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -967,10 +1042,10 @@
                             "y2": 40000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<11>"
+                            "name": "xtap_c<2>"
                         }
                     ],
-                    "instanceName": "xtap_c<11>",
+                    "instanceName": "xtap_c<2>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1024,10 +1099,10 @@
                             "y2": 56000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<12>"
+                            "name": "xtap_c<3>"
                         }
                     ],
-                    "instanceName": "xtap_c<12>",
+                    "instanceName": "xtap_c<3>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1081,10 +1156,10 @@
                             "y2": 72000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<13>"
+                            "name": "xtap_c<4>"
                         }
                     ],
-                    "instanceName": "xtap_c<13>",
+                    "instanceName": "xtap_c<4>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1138,10 +1213,10 @@
                             "y2": 88000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<14>"
+                            "name": "xtap_c<5>"
                         }
                     ],
-                    "instanceName": "xtap_c<14>",
+                    "instanceName": "xtap_c<5>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1195,10 +1270,10 @@
                             "y2": 104000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<15>"
+                            "name": "xtap_c<6>"
                         }
                     ],
-                    "instanceName": "xtap_c<15>",
+                    "instanceName": "xtap_c<6>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1252,10 +1327,10 @@
                             "y2": 120000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<16>"
+                            "name": "xtap_c<7>"
                         }
                     ],
-                    "instanceName": "xtap_c<16>",
+                    "instanceName": "xtap_c<7>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1309,10 +1384,10 @@
                             "y2": 136000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<1>"
+                            "name": "xtap_c<8>"
                         }
                     ],
-                    "instanceName": "xtap_c<1>",
+                    "instanceName": "xtap_c<8>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1366,10 +1441,10 @@
                             "y2": 152000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<2>"
+                            "name": "xtap_c<9>"
                         }
                     ],
-                    "instanceName": "xtap_c<2>",
+                    "instanceName": "xtap_c<9>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1384,13 +1459,37 @@
                     "y2": 176000,
                     "layer": "PR",
                     "net": "",
-                    "name": "REYTR_TAPCELLB_CV",
+                    "name": "REYTEMP_TAPPD",
                     "has_pr": false,
                     "abstract": false,
                     "physicalOnly": false,
                     "libcell": false,
                     "ckt": {},
                     "children": [
+                        {
+                            "class": "Port",
+                            "x1": 11200,
+                            "y1": 170500,
+                            "x2": 20800,
+                            "y2": 173500,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VSU",
+                            "spicePort": true,
+                            "childName": "D"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 28650,
+                            "y1": 166600,
+                            "x2": 35350,
+                            "y2": 168300,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "PWRUP_N_1V8",
+                            "spicePort": true,
+                            "childName": "G"
+                        },
                         {
                             "class": "Port",
                             "x1": 59200,
@@ -1401,19 +1500,19 @@
                             "net": "",
                             "name": "VDD_1V8",
                             "spicePort": true,
-                            "childName": "AVDD"
+                            "childName": "VDD_1V8"
                         },
                         {
                             "class": "Port",
                             "x1": 11200,
-                            "y1": 170500,
+                            "y1": 162500,
                             "x2": 20800,
-                            "y2": 173500,
+                            "y2": 165500,
                             "layer": "M1",
                             "net": "",
                             "name": "VSS",
                             "spicePort": true,
-                            "childName": "AVSS"
+                            "childName": "VSS"
                         },
                         {
                             "class": "Text",
@@ -1423,13 +1522,13 @@
                             "y2": 168000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<3>"
+                            "name": "xtap_vsu"
                         }
                     ],
-                    "instanceName": "xtap_c<3>",
+                    "instanceName": "xtap_vsu",
                     "angle": "",
-                    "cell": "REYTR_TAPCELLB_CV",
-                    "libpath": "REY_TR_SKY130A",
+                    "cell": "REYTEMP_TAPPD",
+                    "libpath": "REY_TEMP_SKY130A",
                     "xcell": 0,
                     "ycell": 0
                 },
@@ -1480,10 +1579,10 @@
                             "y2": 184000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<4>"
+                            "name": "xtap_c<10>"
                         }
                     ],
-                    "instanceName": "xtap_c<4>",
+                    "instanceName": "xtap_c<10>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1537,10 +1636,10 @@
                             "y2": 200000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<5>"
+                            "name": "xtap_c<11>"
                         }
                     ],
-                    "instanceName": "xtap_c<5>",
+                    "instanceName": "xtap_c<11>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1594,10 +1693,10 @@
                             "y2": 216000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<6>"
+                            "name": "xtap_c<12>"
                         }
                     ],
-                    "instanceName": "xtap_c<6>",
+                    "instanceName": "xtap_c<12>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1651,10 +1750,10 @@
                             "y2": 232000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<7>"
+                            "name": "xtap_c<13>"
                         }
                     ],
-                    "instanceName": "xtap_c<7>",
+                    "instanceName": "xtap_c<13>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1708,10 +1807,10 @@
                             "y2": 248000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<8>"
+                            "name": "xtap_c<14>"
                         }
                     ],
-                    "instanceName": "xtap_c<8>",
+                    "instanceName": "xtap_c<14>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
@@ -1765,15 +1864,26 @@
                             "y2": 264000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xtap_c<9>"
+                            "name": "xtap_c<15>"
                         }
                     ],
-                    "instanceName": "xtap_c<9>",
+                    "instanceName": "xtap_c<15>",
                     "angle": "",
                     "cell": "REYTR_TAPCELLB_CV",
                     "libpath": "REY_TR_SKY130A",
                     "xcell": 0,
                     "ycell": 0
+                },
+                {
+                    "class": "Port",
+                    "x1": 28650,
+                    "y1": 166600,
+                    "x2": 35350,
+                    "y2": 168300,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "PWRUP_N_1V8",
+                    "spicePort": true
                 },
                 {
                     "class": "Port",
@@ -1796,6 +1906,17 @@
                     "net": "",
                     "name": "VSS",
                     "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 11200,
+                    "y1": 170500,
+                    "x2": 20800,
+                    "y2": 173500,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "VSU",
+                    "spicePort": true
                 }
             ],
             "useHalfHeight": false,
@@ -1814,6 +1935,18 @@
                         "net": ""
                     },
                     "ports": [
+                        {
+                            "x1": 28650.0,
+                            "y1": 166600.0,
+                            "x2": 35350.0,
+                            "y2": 168300.0,
+                            "layer": "M1",
+                            "net": "PWRUP_N_1V8",
+                            "name": "PWRUP_N_1V8",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
                         {
                             "x1": 59200.0,
                             "y1": 266500.0,
@@ -1837,6 +1970,18 @@
                             "routeLayer": "M1",
                             "side": "boundary",
                             "spicePort": false
+                        },
+                        {
+                            "x1": 11200.0,
+                            "y1": 170500.0,
+                            "x2": 20800.0,
+                            "y2": 173500.0,
+                            "layer": "M1",
+                            "net": "VSU",
+                            "name": "VSU",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
                         }
                     ],
                     "stacks": [
@@ -1853,6 +1998,18 @@
                                 "net": ""
                             },
                             "ports": [
+                                {
+                                    "x1": 28650.0,
+                                    "y1": 166600.0,
+                                    "x2": 35350.0,
+                                    "y2": 168300.0,
+                                    "layer": "M1",
+                                    "net": "PWRUP_N_1V8",
+                                    "name": "PWRUP_N_1V8",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
                                 {
                                     "x1": 59200.0,
                                     "y1": 266500.0,
@@ -1876,18 +2033,23 @@
                                     "routeLayer": "M1",
                                     "side": "boundary",
                                     "spicePort": false
+                                },
+                                {
+                                    "x1": 11200.0,
+                                    "y1": 170500.0,
+                                    "x2": 20800.0,
+                                    "y2": 173500.0,
+                                    "layer": "M1",
+                                    "net": "VSU",
+                                    "name": "VSU",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
                                 }
                             ],
                             "preserve_order": true,
                             "instances": [
                                 "xtap_c<0>",
-                                "xtap_c<10>",
-                                "xtap_c<11>",
-                                "xtap_c<12>",
-                                "xtap_c<13>",
-                                "xtap_c<14>",
-                                "xtap_c<15>",
-                                "xtap_c<16>",
                                 "xtap_c<1>",
                                 "xtap_c<2>",
                                 "xtap_c<3>",
@@ -1896,7 +2058,14 @@
                                 "xtap_c<6>",
                                 "xtap_c<7>",
                                 "xtap_c<8>",
-                                "xtap_c<9>"
+                                "xtap_c<9>",
+                                "xtap_vsu",
+                                "xtap_c<10>",
+                                "xtap_c<11>",
+                                "xtap_c<12>",
+                                "xtap_c<13>",
+                                "xtap_c<14>",
+                                "xtap_c<15>"
                             ],
                             "tap_instances": [],
                             "route_bundles": []

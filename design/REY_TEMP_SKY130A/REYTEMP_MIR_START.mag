@@ -23,6 +23,7 @@ rect 672 3160 992 3240
 rect 672 3960 1120 4040
 rect -96 5560 96 5640
 rect 416 5560 1312 5640
+rect 544 3640 864 3720
 << viali >>
 rect 628 4452 680 4504
 rect 720 4452 772 4504
@@ -72,6 +73,8 @@ flabel locali s -96 5560 96 5640 0 FreeSans 400 0 0 0 VDD_1V8
 port 5 nsew power bidirectional
 flabel locali s 416 5560 1312 5640 0 FreeSans 400 0 0 0 VDS
 port 6 nsew signal bidirectional
+flabel locali s 544 3640 864 3720 0 FreeSans 400 0 0 0 VSU
+port 7 nsew signal bidirectional
 << properties >>
 string FIXED_BBOX 0 0 1600 6400
 << end >>

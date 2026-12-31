@@ -10,6 +10,7 @@ C {devices/iopin.sym} 0 40 0 0 {name=p2 lab=VB2}
 C {devices/iopin.sym} 0 60 0 0 {name=p3 lab=VC}
 C {devices/iopin.sym} 0 80 0 0 {name=p4 lab=VDD_1V8}
 C {devices/iopin.sym} 0 100 0 0 {name=p5 lab=VDS}
+C {devices/iopin.sym} 0 120 0 0 {name=p6 lab=VSU}
 C {REY_ATR_SKY130A/REYATR_PCH_2C5F0.sym} 400 0 0 0 {name=Xxfill_start_0}
 N 440.0 50.0 440.0 30.0 {lab=VDD_1V8}
 C {devices/lab_pin.sym} 440.0 50.0 3 0 {name=l0 sig_type=std_logic lab=VDD_1V8 }

@@ -130,3 +130,13 @@ class REYTEMP_MIR(SidecarCell):
             inst.moveTo(x, y)
             inst.updateBoundingRect()
         layout.updateBoundingRect()
+
+    def afterRoute(self, layout):
+        """The supply bar, on the guard rings. Not up the last one, where the
+        plates of capacitors come down at the level above."""
+        super().afterRoute(layout)
+        a, b = (layout.getInstanceFromInstanceName(n)
+                for n in ("xcas1", "xsrc1"))
+        col = int(b.x1 - a.x1)
+        layout.addGuardBar("VDD_1V8", "top", [
+            (int(a.x1) + k * col, a.y1, a.y2) for k in range(5)])

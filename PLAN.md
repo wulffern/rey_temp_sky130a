@@ -78,26 +78,31 @@ tile.
 
 Layout first, few simulations until it is done.
 
-1. **The supply bars of the lower row** of `REYTEMP_BIAS`: VSS along the bottom and
-   VDD_1V8 over `REYTEMP_MIR`, as in the amplifier. The supplies are joined, but over
-   the guard rings on locali and two straps to the amplifier.
-2. **Layout of `REYTEMP_SD`**, flip-flops as far from the timing capacitors as the
+1. **Layout of `REYTEMP_SD`**, flip-flops as far from the timing capacitors as the
    tile allows, then the top: `REYTEMP_BIAS` below, the oscillator beside the
    amplifier, and the logic in the third row. IT, IBC and VC go to the oscillator.
-3. DRC, LVS and extraction, then corners and mismatch on the extracted layout.
-4. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
+2. DRC, LVS and extraction, then corners and mismatch on the extracted layout.
+3. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
    put the new numbers in the README.
 
 ## Power down
 
-VIN, VIP and VO1 have an nmos on PWRUP_N_1V8, and the start-up branch is after
-`xp_tail0`. In an operating point at 125 C, VC, VR1, VD2, VTAIL, VS and VO1 are below
-0.1 V. SA, SB and SC, between the mirror and its cascodes, are 0.05 V below the
-supply, and OA and OB are held high through the switches.
+Every gate has a defined voltage when PWRUP_1V8 is low. VIN, VIP and VO1 have an
+nmos on PWRUP_N_1V8, and VSU has one in `REYTEMP_TAPPD`, a tap cell with its nmos in
+use. The start-up branch is after `xp_tail0`. VC, VR1, VD2, VTAIL and VO1 are at
+ground.
+
+These are not held, since they are no gates: OA and OB, SA, SB and SC between the
+mirror and its cascodes, and VS of the comparators. They have about 1 Gohm.
+
+**The current is 6 uA in the worst corner, and that is accepted.** It is fs at 125 C,
+which has the fast pmos. The gates are at the supplies, checked for all 276
+transistors in the logic, but the threshold voltage of a pmos with 0.16 um gate is
+only 0.09 V there, so 22 of them leak 0.24 uA each. It is 0.3 uA in typical at 125 C
+and 5 nA at 25 C. High threshold pmos in the logic would give about 0.03 uA.
 
 The flip-flops of `REYTEMP_SD` have no reset, so an operating point can put them at
-half the supply, with a large current. Use a transient for the current in power
-down.
+half the supply, with a large current. Use a transient, with some clocks first.
 
 ## Simulations on 2026-12-31
 
@@ -137,9 +142,6 @@ wires between the rows take four tracks.
 - **Clock coupling** into the oscillator is not simulated. It needs the layout.
   On silicon, measure with two clock frequencies: `fa/fb` must not change.
 - **Flicker noise** is simulated in the typical corner at 25 C only.
-- **Power-down current** is 5 nA in typical at 25 C, but 0.3 uA at 125 C, and
-  6 uA at 125 C with fast nmos. Nearly all of it is the logic gates of rey_tr,
-  0.24 uA each in that corner. The start-up branch is 0.04 uA in typical at 125 C.
 - **The mirror of the amplifier** has one output transistor of 3 um2 on each side,
   which is most of the offset before CHOP. Two would take it from 7.9 to about
   6.6 mV, and there is room in the column of `xp_pwr2`.

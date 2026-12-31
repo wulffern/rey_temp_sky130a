@@ -159,6 +159,15 @@ def pnp():
     return s
 
 
+def tappd():
+    s = Sheet("REYTEMP_TAPPD", [("D", "inout"), ("G", "in"), (VDD, "in"),
+                                (VSS, "in")], SEARCH,
+              "REYTEMP_TAPPD: a tap cell with its nmos in use, to pull D down")
+    s.inst(T + "NCHDL.sym", "xn0", -1200, -500, D="D", G="G", S=VSS, B=VSS)
+    s.inst(T + "PCHDL.sym", "xp0", -900, -500, D=VDD, G=VDD, S=VDD, B=VDD)
+    return s
+
+
 def bip():
     s = Sheet("REYTEMP_BIP", [("VD1", "inout"), ("VD2", "inout"),
                               ("VB2", "in"), (VSS, "in")], SEARCH,
@@ -234,7 +243,9 @@ def bias():
     #- the first ones are above the resistors
     cap(s, "xc_lpa", x + 40, y + 540, VDD, "LPI", 8)
     cap(s, "xc_lpb", x + 40, y + 700, VDD, "LPI", NC_LPI - 8)
-    taps(s, "xtap_c", x + 600, y + 700, 17)
+    taps(s, "xtap_c", x + 600, y + 700, 16)
+    cell(s, "REYTEMP_TAPPD", "xtap_vsu", x + 860, y + 700, D="VSU",
+         G="PWRUP_N_1V8", **{VDD: VDD, VSS: VSS})
     cap(s, "xc_vdt", x + 300, y + 540, VSS, "VD2", NC_VD2)
     return s
 
@@ -388,7 +399,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     out = DESIGN / LIB
     #- the bottom cells first: a sheet reads the symbols of its children
-    for f in (ota, pnp, bip, bias, cmp, osc, sd, top):
+    for f in (ota, pnp, bip, tappd, bias, cmp, osc, sd, top):
         f().write(str(out))
     tt().write(str(out), symbol=False)
 

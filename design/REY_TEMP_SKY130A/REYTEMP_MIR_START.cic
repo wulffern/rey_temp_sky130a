@@ -483,6 +483,77 @@
             "class": "cIcCore::Cell",
             "x1": 0,
             "y1": 0,
+            "x2": 8800,
+            "y2": 8800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M2M3_2x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 8800,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 600,
+                    "x2": 3400,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 5400,
+                    "x2": 3400,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 600,
+                    "x2": 8200,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 5400,
+                    "x2": 8200,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 8800,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
             "x2": 4800,
             "y2": 9600,
             "layer": "PR",
@@ -581,7 +652,8 @@
                     "VB2",
                     "VC",
                     "VDD_1V8",
-                    "VDS"
+                    "VDS",
+                    "VSU"
                 ],
                 "properties": {},
                 "devices": [],
@@ -1443,6 +1515,17 @@
                     "net": "",
                     "name": "VDS",
                     "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 27200,
+                    "y1": 182000,
+                    "x2": 43200,
+                    "y2": 186000,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "VSU",
+                    "spicePort": true
                 }
             ],
             "useHalfHeight": false,
@@ -1532,6 +1615,18 @@
                             "routeLayer": "M1",
                             "side": "boundary",
                             "spicePort": false
+                        },
+                        {
+                            "x1": 52800.0,
+                            "y1": 242000.0,
+                            "x2": 56000.0,
+                            "y2": 246000.0,
+                            "layer": "M1",
+                            "net": "VSU",
+                            "name": "VSU",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
                         }
                     ],
                     "stacks": [
@@ -1616,6 +1711,18 @@
                                     "layer": "M1",
                                     "net": "VDS",
                                     "name": "VDS",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 52800.0,
+                                    "y1": 242000.0,
+                                    "x2": 56000.0,
+                                    "y2": 246000.0,
+                                    "layer": "M1",
+                                    "net": "VSU",
+                                    "name": "VSU",
                                     "routeLayer": "M1",
                                     "side": "boundary",
                                     "spicePort": false

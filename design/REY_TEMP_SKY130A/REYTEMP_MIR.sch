@@ -16,6 +16,7 @@ C {devices/iopin.sym} 0 160 0 0 {name=p8 lab=VC}
 C {devices/iopin.sym} 0 180 0 0 {name=p9 lab=VCP}
 C {devices/iopin.sym} 0 200 0 0 {name=p10 lab=VDD_1V8}
 C {devices/iopin.sym} 0 220 0 0 {name=p11 lab=VDS}
+C {devices/iopin.sym} 0 240 0 0 {name=p12 lab=VSU}
 C {REY_TEMP_SKY130A/REYTEMP_MIR_CAS1.sym} 400 0 0 0 {name=Xxcas1}
 N 360.0 0.0 380.0 0.0 {lab=I0}
 C {devices/lab_pin.sym} 360.0 0.0 0 0 {name=l0 sig_type=std_logic lab=I0 }
@@ -85,3 +86,5 @@ N 360.0 1000.0 380.0 1000.0 {lab=VDD_1V8}
 C {devices/lab_pin.sym} 360.0 1000.0 0 0 {name=l30 sig_type=std_logic lab=VDD_1V8 }
 N 360.0 1020.0 380.0 1020.0 {lab=VDS}
 C {devices/lab_pin.sym} 360.0 1020.0 0 0 {name=l31 sig_type=std_logic lab=VDS }
+N 360.0 1040.0 380.0 1040.0 {lab=VSU}
+C {devices/lab_pin.sym} 360.0 1040.0 0 0 {name=l32 sig_type=std_logic lab=VSU }

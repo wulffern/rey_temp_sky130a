@@ -54,7 +54,9 @@ class REYTEMP_BIAS(SidecarCell):
         match = r"^xota0$"
 
     class tap(_Cell):
-        match = r"^xtap_c<\d+>$"
+        #- one of them has its nmos in use, to hold VSU in power down
+        match = r"^(xtap_c<\d+>|xtap_vsu)$"
+        order = [r"xtap_c<\d>", "xtap_vsu", r"xtap_c<1\d>"]
 
     class lpb0(_Cell):
         match = r"^xc_lpb<0>$"
@@ -136,6 +138,10 @@ class REYTEMP_BIAS(SidecarCell):
         ("VD2", "M3", 22, 28, V, ["M2", ("y", 26), "M3", ("x", 68), "M2",
                                     ("y", 20)]),
         ("VDD_1V8", "M4", 60, 28, V, [("x", 104), "M1"]),
+        ("VSU", "M1", 97.25, 19.2, H, ["M2", ("y", 22.75)]),
+        ("VSU", "M2", 97.25, 22.75, V, ["M3", ("x", 107.2), "M1"]),
+        ("PWRUP_N_1V8", "M1", 99.5, 18.75, H, ["M2", ("y", 29.45)]),
+        ("PWRUP_N_1V8", "M2", 99.5, 29.45, V, ["M3", ("x", 104.93), "M2"]),
         #- to the amplifier, straight up or on a track between the rows
         ("VR1", "M1", 12.6, 8, H, ["M2"]),
         ("VR1", "M2", 12.6, 8, V, [("x", 12.2), ("y", 40.8)]),
@@ -183,6 +189,19 @@ class REYTEMP_BIAS(SidecarCell):
                     layer = s
                 else:
                     (p.movex if s[0] == "x" else p.movey)(to[s[0]](s[1]))
+
+    def afterRoute(self, layout):
+        "The supply bar of the lower row. That of VDD_1V8 is in REYTEMP_MIR."
+        super().afterRoute(layout)
+        mir = layout.getInstanceFromInstanceName("xmir")
+        res = layout.getInstanceFromInstanceName("xres")
+        col = self.spec["place"]["grid"] * layout.um
+        x0 = int(layout.getInstanceFromInstanceName("xbip").x1) - 8 * col
+        ring = int(mir.x2 - mir.x1) - 5 * col
+        at = lambda k: (x0 + k * col, int(res.y1), int(res.y1) + 4 * col)
+        #- not up the first ring, where the plates of the capacitors come down
+        layout.addGuardBar("VSS", "bottom",
+                           [at(k) for k in (2, 4, 6, 8, 11, 12)], width=ring)
 
     @staticmethod
     def _pitch(layout):
