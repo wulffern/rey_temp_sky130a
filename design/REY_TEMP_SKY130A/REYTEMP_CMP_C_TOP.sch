@@ -1,0 +1,18 @@
+v {xschem version=3.0.0 file_version=1.2 }
+G {}
+K {}
+V {}
+S {}
+E {}
+C {devices/iopin.sym} 0 0 0 0 {name=p0 lab=VSS}
+C {devices/iopin.sym} 0 20 0 0 {name=p1 lab=VT}
+C {REY_ATR_SKY130A/REYATR_CAPX1.sym} 400 0 0 0 {name=Xxc_osc<3>}
+N 400.0 -80.0 400.0 -60.0 {lab=VSS}
+C {devices/lab_pin.sym} 400.0 -80.0 1 0 {name=l0 sig_type=std_logic lab=VSS }
+N 400.0 30.0 400.0 10.0 {lab=VT}
+C {devices/lab_pin.sym} 400.0 30.0 3 0 {name=l1 sig_type=std_logic lab=VT }
+C {REY_ATR_SKY130A/REYATR_CAPX1.sym} 400 180 0 0 {name=Xxc_osc<4>}
+N 400.0 100.0 400.0 120.0 {lab=VSS}
+C {devices/lab_pin.sym} 400.0 100.0 1 0 {name=l2 sig_type=std_logic lab=VSS }
+N 400.0 210.0 400.0 190.0 {lab=VT}
+C {devices/lab_pin.sym} 400.0 210.0 3 0 {name=l3 sig_type=std_logic lab=VT }

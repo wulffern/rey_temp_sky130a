@@ -53,7 +53,7 @@ VCK  CK_1V8 VSS dc 0
 .save i(vdd)
 #ifdef Sch
 .save v(xdut.vc) v(xdut.lpi) v(xdut.xbias0.vr1) v(xdut.xbias0.vd2)
-.save v(xdut.it) v(xdut.xosc0.vta) v(xdut.xosc0.vtb)
+.save v(xdut.it) v(xdut.xosc0.xcmp_a0.vt) v(xdut.xosc0.xcmp_b0.vt)
 #endif
 #ifdef Debug
 .save all

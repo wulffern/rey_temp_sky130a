@@ -1,7 +1,9 @@
 # REY_TEMP plan
 
-Status 2026-12-31: schematics drawn and simulated. No layout yet, `REY_TEMP.mag`
-and the Tiny Tapeout `.mag` are the empty template.
+Status 2026-12-31: schematics drawn and simulated. The layout of the comparator,
+`REYTEMP_CMP`, is done: 40 x 32 um, with the timing capacitor and its switch.
+DRC, LVS and antenna are clean. The rest has no layout yet, `REY_TEMP.mag` and
+the Tiny Tapeout `.mag` are the empty template.
 
 ## Decisions
 
@@ -39,8 +41,9 @@ tile.
 
 ## Next
 
-1. Layout with cicpy, one sidecar for each block: `REYTEMP_CMP`, `REYTEMP_SD`,
-   `REYTEMP_OTA`, `REYTEMP_BIAS`, then the top. Flip-flops as far from the
+1. Layout with cicpy, one sidecar for each block: `REYTEMP_OSC` from two
+   comparators, `REYTEMP_SD`, `REYTEMP_OTA`, `REYTEMP_BIAS`, then the top. The
+   blocks are 32 um high, on the 8 um grid, so that three rows fill the tile. Flip-flops as far from the
    timing capacitors as the tile allows.
 2. DRC, LVS and extraction, then corners and mismatch on the extracted layout.
 3. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run.

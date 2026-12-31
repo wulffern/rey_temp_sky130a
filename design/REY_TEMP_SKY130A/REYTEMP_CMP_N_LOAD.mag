@@ -1,0 +1,91 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 6400
+<< locali >>
+rect 932 760 992 1640
+rect 932 4760 992 5640
+rect 832 3970 992 4030
+rect 932 4000 992 4720
+rect 962 4660 1118 4720
+rect 1058 4690 1118 4910
+rect 1054 2392 1118 2560
+rect 1054 5592 1118 5760
+rect 1054 1592 1118 1760
+rect 0 4540 704 4620
+rect 0 2840 704 2920
+rect 0 3640 704 3720
+rect 0 2040 704 2120
+rect 0 5240 704 5320
+rect 0 440 704 520
+rect 0 1240 704 1320
+rect 932 3200 992 3280
+rect 932 2400 992 3200
+rect 1058 3200 1118 3280
+rect 1058 3200 1118 4080
+rect 672 4760 992 4840
+rect 1056 2440 1120 2520
+rect 1056 840 1120 920
+rect 672 3160 1120 3240
+rect 672 3960 992 4040
+rect -96 760 96 840
+rect 672 760 992 840
+<< metal1 >>
+rect 1058 1640 1118 5720
+rect 1054 2392 1122 2568
+rect 1054 5592 1122 5768
+rect 1054 1592 1122 1768
+<< viali >>
+rect 1060 2404 1112 2456
+rect 1060 2496 1112 2548
+rect 1060 5604 1112 5656
+rect 1060 5696 1112 5748
+rect 1060 1604 1112 1656
+rect 1060 1696 1112 1748
+use REYATR_NCH_2C5F0 xn_rst1 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 400
+box 0 400 1600 1200
+use REYATR_NCH_2C5F0 xn_rst2 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 1200
+box 0 1200 1600 2000
+use REYATR_NCH_2C5F0 xn_off2 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 2000
+box 0 2000 1600 2800
+use REYATR_NCH_2C5F0D xn_load1 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 2800
+box 0 2800 1600 3600
+use REYATR_NCH_2C5F0 xn_load2 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 3600
+box 0 3600 1600 4400
+use REYATR_NCH_2C1F2 xn_gain1 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 4400
+box 0 4400 1600 5200
+use REYATR_NCH_2C5F0 xn_off3 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 5200
+box 0 5200 1600 6000
+use REYATR_NCH_2CTAPBOTS xstack_n_load_bot ../REY_ATR_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 400
+use REYATR_NCH_2CTAPTOPS xstack_n_load_top ../REY_ATR_SKY130A
+transform 1 0 0 0 1 6000
+box 0 6000 1600 6400
+<< labels >>
+flabel locali s 672 4760 992 4840 0 FreeSans 400 0 0 0 CMPO
+port 1 nsew signal bidirectional
+flabel locali s 1056 2440 1120 2520 0 FreeSans 400 0 0 0 PWRUP_N_1V8
+port 2 nsew power bidirectional
+flabel locali s 1056 840 1120 920 0 FreeSans 400 0 0 0 RST
+port 3 nsew signal bidirectional
+flabel locali s 672 3160 1120 3240 0 FreeSans 400 0 0 0 VN
+port 4 nsew signal bidirectional
+flabel locali s 672 3960 992 4040 0 FreeSans 400 0 0 0 VO1
+port 5 nsew signal bidirectional
+flabel locali s -96 760 96 840 0 FreeSans 400 0 0 0 VSS
+port 6 nsew ground bidirectional
+flabel locali s 672 760 992 840 0 FreeSans 400 0 0 0 VT
+port 7 nsew signal bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 6400
+<< end >>

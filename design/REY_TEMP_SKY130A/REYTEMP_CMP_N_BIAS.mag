@@ -1,0 +1,66 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 6400
+<< locali >>
+rect 0 770 1600 830
+rect 770 200 830 800
+rect 932 3160 992 5640
+rect 0 2040 704 2120
+rect 0 2840 704 2920
+rect 0 3640 704 3720
+rect 0 4440 704 4520
+rect 0 5240 704 5320
+rect 0 1240 704 1320
+rect 932 2400 992 2480
+rect 932 1600 992 2400
+rect 1058 2400 1118 2480
+rect 1058 2400 1118 3280
+rect 1058 2400 1118 4080
+rect 1058 2400 1118 4880
+rect 1058 2400 1118 5680
+rect 672 1560 992 1640
+rect 1056 1640 1120 1720
+rect 672 3160 992 3240
+rect -96 1560 96 1640
+use REYATR_NCH_2C5F0 xn_off1 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 1200
+box 0 1200 1600 2000
+use REYATR_NCH_2C5F0D xn_bias1 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 2000
+box 0 2000 1600 2800
+use REYATR_NCH_2C5F0 xn_bias_m<0> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 2800
+box 0 2800 1600 3600
+use REYATR_NCH_2C5F0 xn_bias_m<1> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 3600
+box 0 3600 1600 4400
+use REYATR_NCH_2C5F0 xn_bias_m<2> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 4400
+box 0 4400 1600 5200
+use REYATR_NCH_2C5F0 xn_bias_m<3> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 5200
+box 0 5200 1600 6000
+use REYATR_NCH_2C5F0 xfill_n_bias_0 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 400
+box 0 400 1600 1200
+use REYATR_NCH_2CTAPBOTS xstack_n_bias_bot ../REY_ATR_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 400
+use REYATR_NCH_2CTAPTOPS xstack_n_bias_top ../REY_ATR_SKY130A
+transform 1 0 0 0 1 6000
+box 0 6000 1600 6400
+<< labels >>
+flabel locali s 672 1560 992 1640 0 FreeSans 400 0 0 0 IBC
+port 1 nsew signal bidirectional
+flabel locali s 1056 1640 1120 1720 0 FreeSans 400 0 0 0 PWRUP_N_1V8
+port 2 nsew power bidirectional
+flabel locali s 672 3160 992 3240 0 FreeSans 400 0 0 0 VBP
+port 3 nsew signal bidirectional
+flabel locali s -96 1560 96 1640 0 FreeSans 400 0 0 0 VSS
+port 4 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 6400
+<< end >>

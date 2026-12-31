@@ -49,6 +49,8 @@ def nch(s, size, name, x, y, g, d, src=VSS, n=1):
 
 
 def cap(s, name, x, y, a, b, n):
+    """a is the lower plate: a supply, so that it shields the net on b from
+    the wires below."""
     s.inst(A + "CAPX1.sym", bus(name, n), x, y, A=a, B=b)
 
 
@@ -68,21 +70,15 @@ def cell(s, sub, name, x, y, **pins):
     s.inst(f"{LIB}/{sub}.sym", name, x, y, **pins)
 
 
-def tg(name="REYTEMP_TG", size="2C5F0",
-       note="Long gates: the leakage of a short one is seen on the "
-            "bandgap nodes at 125 C"):
-    s = Sheet(name, [("A", "inout"), ("C", "in"), ("CN", "in"),
+def tg():
+    s = Sheet("REYTEMP_TG", [("A", "inout"), ("C", "in"), ("CN", "in"),
                              (VDD, "in"), (VSS, "in"), ("B", "out")],
-              SEARCH, f"{name}: transmission gate, A to B when C is high")
-    nch(s, size, "xn_sw0", -1300, -500, "C", "A", "B")
-    pch(s, size, "xp_sw0", -1050, -500, "CN", "B", "A")
-    s.text(note, -1400, -400, 0.3)
+              SEARCH, "REYTEMP_TG: transmission gate, A to B when C is high")
+    nch(s, "2C5F0", "xn_sw0", -1300, -500, "C", "A", "B")
+    pch(s, "2C5F0", "xp_sw0", -1050, -500, "CN", "B", "A")
+    s.text("Long gates: the leakage of a short one is seen on the "
+           "bandgap nodes at 125 C", -1400, -400, 0.3)
     return s
-
-
-def tgs():
-    return tg("REYTEMP_TGS", "2C1F2",
-              "Short gates: little charge into the timing capacitors")
 
 
 OTA = [("VIP", "in"), ("VIN", "in"), ("CHOP", "in"), ("CHOP_N", "in"),
@@ -205,27 +201,30 @@ def bias():
     pch(s, "2C5F0", "xp_su1", x, y + 270, "VSU", VDD, "VSU")
     pch(s, "2C5F0", "xp_su2", x + 260, y + 270, "VC", "VSU", "VC")
     s.text("Compensation", x - 60, y + 400)
-    cap(s, "xc_lpi", x + 40, y + 540, "LPI", VDD, NC_LPI)
-    cap(s, "xc_vcp", x + 300, y + 540, "VCP", VDD, NC_VCP)
-    cap(s, "xc_vdt", x + 560, y + 540, "VD2", VSS, NC_VD2)
+    cap(s, "xc_lpi", x + 40, y + 540, VDD, "LPI", NC_LPI)
+    cap(s, "xc_vcp", x + 300, y + 540, VDD, "VCP", NC_VCP)
+    cap(s, "xc_vdt", x + 560, y + 540, VSS, "VD2", NC_VD2)
     return s
 
 
-CMP = [("VC", "in"), ("RST", "in"), ("VT", "inout"), ("IBC", "in"),
+CMP = [("VC", "in"), ("IT", "inout"), ("RST", "in"), ("RST_N", "in"),
+       ("IBC", "in"),
        ("PWRUP_1V8", "in"),
        ("PWRUP_N_1V8", "in"), (VDD, "in"), (VSS, "in"), ("CMPO", "out")]
 
 
 def cmp():
     s = Sheet("REYTEMP_CMP", CMP, SEARCH,
-              "REYTEMP_CMP: CMPO goes high when the capacitor on VT reaches VC. "
-              "IBC biases the comparator")
+              "REYTEMP_CMP: IT charges the capacitor on VT while RST is low, and "
+              "CMPO goes high when VT reaches VC. IBC biases the comparator")
     y = -560
     x = -1300
-    s.text("Capacitor and reset", x - 60, y - 150)
-    cap(s, "xc_osc", x + 40, y + 60, "VT", VSS, NC_OSC)
+    s.text("Capacitor, switch and reset", x - 60, y - 150)
+    cap(s, "xc_osc", x + 40, y + 60, VSS, "VT", NC_OSC)
     nch(s, "2C5F0", "xn_rst1", x + 260, y, "RST", "VT")
     nch(s, "2C5F0", "xn_rst2", x + 260, y + 210, "PWRUP_N_1V8", "VT")
+    nch(s, "2C1F2", "xn_steer1", x, y + 420, "RST_N", "IT", "VT")
+    pch(s, "2C1F2", "xp_steer1", x + 260, y + 420, "RST", "IT", "VT")
     x = -700
     s.text("Bias", x - 60, y - 150)
     pch(s, "2C5F0", "xp_tail1", x, y, "VBP", VDD, "VBP")
@@ -233,6 +232,7 @@ def cmp():
     nch(s, "2C5F0", "xn_bias1", x, y + 210, "IBC", "IBC")
     nch(s, "2C5F0", "xn_bias_m", x + 260, y + 210, "IBC", "VBP", n=4)
     nch(s, "2C5F0", "xn_off1", x, y + 420, "PWRUP_N_1V8", "IBC")
+    nch(s, "2C5F0", "xfill_n_bias_0", x + 260, y + 420, VSS, VSS)
     x = -100
     s.text("Differential pair", x - 60, y - 150)
     pch(s, "2C5F0", "xp_tail_m", x + 130, y, "VBP", VDD, "VS", 3)
@@ -259,15 +259,10 @@ def osc():
     y = -500
     p = {VDD: VDD, VSS: VSS, "PWRUP_1V8": "PWRUP_1V8",
          "PWRUP_N_1V8": "PWRUP_N_1V8", "VC": "VC"}
-    cell(s, "REYTEMP_CMP", "xcmp_a0", -1100, y, RST="RST_B", CMPO="CMPO_A",
-         VT="VTA", IBC="IBC[1]", **p)
-    cell(s, "REYTEMP_CMP", "xcmp_b0", -1100, y + 260, RST="RST_A",
-         CMPO="CMPO_B", VT="VTB", IBC="IBC[0]", **p)
-    q = {VDD: VDD, VSS: VSS}
-    cell(s, "REYTEMP_TGS", "xt_st0", -1100, y + 520, A="IT", B="VTA",
-         C="RST_A", CN="RST_B", **q)
-    cell(s, "REYTEMP_TGS", "xt_st1", -700, y + 520, A="IT", B="VTB",
-         C="RST_B", CN="RST_A", **q)
+    cell(s, "REYTEMP_CMP", "xcmp_a0", -1100, y, IT="IT", RST="RST_B",
+         RST_N="RST_A", CMPO="CMPO_A", IBC="IBC[1]", **p)
+    cell(s, "REYTEMP_CMP", "xcmp_b0", -1100, y + 300, IT="IT", RST="RST_A",
+         RST_N="RST_B", CMPO="CMPO_B", IBC="IBC[0]", **p)
     gate(s, "BFX1", "xl_buf0", -700, y, A="CMPO_A", Y="SA")
     gate(s, "ORX1", "xl_or0", -700, y + 260, A="CMPO_B", B="PWRUP_N_1V8",
          Y="SB")
@@ -361,7 +356,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     out = DESIGN / LIB
     #- the bottom cells first: a sheet reads the symbols of its children
-    for f in (tg, tgs, ota, bip, bias, cmp, osc, sd, top):
+    for f in (tg, ota, bip, bias, cmp, osc, sd, top):
         f().write(str(out))
     tt().write(str(out), symbol=False)
 
