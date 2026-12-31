@@ -1,11 +1,13 @@
 # REY_TEMP plan
 
-Status 2026-12-31: schematics drawn and simulated. Six blocks have a layout,
-clean in DRC, LVS and antenna. The rows are 32 um:
+Status 2026-12-31: schematics drawn and simulated. The oscillator and
+`REYTEMP_BIAS`, with the amplifier in it, have a layout, clean in DRC, LVS and
+antenna. The rows are 32 um:
 
 | Block | um | What |
 |:--|--:|:--|
 | `REYTEMP_OSC` | 80 x 32 | Two halves, `REYTEMP_CMP`, mirrored, each with its part of the latch |
+| `REYTEMP_BIAS` | 145 x 69 | All of the below, in two rows. The oscillator has its place beside the amplifier |
 | `REYTEMP_OTA` | 80 x 32 | The chopped amplifier, with 8 of the capacitors. The input pair is a `DiffPair` in the middle |
 | `REYTEMP_BIP` | 24 x 24 | Q1 in the middle of the eight of Q2, `REYTEMP_PNP` on the 8 um grid |
 | `REYTEMP_MIR` | 40 x 32 | The pmos of `REYTEMP_BIAS`: mirror, cascodes, start-up. A block of the layout only |
@@ -76,19 +78,12 @@ tile.
 
 Layout first, few simulations until it is done.
 
-1. **Join `REYTEMP_BIAS`.** Its blocks are done, and stand beside each other in
-   `REYTEMP_BIAS.py` without wires, so its `.mag` is not in the repository. One row
-   is 144 um: `REYTEMP_BIP` 24, `REYTEMP_RES` 64, `REYTEMP_SWP` 8, tap cells 8 and
-   `REYTEMP_MIR` 40. Left to do:
-   - The tap cells between nmos and pmos, with the 3 capacitors `xc_lpb` above them or
-     above the bipolars.
-   - `REYTEMP_OTA` in the row above, and a channel between the rows. The oscillator
-     stands beside the amplifier at the top level. M2 is free in the capacitor
-     columns of the amplifier, for VR1, VC, LPO, VCP and VTAIL.
-   - The two supply bars.
+1. **The supply bars of the lower row** of `REYTEMP_BIAS`: VSS along the bottom and
+   VDD_1V8 over `REYTEMP_MIR`, as in the amplifier. The supplies are joined, but over
+   the guard rings on locali and two straps to the amplifier.
 2. **Layout of `REYTEMP_SD`**, flip-flops as far from the timing capacitors as the
-   tile allows, then the top. The oscillator and the amplifier are one row,
-   `REYTEMP_BIAS` the second, and the third is free for the logic.
+   tile allows, then the top: `REYTEMP_BIAS` below, the oscillator beside the
+   amplifier, and the logic in the third row. IT, IBC and VC go to the oscillator.
 3. DRC, LVS and extraction, then corners and mismatch on the extracted layout.
 4. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
    put the new numbers in the README.
@@ -118,6 +113,16 @@ The README still has the numbers from before that.
 - One sample showed -60 C, since cicsim deleted its raw file for 85 C: it cleans
   up `_8*` before sample 8. The raw files are now named `_T85`. That has not been
   run yet.
+
+## The order of the blocks in REYTEMP_BIAS
+
+    amplifier, turned                        |  oscillator
+    resistors, turned | bipolars | nmos, turned | taps | pmos, turned
+
+It has the least wire of 7680 placements, all orders of the blocks, turned or not,
+with the amplifier to either side and either way up: 738 um. The first idea,
+bipolars, resistors, nmos and pmos, has 810 um, and the middle one 1103 um. The
+wires between the rows take four tracks.
 
 ## Decided about the layout of the transistors
 

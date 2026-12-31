@@ -106,13 +106,18 @@ class REYTEMP_MIR(SidecarCell):
             via = TALL if net in ("VCP", "LPI") else TWO
             for k, col in enumerate(ends):
                 up = [("up", "M2"), ("movey", pin(y, net, "y"))] \
-                    if col == "xstart" or col.startswith("xsrc") \
-                    and net != "LPI" else []
+                    if col.startswith("xsrc") and net != "LPI" else []
+                #- beside the drains in the start-up column, for VB2
+                if col == "xstart":
+                    up = [("up", "M3"), ("movex", pin(col, net, "x")
+                                         + 4 * PITCH), ("down", "M2"),
+                          ("movey", pin(y, net, "y"))]
                 out.append(dict(
                     net=net, start=(col, net), stop=(ends[-1 if not k else 0],
                                                      net), options=via,
                     steps=up + [("up", "M3")] + (
-                        [] if k else [("movex", pin(ends[-1], net, "x"))])))
+                        [] if k else [("movex", pin(ends[-1], net, "x")
+                                       + (4 if net == "VC" else 0) * PITCH)])))
         return out
 
     def afterPlace(self, layout):

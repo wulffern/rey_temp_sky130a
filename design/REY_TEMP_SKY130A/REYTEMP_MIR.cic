@@ -377,6 +377,59 @@
             "class": "cIcCore::Cell",
             "x1": 0,
             "y1": 0,
+            "x2": 3400,
+            "y2": 8800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M2M3_1x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3400,
+                    "y2": 8800,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 600,
+                    "x2": 3100,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 5400,
+                    "x2": 3100,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3400,
+                    "y2": 8800,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
             "x2": 8800,
             "y2": 3400,
             "layer": "PR",
@@ -1240,6 +1293,10 @@
                             "anchor": {
                                 "kind": "pin",
                                 "axis": "x",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 0
+                                },
                                 "instance": "xcas2",
                                 "terminal": "SA"
                             },
@@ -1549,6 +1606,10 @@
                             "anchor": {
                                 "kind": "pin",
                                 "axis": "x",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 0
+                                },
                                 "instance": "xsrc1",
                                 "terminal": "SB0"
                             },
@@ -1758,6 +1819,10 @@
                             "anchor": {
                                 "kind": "pin",
                                 "axis": "x",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 0
+                                },
                                 "instance": "xcas2",
                                 "terminal": "SB1"
                             },
@@ -1877,6 +1942,10 @@
                             "anchor": {
                                 "kind": "pin",
                                 "axis": "x",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 0
+                                },
                                 "instance": "xsrc1",
                                 "terminal": "SC<0>"
                             },
@@ -2086,6 +2155,10 @@
                             "anchor": {
                                 "kind": "pin",
                                 "axis": "x",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 0
+                                },
                                 "instance": "xcas2",
                                 "terminal": "SC<1>"
                             },
@@ -2147,7 +2220,7 @@
                     "class": "Path",
                     "x1": 42000,
                     "y1": 158300,
-                    "x2": 371100,
+                    "x2": 395100,
                     "y2": 161700,
                     "layer": "PR",
                     "net": "VC",
@@ -2184,7 +2257,7 @@
                             "class": "Rect",
                             "x1": 46400,
                             "y1": 158500,
-                            "x2": 371100,
+                            "x2": 395100,
                             "y2": 161500,
                             "layer": "M3",
                             "net": "VC"
@@ -2205,6 +2278,10 @@
                             "anchor": {
                                 "kind": "pin",
                                 "axis": "x",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 4
+                                },
                                 "instance": "xstart",
                                 "terminal": "VC"
                             },
@@ -2266,7 +2343,7 @@
                     "class": "Path",
                     "x1": 365200,
                     "y1": 158300,
-                    "x2": 374000,
+                    "x2": 398000,
                     "y2": 201700,
                     "layer": "PR",
                     "net": "VC",
@@ -2285,7 +2362,7 @@
                             "y2": 201700,
                             "layer": "PR",
                             "net": "VC",
-                            "name": "cut_M1M2_2x1",
+                            "name": "cut_M1M3_2x1",
                             "has_pr": false,
                             "abstract": false,
                             "physicalOnly": false,
@@ -2294,25 +2371,56 @@
                             "children": [],
                             "instanceName": "",
                             "angle": "",
-                            "cell": "cut_M1M2_2x1",
+                            "cell": "cut_M1M3_2x1",
                             "libpath": "",
                             "xcell": 0,
                             "ycell": 0
                         },
                         {
                             "class": "Rect",
-                            "x1": 368100,
+                            "x1": 369600,
+                            "y1": 198500,
+                            "x2": 395100,
+                            "y2": 201500,
+                            "layer": "M3",
+                            "net": "VC"
+                        },
+                        {
+                            "class": "Instance",
+                            "x1": 389200,
+                            "y1": 198300,
+                            "x2": 398000,
+                            "y2": 201700,
+                            "layer": "PR",
+                            "net": "VC",
+                            "name": "cut_M2M3_2x1",
+                            "has_pr": false,
+                            "abstract": false,
+                            "physicalOnly": false,
+                            "libcell": false,
+                            "ckt": {},
+                            "children": [],
+                            "instanceName": "",
+                            "angle": "",
+                            "cell": "cut_M2M3_2x1",
+                            "libpath": "",
+                            "xcell": 0,
+                            "ycell": 0
+                        },
+                        {
+                            "class": "Rect",
+                            "x1": 392100,
                             "y1": 158500,
-                            "x2": 371100,
+                            "x2": 395100,
                             "y2": 200000,
                             "layer": "M2",
                             "net": "VC"
                         },
                         {
                             "class": "Instance",
-                            "x1": 365200,
+                            "x1": 389200,
                             "y1": 158300,
-                            "x2": 374000,
+                            "x2": 398000,
                             "y2": 161700,
                             "layer": "PR",
                             "net": "VC",
@@ -2339,6 +2447,24 @@
                         },
                         {
                             "step": "up",
+                            "layer": "M3"
+                        },
+                        {
+                            "step": "movex",
+                            "anchor": {
+                                "kind": "pin",
+                                "axis": "x",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 4
+                                },
+                                "instance": "xstart",
+                                "terminal": "VC"
+                            },
+                            "noext": false
+                        },
+                        {
+                            "step": "down",
                             "layer": "M2"
                         },
                         {
@@ -2419,6 +2545,10 @@
                             "anchor": {
                                 "kind": "pin",
                                 "axis": "x",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 0
+                                },
                                 "instance": "xcas2",
                                 "terminal": "VCP"
                             },
@@ -2538,6 +2668,10 @@
                             "anchor": {
                                 "kind": "pin",
                                 "axis": "x",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 0
+                                },
                                 "instance": "xsrc2",
                                 "terminal": "LPI"
                             },

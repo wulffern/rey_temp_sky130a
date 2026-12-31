@@ -228,12 +228,13 @@ def bias():
     pch(s, "2C5F0", "xp_tie1", x + 1760, y, VDD, VDD, "LPI")
     pch(s, "2C5F0", "xp_tie2", x + 2000, y, VDD, VDD, "LPI")
     for i, c in enumerate(("cas1", "cas2")):
-        pch(s, "4C5F0", f"xfill_{c}_0", x + 1760 + 240*i, y + 250, VDD, VDD, VDD)
-    pch(s, "4C5F0", "xfill_start", x + 2240, y + 250, VDD, VDD, VDD, 3)
+        pch(s, "4C1F2", f"xfill_{c}_0", x + 1760 + 240*i, y + 250, VDD, VDD, VDD)
+    pch(s, "2C5F0", "xfill_start", x + 2240, y + 250, VDD, VDD, VDD, 3)
     s.text("Compensation", x - 60, y + 400)
     #- the first ones are above the resistors
     cap(s, "xc_lpa", x + 40, y + 540, VDD, "LPI", 8)
     cap(s, "xc_lpb", x + 40, y + 700, VDD, "LPI", NC_LPI - 8)
+    taps(s, "xtap_c", x + 600, y + 700, 17)
     cap(s, "xc_vdt", x + 300, y + 540, VSS, "VD2", NC_VD2)
     return s
 

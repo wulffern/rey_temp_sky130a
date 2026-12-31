@@ -1,0 +1,68 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 5440
+<< locali >>
+rect 1184 210 1376 270
+rect 224 210 416 270
+use REYTR_TAPCELLB_CV xtap_c<0> ../REY_TR_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 320
+use REYTR_TAPCELLB_CV xtap_c<10> ../REY_TR_SKY130A
+transform 1 0 0 0 1 320
+box 0 320 1600 640
+use REYTR_TAPCELLB_CV xtap_c<11> ../REY_TR_SKY130A
+transform 1 0 0 0 1 640
+box 0 640 1600 960
+use REYTR_TAPCELLB_CV xtap_c<12> ../REY_TR_SKY130A
+transform 1 0 0 0 1 960
+box 0 960 1600 1280
+use REYTR_TAPCELLB_CV xtap_c<13> ../REY_TR_SKY130A
+transform 1 0 0 0 1 1280
+box 0 1280 1600 1600
+use REYTR_TAPCELLB_CV xtap_c<14> ../REY_TR_SKY130A
+transform 1 0 0 0 1 1600
+box 0 1600 1600 1920
+use REYTR_TAPCELLB_CV xtap_c<15> ../REY_TR_SKY130A
+transform 1 0 0 0 1 1920
+box 0 1920 1600 2240
+use REYTR_TAPCELLB_CV xtap_c<16> ../REY_TR_SKY130A
+transform 1 0 0 0 1 2240
+box 0 2240 1600 2560
+use REYTR_TAPCELLB_CV xtap_c<1> ../REY_TR_SKY130A
+transform 1 0 0 0 1 2560
+box 0 2560 1600 2880
+use REYTR_TAPCELLB_CV xtap_c<2> ../REY_TR_SKY130A
+transform 1 0 0 0 1 2880
+box 0 2880 1600 3200
+use REYTR_TAPCELLB_CV xtap_c<3> ../REY_TR_SKY130A
+transform 1 0 0 0 1 3200
+box 0 3200 1600 3520
+use REYTR_TAPCELLB_CV xtap_c<4> ../REY_TR_SKY130A
+transform 1 0 0 0 1 3520
+box 0 3520 1600 3840
+use REYTR_TAPCELLB_CV xtap_c<5> ../REY_TR_SKY130A
+transform 1 0 0 0 1 3840
+box 0 3840 1600 4160
+use REYTR_TAPCELLB_CV xtap_c<6> ../REY_TR_SKY130A
+transform 1 0 0 0 1 4160
+box 0 4160 1600 4480
+use REYTR_TAPCELLB_CV xtap_c<7> ../REY_TR_SKY130A
+transform 1 0 0 0 1 4480
+box 0 4480 1600 4800
+use REYTR_TAPCELLB_CV xtap_c<8> ../REY_TR_SKY130A
+transform 1 0 0 0 1 4800
+box 0 4800 1600 5120
+use REYTR_TAPCELLB_CV xtap_c<9> ../REY_TR_SKY130A
+transform 1 0 0 0 1 5120
+box 0 5120 1600 5440
+<< labels >>
+flabel locali s 1184 210 1376 270 0 FreeSans 400 0 0 0 VDD_1V8
+port 1 nsew power bidirectional
+flabel locali s 224 210 416 270 0 FreeSans 400 0 0 0 VSS
+port 2 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 5440
+<< end >>

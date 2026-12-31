@@ -4,6 +4,11 @@ magscale 1 2
 timestamp 1798671600
 << checkpaint >>
 rect 0 0 1600 1600
+<< psubdiff >>
+rect 0 0 1600 160
+rect 0 1440 1600 1600
+rect 0 160 160 1440
+rect 1440 160 1600 1440
 << locali >>
 rect 0 0 1600 222
 rect 0 1378 1600 1600
