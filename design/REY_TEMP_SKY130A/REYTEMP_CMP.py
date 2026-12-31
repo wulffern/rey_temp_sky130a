@@ -8,7 +8,7 @@ timing capacitor, and its half of the latch below the capacitor.
     bias_m<0>   load1                               tail_m<1>
     bias1       off2        cap, taps   in2         tail_m<0>
     off1        rst2                    in1         tail1
-    fill        rst1        cap, taps   tail2       off1
+    off4        rst1        cap, taps   tail2       off1
 
 The capacitors stand where the n-well has to keep away from the nmos, with tap
 cells below them that have a ring for each. Neighbours in a column share a net: VT, VN, VO1 and
@@ -71,9 +71,9 @@ class REYTEMP_CMP(SidecarCell):
 
     class n_bias(_Col):
         meet = {"IBC": r"xn_bias_m<3>"}
-        match = r"^(xn_bias.*|xn_off1|xfill_n_bias_\d+)$"
+        match = r"^(xn_bias.*|xn_off[14])$"
         group = "nmos"
-        order = ["xfill_n_bias_0", "xn_off1", "xn_bias1", r"xn_bias_m<0>",
+        order = ["xn_off4", "xn_off1", "xn_bias1", r"xn_bias_m<0>",
                  r"xn_bias_m<1>", r"xn_bias_m<2>", r"xn_bias_m<3>"]
         paths = [dict(net="VBP", layer="M1", steps=[("trunk", right_of_pins())])]
 
@@ -162,6 +162,12 @@ class REYTEMP_CMP(SidecarCell):
                 ("down", "M2"), ("movey", pin("xp_in", net, "y")),
                 ("up", "M3"), ("movex", pin("xp_in", net, "x")),
                 ("down", "M1"), ("end",)]))
+        #- held in power down: along the bottom, and up the same lane
+        out.append(self.wire("VO1", "xn_bias", "xn_load", [
+            ("up", "M2"), ("movey", pin("xn_load", "RST", "y") - 3 * PITCH),
+            ("up", "M3"),
+            ("movex", pin("xc_side", "VSS", "x1") + LANE["VO1"] * PITCH),
+            ("down", "M2"), ("movey", pin("xn_load", "VO1", "y"))]))
         #- VBP between the two lowest rows, and p_in's branch up to it
         low = pin("xn_load", "RST", "y") + 2.5 * PITCH
         out.append(self.wire("VBP", "xn_bias", "xp_tail", [

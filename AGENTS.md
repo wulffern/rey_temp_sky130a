@@ -64,6 +64,8 @@ results and plot, rather than guessing from the files.
 
 # Rules
 
+- Follow the rules for analog blocks in `../cpdk/RULES.md`: power down, matching,
+  gates and layout.
 - Never edit files behind the symlinks in `design/` or `tech/`; they belong
   to other repositories.
 - Every number in a README or document must come from a simulation in this

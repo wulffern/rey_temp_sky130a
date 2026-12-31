@@ -143,7 +143,7 @@ C {devices/lab_pin.sym} 1800 -20 2 0 {name=l92 sig_type=std_logic lab=RT[1],VTAI
 T {Startup} 360 -430 0 0 0.4 0.4 {}
 C {REY_ATR_SKY130A/REYATR_PCH_2C5F0.sym} 420 -290 0 0 {name=xp_su1}
 C {devices/lab_pin.sym} 420 -290 0 0 {name=l93 sig_type=std_logic lab=VSU}
-C {devices/lab_pin.sym} 460 -320 1 0 {name=l94 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 460 -320 1 0 {name=l94 sig_type=std_logic lab=VDS}
 C {devices/lab_pin.sym} 460 -260 3 0 {name=l95 sig_type=std_logic lab=VSU}
 C {devices/lab_pin.sym} 460 -290 2 0 {name=l96 sig_type=std_logic lab=VDD_1V8}
 C {REY_ATR_SKY130A/REYATR_PCH_2C5F0.sym} 680 -290 0 0 {name=xp_su2}

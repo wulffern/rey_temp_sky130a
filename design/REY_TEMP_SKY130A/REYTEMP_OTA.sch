@@ -157,21 +157,22 @@ C {devices/lab_pin.sym} 1280 60 1 0 {name=l106 sig_type=std_logic lab=D3}
 C {devices/lab_pin.sym} 1280 120 3 0 {name=l107 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} 1280 90 2 0 {name=l108 sig_type=std_logic lab=VSS}
 T {Fill, for the layout grid} -60 40 0 0 0.4 0.4 {}
-C {REY_ATR_SKY130A/REYATR_NCH_4C5F0.sym} 0 140 0 0 {name=xfill_n1a_0}
+C {REY_ATR_SKY130A/REYATR_NCH_4C5F0.sym} 0 140 0 0 {name=xfill_n2b_0}
 C {devices/lab_pin.sym} 0 140 0 0 {name=l109 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} 40 110 1 0 {name=l110 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} 40 170 3 0 {name=l111 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} 40 140 2 0 {name=l112 sig_type=std_logic lab=VSS}
-C {REY_ATR_SKY130A/REYATR_NCH_4C5F0.sym} 240 140 0 0 {name=xfill_n1b_0}
-C {devices/lab_pin.sym} 240 140 0 0 {name=l113 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} 280 110 1 0 {name=l114 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} 280 170 3 0 {name=l115 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} 280 140 2 0 {name=l116 sig_type=std_logic lab=VSS}
-C {REY_ATR_SKY130A/REYATR_NCH_4C5F0.sym} 480 140 0 0 {name=xfill_n2b_0}
-C {devices/lab_pin.sym} 480 140 0 0 {name=l117 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} 520 110 1 0 {name=l118 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} 520 170 3 0 {name=l119 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} 520 140 2 0 {name=l120 sig_type=std_logic lab=VSS}
+T {Holds the inputs in power down} 0 300 0 0 0.4 0.4 {}
+C {REY_ATR_SKY130A/REYATR_NCH_4C5F0.sym} 60 440 0 0 {name=xn_off4}
+C {devices/lab_pin.sym} 60 440 0 0 {name=l113 sig_type=std_logic lab=PWRUP_N_1V8}
+C {devices/lab_pin.sym} 100 410 1 0 {name=l114 sig_type=std_logic lab=VIN}
+C {devices/lab_pin.sym} 100 470 3 0 {name=l115 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 100 440 2 0 {name=l116 sig_type=std_logic lab=VSS}
+C {REY_ATR_SKY130A/REYATR_NCH_4C5F0.sym} 300 440 0 0 {name=xn_off5}
+C {devices/lab_pin.sym} 300 440 0 0 {name=l117 sig_type=std_logic lab=PWRUP_N_1V8}
+C {devices/lab_pin.sym} 340 410 1 0 {name=l118 sig_type=std_logic lab=VIP}
+C {devices/lab_pin.sym} 340 470 3 0 {name=l119 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 340 440 2 0 {name=l120 sig_type=std_logic lab=VSS}
 T {Taps below the capacitors} 540 40 0 0 0.4 0.4 {}
 C {REY_TR_SKY130A/REYTR_TAPCELLB_CV.sym} 640 140 0 0 {name=xtap_a[16:0]}
 C {devices/lab_pin.sym} 640 120 1 0 {name=l121 sig_type=std_logic lab=VDD_1V8}

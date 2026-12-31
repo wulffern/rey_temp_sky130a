@@ -65,9 +65,9 @@ C {devices/lab_pin.sym} -700 -140 0 0 {name=l33 sig_type=std_logic lab=PWRUP_N_1
 C {devices/lab_pin.sym} -660 -170 1 0 {name=l34 sig_type=std_logic lab=IBC}
 C {devices/lab_pin.sym} -660 -110 3 0 {name=l35 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} -660 -140 2 0 {name=l36 sig_type=std_logic lab=VSS}
-C {REY_ATR_SKY130A/REYATR_NCH_2C5F0.sym} -440 -140 0 0 {name=xfill_n_bias_0}
-C {devices/lab_pin.sym} -440 -140 0 0 {name=l37 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} -400 -170 1 0 {name=l38 sig_type=std_logic lab=VSS}
+C {REY_ATR_SKY130A/REYATR_NCH_2C5F0.sym} -440 -140 0 0 {name=xn_off4}
+C {devices/lab_pin.sym} -440 -140 0 0 {name=l37 sig_type=std_logic lab=PWRUP_N_1V8}
+C {devices/lab_pin.sym} -400 -170 1 0 {name=l38 sig_type=std_logic lab=VO1}
 C {devices/lab_pin.sym} -400 -110 3 0 {name=l39 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} -400 -140 2 0 {name=l40 sig_type=std_logic lab=VSS}
 T {Differential pair} -160 -710 0 0 0.4 0.4 {}

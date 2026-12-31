@@ -5,8 +5,6 @@ timestamp 1798671600
 << checkpaint >>
 rect 0 0 1600 6400
 << locali >>
-rect 0 770 1600 830
-rect 770 200 830 800
 rect 996 1560 1056 4920
 rect 1122 2360 1182 5720
 rect 0 2040 704 2120
@@ -14,11 +12,17 @@ rect 0 2840 704 2920
 rect 0 3640 704 3720
 rect 0 4440 704 4520
 rect 0 1240 704 1320
+rect 0 440 704 520
 rect 0 5240 704 5320
+rect 1122 880 1182 1680
 rect 1120 2440 1184 2520
 rect 608 5560 1056 5640
 rect 1120 1640 1184 1720
-rect -96 1560 96 1640
+rect 608 760 1056 840
+rect -96 760 96 840
+use REYATR_NCH_4C5F0 xn_off5 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 400
+box 0 400 1600 1200
 use REYATR_NCH_4C5F0 xn_off2 ../REY_ATR_SKY130A
 transform 1 0 0 0 1 1200
 box 0 1200 1600 2000
@@ -37,9 +41,6 @@ box 0 4400 1600 5200
 use REYATR_NCH_4C5F0 xn_out2 ../REY_ATR_SKY130A
 transform 1 0 0 0 1 5200
 box 0 5200 1600 6000
-use REYATR_NCH_4C5F0 xfill_n1b_0 ../REY_ATR_SKY130A
-transform 1 0 0 0 1 400
-box 0 400 1600 1200
 use REYATR_NCH_4CTAPBOTS xstack_n1b_bot ../REY_ATR_SKY130A
 transform 1 0 0 0 1 0
 box 0 0 1600 400
@@ -53,8 +54,10 @@ flabel locali s 608 5560 1056 5640 0 FreeSans 400 0 0 0 OB
 port 2 nsew signal bidirectional
 flabel locali s 1120 1640 1184 1720 0 FreeSans 400 0 0 0 PWRUP_N_1V8
 port 3 nsew power bidirectional
-flabel locali s -96 1560 96 1640 0 FreeSans 400 0 0 0 VSS
-port 4 nsew ground bidirectional
+flabel locali s 608 760 1056 840 0 FreeSans 400 0 0 0 VIP
+port 4 nsew signal bidirectional
+flabel locali s -96 760 96 840 0 FreeSans 400 0 0 0 VSS
+port 5 nsew ground bidirectional
 << properties >>
 string FIXED_BBOX 0 0 1600 6400
 << end >>

@@ -7,7 +7,7 @@
      3   chi0   mir_a        cb<2>  in_a   in_b   fill         mir_b  chi3
      2   cb     mir_a  vcp   cb<3>  in_a   in_b   fill   vo    mir_b  off3
      1   cb     off1         cb<4>  in_a   in_b   fill         off2   cbd1
-     0   cb     fill   vcp   cb<5>  in_c1  in_c2  fill   vo    fill   fill
+     0   cb     off4   vcp   cb<5>  in_c1  in_c2  fill   vo    off5   fill
 
 The order of the rows gives every net between the columns a
 straight line of its own on M3. VDD_1V8 and VSS are bars on M3 along the upper
@@ -106,7 +106,7 @@ class REYTEMP_OTA(SidecarCell):
     class n1a(Mirror):
         group = "nmos"
         diode, out = r"xn_mir_a<\d>", "xn_out1"
-        below = ["xn_off1"]
+        below = ["xn_off4", "xn_off1"]
 
     class c_a(_Caps):
         match = r"^(xc_vcp<\d>|xc_vo<0>)$"
@@ -169,7 +169,7 @@ class REYTEMP_OTA(SidecarCell):
     class n1b(Mirror):
         group = "nmos"
         diode, out = r"xn_mir_b<\d>", "xn_out2"
-        below = ["xn_off2"]
+        below = ["xn_off5", "xn_off2"]
 
     class n2b(_Col):
         match = r"^(xn_cbd1|xn_off3|xn_ch[io][13]|xfill_n2b_\d+)$"
@@ -229,12 +229,14 @@ class REYTEMP_OTA(SidecarCell):
                 at("xpair_b", "DB"))
             + a("CHOP_N", [("xn2a", TALL, "on"), ("xn2b", TALL, "on")],
                 vin(-3.5))
-            + a("VIN", [("xn2a", TWO, ""), ("xn2b", TWO, "")])
+            + a("VIN", [("xn2a", TWO, ""), ("xn1a", TWO, "M2"),
+                        ("xn2b", TWO, "")], vin(0))
             + a("GA", [("xn2a", TWO, ""), ("xpair_a", TALL, "on")],
                 at("xn2a", "GA"))
             + a("GB", [("xn2b", TWO, ""), ("xpair_b", TALL, "on")],
                 at("xn2b", "GB"))
-            + a("VIP", [("xn2a", TWO, ""), ("xn2b", TWO, "")])
+            + a("VIP", [("xn2a", TWO, ""), ("xn1b", TWO, "M2"),
+                        ("xn2b", TWO, "")], at("xn2a", "VIP"))
             + a("VBP", [("xn2a", TWO, ""), ("xp_d", TWO, "M2"),
                         ("xn2b", TWO, "")], at("xn2a", "VBP"))
             #- inside the gates below, the same on both sides
