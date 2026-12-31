@@ -1,6 +1,6 @@
 # REY_TEMP plan
 
-Status 2026-12-31: schematics drawn and simulated. Three blocks have a layout,
+Status 2026-12-31: schematics drawn and simulated. Four blocks have a layout,
 clean in DRC, LVS and antenna. The rows are 32 um:
 
 | Block | um | What |
@@ -8,6 +8,7 @@ clean in DRC, LVS and antenna. The rows are 32 um:
 | `REYTEMP_OSC` | 80 x 32 | Two halves, `REYTEMP_CMP`, mirrored, each with its part of the latch |
 | `REYTEMP_OTA` | 80 x 32 | The chopped amplifier, with 8 of the capacitors. The input pair is a `DiffPair` in the middle |
 | `REYTEMP_BIP` | 24 x 24 | Q1 in the middle of the eight of Q2, `REYTEMP_PNP` on the 8 um grid |
+| `REYTEMP_MIR` | 40 x 32 | The pmos of `REYTEMP_BIAS`: mirror, cascodes, start-up. A block of the layout only |
 
 The rest has no layout yet, `REY_TEMP.mag` and the Tiny Tapeout `.mag` are the
 empty template.
@@ -73,42 +74,39 @@ tile.
 
 Layout first, few simulations until it is done.
 
-1. **Power down, in the schematic.** Every high impedance node shall be held when
-   PWRUP_1V8 is low. Today VC, VR1 with VD2, VTAIL, OA and OB of the amplifier,
-   and VS and VO1 of the comparators float. Tried in a copy of the netlist, where
-   it starts in all nine cases and the accuracy is the same, but not drawn yet:
-   - `REYTEMP_OTA`: an nmos on PWRUP_N_1V8 from VIN and one from VIP to VSS, 4C5F0,
-     in the places of `xfill_n1a_0` and `xfill_n1b_0`.
-   - `REYTEMP_CMP`: an nmos on PWRUP_N_1V8 from VO1 to VSS, 2C5F0, in the place of
-     `xfill_n_bias_0`.
-   - `REYTEMP_BIAS`: the source of `xp_su1` to VDS instead of VDD_1V8, so that the
-     start-up branch is off too.
-   The other nodes follow through transistors that are on. That has not been
-   checked with a simulation of the resistance at each node.
-2. **A drain on locali for the gates on LPI**, the 12 transistors of the mirror:
-   `Mirror` in cicpy gets an `off` transistor, as `DiffPair` has, and
-   `REYTEMP_BIAS` two pmos that are always off, one in each column.
-3. **Layout of `REYTEMP_BIAS`**, one row, about 144 um of the 161:
+1. **The rest of `REYTEMP_BIAS`**, one row, about 144 um of the 161. The sidecar has
+   only `REYTEMP_MIR` in it so far, so its `.mag` is not in the repository:
 
    | What | um |
    |:--|--:|
-   | 30 pmos in five columns, with five free places | 40 |
+   | `REYTEMP_MIR`, done | 40 |
    | 7 nmos in one column | 8 |
    | Tap cells between them, with 3 or 4 capacitors above | 8 |
    | 26 resistors in four columns of seven, with up to 32 capacitors above | 64 |
    | `REYTEMP_BIP`, with 3 capacitors in the 8 um above it | 24 |
 
-   All 35 capacitors fit. The pmos part comes first.
-4. **Layout of `REYTEMP_SD`**, flip-flops as far from the timing capacitors as the
+   All 35 capacitors fit. The nmos and the tap cells come next.
+2. **Layout of `REYTEMP_SD`**, flip-flops as far from the timing capacitors as the
    tile allows, then the top. The oscillator and the amplifier are one row,
    `REYTEMP_BIAS` the second, and the third is free for the logic.
-5. DRC, LVS and extraction, then corners and mismatch on the extracted layout.
-6. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
+3. DRC, LVS and extraction, then corners and mismatch on the extracted layout.
+4. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
    put the new numbers in the README.
+
+## Power down
+
+VIN, VIP and VO1 have an nmos on PWRUP_N_1V8, and the start-up branch is after
+`xp_tail0`. In an operating point at 125 C, VC, VR1, VD2, VTAIL, VS and VO1 are below
+0.1 V. SA, SB and SC, between the mirror and its cascodes, are 0.05 V below the
+supply, and OA and OB are held high through the switches.
+
+The flip-flops of `REYTEMP_SD` have no reset, so an operating point can put them at
+half the supply, with a large current. Use a transient for the current in power
+down.
 
 ## Simulations on 2026-12-31
 
-With the switches of today and the new amplifier, before the power down above.
+With the switches of today and the new amplifier, before the power down above and the two transistors on LPI.
 The README still has the numbers from before that.
 
 - Typical: +-0.05 C, and 0.11 C at most when calibrated at 25 C.
@@ -136,9 +134,4 @@ The README still has the numbers from before that.
   6.6 mV, and there is room in the column of `xp_pwr2`.
 - **GitHub Pages** must be turned on for the repository before DOCS can pass, and
   LVS in GitHub Actions fails until the top has a layout.
-- **Common rules.** Power down on high impedance nodes, a drain on locali for
-  sensitive gates, pairs beside each other and mirrored, two cuts in every via:
-  they hold for all IPs. Suggested place is `cpdk`, since they do not depend on
-  the technology, with a link from the guide in `tech_sky130A` and from AGENTS.md.
-  Not decided.
 - **Supply noise** is not simulated.

@@ -221,6 +221,13 @@ def bias():
     s.text("Startup", x - 60, y + 130)
     pch(s, "2C5F0", "xp_su1", x, y + 270, "VSU", "VDS", "VSU")
     pch(s, "2C5F0", "xp_su2", x + 260, y + 270, "VC", "VSU", "VC")
+    s.text("Always off: a drain on the gates of the mirror, and fill",
+           x + 1700, y - 150)
+    pch(s, "2C5F0", "xp_tie1", x + 1760, y, VDD, VDD, "LPI")
+    pch(s, "2C5F0", "xp_tie2", x + 2000, y, VDD, VDD, "LPI")
+    for i, c in enumerate(("cas1", "cas2")):
+        pch(s, "4C5F0", f"xfill_{c}_0", x + 1760 + 240*i, y + 250, VDD, VDD, VDD)
+    pch(s, "4C5F0", "xfill_start", x + 2240, y + 250, VDD, VDD, VDD, 3)
     s.text("Compensation", x - 60, y + 400)
     cap(s, "xc_lpi", x + 40, y + 540, VDD, "LPI", NC_LPI)
     cap(s, "xc_vdt", x + 300, y + 540, VSS, "VD2", NC_VD2)

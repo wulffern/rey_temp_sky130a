@@ -1,0 +1,68 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 6400
+<< locali >>
+rect 1058 5680 1118 5950
+rect 802 5890 1088 5950
+rect 996 760 1056 3240
+rect 1122 840 1182 4920
+rect 832 5570 992 5630
+rect 932 5250 992 5600
+rect 962 5250 1182 5310
+rect 1122 4850 1182 5280
+rect 0 440 704 520
+rect 0 1240 704 1320
+rect 0 2040 704 2120
+rect 0 2840 704 2920
+rect 0 4440 704 4520
+rect 0 3640 704 3720
+rect 0 5240 704 5320
+rect 1120 840 1184 920
+rect 608 760 1056 840
+rect 608 3960 1056 4040
+rect 608 4760 1056 4840
+rect -96 5560 96 5640
+use REYATR_PCH_4C5F0 xp_src_a<0> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 400
+box 0 400 1600 1200
+use REYATR_PCH_4C5F0 xp_src_a<1> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 1200
+box 0 1200 1600 2000
+use REYATR_PCH_4C5F0 xp_src_a<2> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 2000
+box 0 2000 1600 2800
+use REYATR_PCH_4C5F0 xp_src_a<3> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 2800
+box 0 2800 1600 3600
+use REYATR_PCH_4C5F0 xp_src_m0 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 3600
+box 0 3600 1600 4400
+use REYATR_PCH_4C5F0 xp_src_c<0> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 4400
+box 0 4400 1600 5200
+use REYATR_PCH_2C5F0 xp_tie1 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 5200
+box 0 5200 1600 6000
+use REYATR_PCH_4CTAPBOTS xstack_src1_bot ../REY_ATR_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 400
+use REYATR_PCH_4CTAPTOPS xstack_src1_top ../REY_ATR_SKY130A
+transform 1 0 0 0 1 6000
+box 0 6000 1600 6400
+<< labels >>
+flabel locali s 1120 840 1184 920 0 FreeSans 400 0 0 0 LPI
+port 1 nsew signal bidirectional
+flabel locali s 608 760 1056 840 0 FreeSans 400 0 0 0 SA
+port 2 nsew signal bidirectional
+flabel locali s 608 3960 1056 4040 0 FreeSans 400 0 0 0 SB0
+port 3 nsew signal bidirectional
+flabel locali s 608 4760 1056 4840 0 FreeSans 400 0 0 0 SC<0>
+port 4 nsew signal bidirectional
+flabel locali s -96 5560 96 5640 0 FreeSans 400 0 0 0 VDD_1V8
+port 5 nsew power bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 6400
+<< end >>
