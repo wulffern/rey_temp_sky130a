@@ -72,7 +72,7 @@ set fend = .raw
 foreach vtemp {temperatures}
   option temp=$vtemp
   tran 1n 36u
-  write {cicname}_$vtemp$fend
+  write {cicname}_T$vtemp$fend
 end
 quit
 .endc

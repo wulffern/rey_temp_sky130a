@@ -3,7 +3,7 @@
 echo "MEAS_START"
 set fend = .raw
 foreach vtemp {temperatures}
-load {cicname}_$vtemp$fend
+load {cicname}_T$vtemp$fend
 
 *- four periods in each state, 1.9 us after the pins changed
 meas tran a00s_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=1 TD=3.9u
