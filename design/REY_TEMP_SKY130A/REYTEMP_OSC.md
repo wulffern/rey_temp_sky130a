@@ -1,3 +1,7 @@
-Relaxation oscillator. One current charges both capacitors in turn: the latch
-opens the switch to one of them, and holds the other at VSS. The half period ends when
-the capacitor reaches VC.
+Relaxation oscillator made of two equal halves that reset each other. The current
+goes to the capacitor of the half that is not in reset. When it reaches VC, that
+half resets the other one's switch, and the current goes over to the other
+capacitor.
+
+`START` is on VSS in one half and on the power down in the other, so the
+oscillator starts from the same state every time.

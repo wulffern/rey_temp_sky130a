@@ -34,8 +34,8 @@ SLOPE = 0.0056
 VC25 = 0.742            # V_C at 25 C
 IDD = {"a": 86e-6, "b": 127e-6}    # A at 25 C, see tran_Sch_typical
 FMIN = 1e-4             # Hz, the time since calibration: about three hours
-GROUPS = [("swap", r"xp_(src|cas)_m|xt_swp"),
-          ("chop", r"xota0\.(xp_in_[ab]|xn_mir|xp_out|xn_out|xt_|xn_off[12])"),
+GROUPS = [("swap", r"xp_(src|cas)_m|xn_swp"),
+          ("chop", r"xota0\.(xp_in_[ab]|xn_mir|xp_out|xn_out|xn_ch|xn_off[12])"),
           ("rest", r".")]
 HEAD = f"""* noise
 .lib "{PDK}/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
@@ -121,13 +121,15 @@ write {name}.raw
 
 
 def comparator():
-    """Flicker k/f relative to V_C, and the rms noise of one decision."""
+    """Flicker k/f relative to V_C, and the rms noise of one decision. START
+    is high, which turns the switch off, and the sources are on the nodes
+    inside the cell."""
     ngspice("cmp", HEAD + f"""VCC VC 0 {VC25}
-VT VT VC dc 0 ac 1
+VT xc.vt VC dc 0 ac 1
 IB 0 IBC 1.18u
-VO CMPO 0 0.9
+VO xc.cmpo 0 0.9
 HN no 0 VO 1e6
-XC VC VT VSS VDD IBC PW PWN VDD VSS CMPO REYTEMP_CMP
+XC VC VSS VSS VDD IBC PW PWN VDD VSS RSTN Q REYTEMP_CMP
 .control
 op
 noise v(no) VT dec 10 1 1g

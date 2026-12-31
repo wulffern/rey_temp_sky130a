@@ -61,6 +61,166 @@
             "y2": 8800,
             "layer": "PR",
             "net": "",
+            "name": "cut_M1M3_1x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3200,
+                    "y2": 8400,
+                    "layer": "M1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 600,
+                    "x2": 2900,
+                    "y2": 3200,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 5200,
+                    "x2": 2900,
+                    "y2": 7800,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3400,
+                    "y2": 8800,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 600,
+                    "x2": 3100,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 5400,
+                    "x2": 3100,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3400,
+                    "y2": 8800,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 8800,
+            "y2": 3400,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M1M3_2x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8400,
+                    "y2": 3200,
+                    "layer": "M1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3200,
+                    "y2": 2900,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5200,
+                    "y1": 300,
+                    "x2": 7800,
+                    "y2": 2900,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3400,
+                    "y2": 3100,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 300,
+                    "x2": 8200,
+                    "y2": 3100,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 3400,
+            "y2": 8800,
+            "layer": "PR",
+            "net": "",
             "name": "cut_M2M3_1x2",
             "has_pr": false,
             "abstract": false,
@@ -107,6 +267,77 @@
             ]
         },
         {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 8800,
+            "y2": 8800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M2M3_2x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 8800,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 600,
+                    "x2": 3400,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 5400,
+                    "x2": 3400,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 600,
+                    "x2": 8200,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 5400,
+                    "x2": 8200,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 8800,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
             "class": "SidecarCell",
             "x1": 0,
             "y1": 0,
@@ -123,7 +354,6 @@
                 "class": "",
                 "name": "REYTEMP_OSC_BLK_B",
                 "nodes": [
-                    "CMPO_B",
                     "IBC<0>",
                     "IT",
                     "PWRUP_1V8",
@@ -144,13 +374,14 @@
                             "VC",
                             "IT",
                             "RST_A",
-                            "RST_B",
+                            "PWRUP_N_1V8",
                             "IBC<0>",
                             "PWRUP_1V8",
                             "PWRUP_N_1V8",
                             "VDD_1V8",
                             "VSS",
-                            "CMPO_B"
+                            "RST_B",
+                            "OSC_N"
                         ],
                         "properties": {},
                         "subcktName": "REYTEMP_CMP",
@@ -190,11 +421,11 @@
                         },
                         {
                             "class": "Port",
-                            "x1": 349300,
-                            "y1": 270500,
-                            "x2": 352300,
-                            "y2": 280000,
-                            "layer": "M3",
+                            "x1": 193600,
+                            "y1": 278000,
+                            "x2": 209600,
+                            "y2": 282000,
+                            "layer": "M1",
                             "net": "",
                             "name": "IT",
                             "spicePort": true,
@@ -205,7 +436,7 @@
                             "x1": 168500,
                             "y1": 44000,
                             "x2": 171500,
-                            "y2": 300500,
+                            "y2": 298700,
                             "layer": "M2",
                             "net": "",
                             "name": "RST_A",
@@ -214,15 +445,15 @@
                         },
                         {
                             "class": "Port",
-                            "x1": 212800,
-                            "y1": 282000,
-                            "x2": 216000,
-                            "y2": 286000,
-                            "layer": "M1",
+                            "x1": 160000,
+                            "y1": 135350,
+                            "x2": 163000,
+                            "y2": 138350,
+                            "layer": "M3",
                             "net": "",
-                            "name": "RST_B",
+                            "name": "PWRUP_N_1V8",
                             "spicePort": true,
-                            "childName": "RST_N"
+                            "childName": "START"
                         },
                         {
                             "class": "Port",
@@ -286,15 +517,27 @@
                         },
                         {
                             "class": "Port",
-                            "x1": 204500,
-                            "y1": 38500,
-                            "x2": 207500,
-                            "y2": 240000,
+                            "x1": 212900,
+                            "y1": 176000,
+                            "x2": 215900,
+                            "y2": 285500,
                             "layer": "M2",
                             "net": "",
-                            "name": "CMPO_B",
+                            "name": "RST_B",
                             "spicePort": true,
-                            "childName": "CMPO"
+                            "childName": "RST_N"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 171200,
+                            "y1": 206500,
+                            "x2": 180800,
+                            "y2": 209500,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "OSC_N",
+                            "spicePort": true,
+                            "childName": "Q"
                         },
                         {
                             "class": "Text",
@@ -316,17 +559,6 @@
                 },
                 {
                     "class": "Port",
-                    "x1": 204500,
-                    "y1": 38500,
-                    "x2": 207500,
-                    "y2": 240000,
-                    "layer": "M2",
-                    "net": "",
-                    "name": "CMPO_B",
-                    "spicePort": true
-                },
-                {
-                    "class": "Port",
                     "x1": 52900,
                     "y1": 284000,
                     "x2": 55900,
@@ -338,11 +570,11 @@
                 },
                 {
                     "class": "Port",
-                    "x1": 349300,
-                    "y1": 270500,
-                    "x2": 352300,
-                    "y2": 280000,
-                    "layer": "M3",
+                    "x1": 193600,
+                    "y1": 278000,
+                    "x2": 209600,
+                    "y2": 282000,
+                    "layer": "M1",
                     "net": "",
                     "name": "IT",
                     "spicePort": true
@@ -374,7 +606,7 @@
                     "x1": 168500,
                     "y1": 44000,
                     "x2": 171500,
-                    "y2": 300500,
+                    "y2": 298700,
                     "layer": "M2",
                     "net": "",
                     "name": "RST_A",
@@ -382,11 +614,11 @@
                 },
                 {
                     "class": "Port",
-                    "x1": 212800,
-                    "y1": 282000,
-                    "x2": 216000,
-                    "y2": 286000,
-                    "layer": "M1",
+                    "x1": 212900,
+                    "y1": 176000,
+                    "x2": 215900,
+                    "y2": 285500,
+                    "layer": "M2",
                     "net": "",
                     "name": "RST_B",
                     "spicePort": true
@@ -442,18 +674,6 @@
                     },
                     "ports": [
                         {
-                            "x1": 204500.0,
-                            "y1": 38500.0,
-                            "x2": 207500.0,
-                            "y2": 240000.0,
-                            "layer": "M2",
-                            "net": "CMPO_B",
-                            "name": "CMPO_B",
-                            "routeLayer": "M2",
-                            "side": "boundary",
-                            "spicePort": false
-                        },
-                        {
                             "x1": 52900.0,
                             "y1": 284000.0,
                             "x2": 55900.0,
@@ -466,14 +686,14 @@
                             "spicePort": false
                         },
                         {
-                            "x1": 349300.0,
-                            "y1": 270500.0,
-                            "x2": 352300.0,
-                            "y2": 280000.0,
-                            "layer": "M3",
+                            "x1": 193600.0,
+                            "y1": 278000.0,
+                            "x2": 209600.0,
+                            "y2": 282000.0,
+                            "layer": "M1",
                             "net": "IT",
                             "name": "IT",
-                            "routeLayer": "M3",
+                            "routeLayer": "M1",
                             "side": "boundary",
                             "spicePort": false
                         },
@@ -490,14 +710,14 @@
                             "spicePort": false
                         },
                         {
-                            "x1": 132900.0,
-                            "y1": 82000.0,
-                            "x2": 135900.0,
-                            "y2": 286000.0,
-                            "layer": "M2",
+                            "x1": 160000.0,
+                            "y1": 135350.0,
+                            "x2": 163000.0,
+                            "y2": 138350.0,
+                            "layer": "M3",
                             "net": "PWRUP_N_1V8",
                             "name": "PWRUP_N_1V8",
-                            "routeLayer": "M2",
+                            "routeLayer": "M3",
                             "side": "boundary",
                             "spicePort": false
                         },
@@ -505,7 +725,7 @@
                             "x1": 168500.0,
                             "y1": 44000.0,
                             "x2": 171500.0,
-                            "y2": 300500.0,
+                            "y2": 298700.0,
                             "layer": "M2",
                             "net": "RST_A",
                             "name": "RST_A",
@@ -514,14 +734,14 @@
                             "spicePort": false
                         },
                         {
-                            "x1": 212800.0,
-                            "y1": 282000.0,
-                            "x2": 216000.0,
-                            "y2": 286000.0,
-                            "layer": "M1",
+                            "x1": 212900.0,
+                            "y1": 176000.0,
+                            "x2": 215900.0,
+                            "y2": 285500.0,
+                            "layer": "M2",
                             "net": "RST_B",
                             "name": "RST_B",
-                            "routeLayer": "M1",
+                            "routeLayer": "M2",
                             "side": "boundary",
                             "spicePort": false
                         },
@@ -577,18 +797,6 @@
                             },
                             "ports": [
                                 {
-                                    "x1": 204500.0,
-                                    "y1": 38500.0,
-                                    "x2": 207500.0,
-                                    "y2": 240000.0,
-                                    "layer": "M2",
-                                    "net": "CMPO_B",
-                                    "name": "CMPO_B",
-                                    "routeLayer": "M2",
-                                    "side": "boundary",
-                                    "spicePort": false
-                                },
-                                {
                                     "x1": 52900.0,
                                     "y1": 284000.0,
                                     "x2": 55900.0,
@@ -601,14 +809,14 @@
                                     "spicePort": false
                                 },
                                 {
-                                    "x1": 349300.0,
-                                    "y1": 270500.0,
-                                    "x2": 352300.0,
-                                    "y2": 280000.0,
-                                    "layer": "M3",
+                                    "x1": 193600.0,
+                                    "y1": 278000.0,
+                                    "x2": 209600.0,
+                                    "y2": 282000.0,
+                                    "layer": "M1",
                                     "net": "IT",
                                     "name": "IT",
-                                    "routeLayer": "M3",
+                                    "routeLayer": "M1",
                                     "side": "boundary",
                                     "spicePort": false
                                 },
@@ -625,14 +833,14 @@
                                     "spicePort": false
                                 },
                                 {
-                                    "x1": 132900.0,
-                                    "y1": 82000.0,
-                                    "x2": 135900.0,
-                                    "y2": 286000.0,
-                                    "layer": "M2",
+                                    "x1": 160000.0,
+                                    "y1": 135350.0,
+                                    "x2": 163000.0,
+                                    "y2": 138350.0,
+                                    "layer": "M3",
                                     "net": "PWRUP_N_1V8",
                                     "name": "PWRUP_N_1V8",
-                                    "routeLayer": "M2",
+                                    "routeLayer": "M3",
                                     "side": "boundary",
                                     "spicePort": false
                                 },
@@ -640,7 +848,7 @@
                                     "x1": 168500.0,
                                     "y1": 44000.0,
                                     "x2": 171500.0,
-                                    "y2": 300500.0,
+                                    "y2": 298700.0,
                                     "layer": "M2",
                                     "net": "RST_A",
                                     "name": "RST_A",
@@ -649,14 +857,14 @@
                                     "spicePort": false
                                 },
                                 {
-                                    "x1": 212800.0,
-                                    "y1": 282000.0,
-                                    "x2": 216000.0,
-                                    "y2": 286000.0,
-                                    "layer": "M1",
+                                    "x1": 212900.0,
+                                    "y1": 176000.0,
+                                    "x2": 215900.0,
+                                    "y2": 285500.0,
+                                    "layer": "M2",
                                     "net": "RST_B",
                                     "name": "RST_B",
-                                    "routeLayer": "M1",
+                                    "routeLayer": "M2",
                                     "side": "boundary",
                                     "spicePort": false
                                 },

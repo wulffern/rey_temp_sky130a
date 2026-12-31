@@ -17,9 +17,9 @@ T0 = 273.15
 
 #- From tran_Sch_typical. mu = K r/(1 + K r), r = fa/fb, is close to a straight
 #- line in temperature: K scales Delta V so that its slope cancels that of V_C.
-#- Refit with fit() when the schematic or the layout changes.
-K = 1.215
-POLY = [735.898, -8.783]
+#- Refit with fit.py when the schematic or the layout changes.
+K = 1.255
+POLY = [735.882, -14.745]
 
 
 def rate(bits, fs):

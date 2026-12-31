@@ -8,8 +8,8 @@ rect 0 0 1600 1600
 rect 672 760 992 840
 rect 1056 840 1120 920
 rect -96 760 96 840
-rect 544 600 864 680
-use REYATR_NCH_2C1F2 xn_steer1 ../REY_ATR_SKY130A
+rect 544 440 864 520
+use REYATR_LVT_NCH_2C5F0 xn_steer1 ../REY_ATR_SKY130A
 transform 1 0 0 0 1 400
 box 0 400 1600 1200
 use REYATR_NCH_2CTAPBOTS xstack_n_steer_bot ../REY_ATR_SKY130A
@@ -25,7 +25,7 @@ flabel locali s 1056 840 1120 920 0 FreeSans 400 0 0 0 RST_N
 port 2 nsew signal bidirectional
 flabel locali s -96 760 96 840 0 FreeSans 400 0 0 0 VSS
 port 3 nsew ground bidirectional
-flabel locali s 544 600 864 680 0 FreeSans 400 0 0 0 VT
+flabel locali s 544 440 864 520 0 FreeSans 400 0 0 0 VT
 port 4 nsew signal bidirectional
 << properties >>
 string FIXED_BBOX 0 0 1600 1600

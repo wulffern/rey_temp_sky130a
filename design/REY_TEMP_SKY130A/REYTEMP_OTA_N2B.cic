@@ -1,0 +1,2531 @@
+{
+    "cells": [
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 4000,
+            "y2": 4000,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M1M2_1x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3800,
+                    "y2": 3800,
+                    "layer": "M1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 600,
+                    "x2": 3200,
+                    "y2": 3200,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 4000,
+                    "y2": 4000,
+                    "layer": "M2",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 3400,
+            "y2": 8800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M1M2_1x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3200,
+                    "y2": 8400,
+                    "layer": "M1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 600,
+                    "x2": 2900,
+                    "y2": 3200,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 5200,
+                    "x2": 2900,
+                    "y2": 7800,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3400,
+                    "y2": 8800,
+                    "layer": "M2",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 8800,
+            "y2": 3400,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M1M2_2x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8400,
+                    "y2": 3200,
+                    "layer": "M1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3200,
+                    "y2": 2900,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5200,
+                    "y1": 300,
+                    "x2": 7800,
+                    "y2": 2900,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M2",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 3400,
+            "y2": 8800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M1M3_1x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3200,
+                    "y2": 8400,
+                    "layer": "M1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 600,
+                    "x2": 2900,
+                    "y2": 3200,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 5200,
+                    "x2": 2900,
+                    "y2": 7800,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3400,
+                    "y2": 8800,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 600,
+                    "x2": 3100,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 5400,
+                    "x2": 3100,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3400,
+                    "y2": 8800,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 8800,
+            "y2": 3400,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M1M3_2x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8400,
+                    "y2": 3200,
+                    "layer": "M1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3200,
+                    "y2": 2900,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5200,
+                    "y1": 300,
+                    "x2": 7800,
+                    "y2": 2900,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3400,
+                    "y2": 3100,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 300,
+                    "x2": 8200,
+                    "y2": 3100,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 9600,
+            "y2": 3800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M1M4_2x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8400,
+                    "y2": 3200,
+                    "layer": "M1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3200,
+                    "y2": 2900,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5200,
+                    "y1": 300,
+                    "x2": 7800,
+                    "y2": 2900,
+                    "layer": "VIA1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3400,
+                    "y2": 3100,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 300,
+                    "x2": 8200,
+                    "y2": 3100,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3400,
+                    "y2": 3100,
+                    "layer": "VIA3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 300,
+                    "x2": 8200,
+                    "y2": 3100,
+                    "layer": "VIA3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 9600,
+                    "y2": 3800,
+                    "layer": "M4",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 4000,
+            "y2": 4000,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M2M3_1x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 4000,
+                    "y2": 4000,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 600,
+                    "x2": 3400,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 4000,
+                    "y2": 4000,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 3400,
+            "y2": 8800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M2M3_1x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3400,
+                    "y2": 8800,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 600,
+                    "x2": 3100,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 5400,
+                    "x2": 3100,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3400,
+                    "y2": 8800,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 8800,
+            "y2": 3400,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M2M3_2x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3400,
+                    "y2": 3100,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 300,
+                    "x2": 8200,
+                    "y2": 3100,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 8800,
+            "y2": 8800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M2M3_2x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 8800,
+                    "layer": "M2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 600,
+                    "x2": 3400,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 5400,
+                    "x2": 3400,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 600,
+                    "x2": 8200,
+                    "y2": 3400,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 5400,
+                    "x2": 8200,
+                    "y2": 8200,
+                    "layer": "VIA2",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 8800,
+                    "layer": "M3",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 4400,
+            "y2": 4400,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M3M4_1x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 4000,
+                    "y2": 4000,
+                    "layer": "M3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 600,
+                    "x2": 3400,
+                    "y2": 3400,
+                    "layer": "VIA3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 4400,
+                    "y2": 4400,
+                    "layer": "M4",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 3800,
+            "y2": 9600,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M3M4_1x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3400,
+                    "y2": 8800,
+                    "layer": "M3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 600,
+                    "x2": 3100,
+                    "y2": 3400,
+                    "layer": "VIA3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 5400,
+                    "x2": 3100,
+                    "y2": 8200,
+                    "layer": "VIA3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3800,
+                    "y2": 9600,
+                    "layer": "M4",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 9600,
+            "y2": 3800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M3M4_2x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3400,
+                    "y2": 3100,
+                    "layer": "VIA3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 300,
+                    "x2": 8200,
+                    "y2": 3100,
+                    "layer": "VIA3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 9600,
+                    "y2": 3800,
+                    "layer": "M4",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 9600,
+            "y2": 4800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M3M5_2x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 8800,
+                    "y2": 3400,
+                    "layer": "M3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3400,
+                    "y2": 3100,
+                    "layer": "VIA3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5400,
+                    "y1": 300,
+                    "x2": 8200,
+                    "y2": 3100,
+                    "layer": "VIA3",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 9600,
+                    "y2": 3800,
+                    "layer": "M4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3800,
+                    "y2": 3500,
+                    "layer": "VIA4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5800,
+                    "y1": 300,
+                    "x2": 9000,
+                    "y2": 3500,
+                    "layer": "VIA4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 9600,
+                    "y2": 4800,
+                    "layer": "M5",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 4800,
+            "y2": 4800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M4M5_1x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 4400,
+                    "y2": 4400,
+                    "layer": "M4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 600,
+                    "x2": 3800,
+                    "y2": 3800,
+                    "layer": "VIA4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 4800,
+                    "y2": 4800,
+                    "layer": "M5",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 4800,
+            "y2": 9600,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M4M5_1x2",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 3800,
+                    "y2": 9600,
+                    "layer": "M4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 600,
+                    "x2": 3500,
+                    "y2": 3800,
+                    "layer": "VIA4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 300,
+                    "y1": 5800,
+                    "x2": 3500,
+                    "y2": 9000,
+                    "layer": "VIA4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 4800,
+                    "y2": 9600,
+                    "layer": "M5",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "cIcCore::Cell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 9600,
+            "y2": 4800,
+            "layer": "PR",
+            "net": "",
+            "name": "cut_M4M5_2x1",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {},
+            "children": [
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 9600,
+                    "y2": 3800,
+                    "layer": "M4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 600,
+                    "y1": 300,
+                    "x2": 3800,
+                    "y2": 3500,
+                    "layer": "VIA4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 5800,
+                    "y1": 300,
+                    "x2": 9000,
+                    "y2": 3500,
+                    "layer": "VIA4",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 9600,
+                    "y2": 4800,
+                    "layer": "M5",
+                    "net": ""
+                }
+            ]
+        },
+        {
+            "class": "SidecarCell",
+            "x1": 0,
+            "y1": 0,
+            "x2": 80000,
+            "y2": 320000,
+            "layer": "PR",
+            "net": "",
+            "name": "REYTEMP_OTA_N2B",
+            "has_pr": false,
+            "abstract": false,
+            "physicalOnly": false,
+            "libcell": false,
+            "ckt": {
+                "class": "",
+                "name": "REYTEMP_OTA_N2B",
+                "nodes": [
+                    "CHOP",
+                    "CHOP_N",
+                    "D3",
+                    "GB",
+                    "OB",
+                    "PWRUP_N_1V8",
+                    "VBP",
+                    "VIN",
+                    "VIP",
+                    "VO",
+                    "VSS"
+                ],
+                "properties": {},
+                "devices": [],
+                "instances": [
+                    {
+                        "class": "",
+                        "name": "xfill_n2b_0",
+                        "nodes": [
+                            "VSS",
+                            "VSS",
+                            "VSS",
+                            "VSS"
+                        ],
+                        "properties": {},
+                        "subcktName": "REYATR_NCH_4C5F0",
+                        "groupName": "xfill_n",
+                        "deviceName": "subckt",
+                        "groupTag": "2b_0"
+                    },
+                    {
+                        "class": "",
+                        "name": "xn_cbd1",
+                        "nodes": [
+                            "D3",
+                            "D3",
+                            "VSS",
+                            "VSS"
+                        ],
+                        "properties": {},
+                        "subcktName": "REYATR_NCH_4C5F0",
+                        "groupName": "xn_cbd",
+                        "deviceName": "subckt",
+                        "groupTag": "1"
+                    },
+                    {
+                        "class": "",
+                        "name": "xn_chi1",
+                        "nodes": [
+                            "VIP",
+                            "CHOP_N",
+                            "GB",
+                            "VSS"
+                        ],
+                        "properties": {},
+                        "subcktName": "REYATR_LVT_NCH_2C5F0",
+                        "groupName": "xn_chi",
+                        "deviceName": "subckt",
+                        "groupTag": "1"
+                    },
+                    {
+                        "class": "",
+                        "name": "xn_chi3",
+                        "nodes": [
+                            "VIN",
+                            "CHOP",
+                            "GB",
+                            "VSS"
+                        ],
+                        "properties": {},
+                        "subcktName": "REYATR_LVT_NCH_2C5F0",
+                        "groupName": "xn_chi",
+                        "deviceName": "subckt",
+                        "groupTag": "3"
+                    },
+                    {
+                        "class": "",
+                        "name": "xn_cho1",
+                        "nodes": [
+                            "OB",
+                            "CHOP_N",
+                            "VO",
+                            "VSS"
+                        ],
+                        "properties": {},
+                        "subcktName": "REYATR_LVT_NCH_2C5F0",
+                        "groupName": "xn_cho",
+                        "deviceName": "subckt",
+                        "groupTag": "1"
+                    },
+                    {
+                        "class": "",
+                        "name": "xn_cho3",
+                        "nodes": [
+                            "OB",
+                            "CHOP",
+                            "VBP",
+                            "VSS"
+                        ],
+                        "properties": {},
+                        "subcktName": "REYATR_LVT_NCH_2C5F0",
+                        "groupName": "xn_cho",
+                        "deviceName": "subckt",
+                        "groupTag": "3"
+                    },
+                    {
+                        "class": "",
+                        "name": "xn_off3",
+                        "nodes": [
+                            "D3",
+                            "PWRUP_N_1V8",
+                            "VSS",
+                            "VSS"
+                        ],
+                        "properties": {},
+                        "subcktName": "REYATR_NCH_4C5F0",
+                        "groupName": "xn_off",
+                        "deviceName": "subckt",
+                        "groupTag": "3"
+                    }
+                ]
+            },
+            "children": [
+                {
+                    "class": "Instance",
+                    "x1": 0,
+                    "y1": 60000,
+                    "x2": 80000,
+                    "y2": 100000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_NCH_4C5F0",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Port",
+                            "x1": 30400,
+                            "y1": 78000,
+                            "x2": 59200,
+                            "y2": 82000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "D3",
+                            "spicePort": true,
+                            "childName": "D"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 56000,
+                            "y1": 82000,
+                            "x2": 59200,
+                            "y2": 86000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "D3",
+                            "spicePort": true,
+                            "childName": "G"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 24000,
+                            "y1": 62000,
+                            "x2": 46400,
+                            "y2": 66000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VSS",
+                            "spicePort": true,
+                            "childName": "S"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": -4800,
+                            "y1": 78000,
+                            "x2": 4800,
+                            "y2": 82000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VSS",
+                            "spicePort": true,
+                            "childName": "B"
+                        },
+                        {
+                            "class": "Text",
+                            "x1": 40000,
+                            "y1": 80000,
+                            "x2": 40000,
+                            "y2": 80000,
+                            "layer": "TXT",
+                            "net": "",
+                            "name": "xn_cbd1"
+                        }
+                    ],
+                    "instanceName": "xn_cbd1",
+                    "angle": "",
+                    "cell": "REYATR_NCH_4C5F0D",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Instance",
+                    "x1": 0,
+                    "y1": 100000,
+                    "x2": 80000,
+                    "y2": 140000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_NCH_4C5F0",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Port",
+                            "x1": 30400,
+                            "y1": 118000,
+                            "x2": 52800,
+                            "y2": 122000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "D3",
+                            "spicePort": true,
+                            "childName": "D"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 56000,
+                            "y1": 122000,
+                            "x2": 59200,
+                            "y2": 126000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "PWRUP_N_1V8",
+                            "spicePort": true,
+                            "childName": "G"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 24000,
+                            "y1": 102000,
+                            "x2": 46400,
+                            "y2": 106000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VSS",
+                            "spicePort": true,
+                            "childName": "S"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": -4800,
+                            "y1": 118000,
+                            "x2": 4800,
+                            "y2": 122000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VSS",
+                            "spicePort": true,
+                            "childName": "B"
+                        },
+                        {
+                            "class": "Text",
+                            "x1": 40000,
+                            "y1": 120000,
+                            "x2": 40000,
+                            "y2": 120000,
+                            "layer": "TXT",
+                            "net": "",
+                            "name": "xn_off3"
+                        }
+                    ],
+                    "instanceName": "xn_off3",
+                    "angle": "",
+                    "cell": "REYATR_NCH_4C5F0",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Instance",
+                    "x1": 0,
+                    "y1": 140000,
+                    "x2": 80000,
+                    "y2": 180000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_LVT_NCH_2C5F0",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Port",
+                            "x1": 33600,
+                            "y1": 158000,
+                            "x2": 49600,
+                            "y2": 162000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VIN",
+                            "spicePort": true,
+                            "childName": "D"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 52800,
+                            "y1": 162000,
+                            "x2": 56000,
+                            "y2": 166000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "CHOP",
+                            "spicePort": true,
+                            "childName": "G"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 27200,
+                            "y1": 142000,
+                            "x2": 43200,
+                            "y2": 146000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "GB",
+                            "spicePort": true,
+                            "childName": "S"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": -4800,
+                            "y1": 158000,
+                            "x2": 4800,
+                            "y2": 162000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VSS",
+                            "spicePort": true,
+                            "childName": "B"
+                        },
+                        {
+                            "class": "Text",
+                            "x1": 40000,
+                            "y1": 160000,
+                            "x2": 40000,
+                            "y2": 160000,
+                            "layer": "TXT",
+                            "net": "",
+                            "name": "xn_chi3"
+                        }
+                    ],
+                    "instanceName": "xn_chi3",
+                    "angle": "",
+                    "cell": "REYATR_LVT_NCH_2C5F0",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Instance",
+                    "x1": 0,
+                    "y1": 180000,
+                    "x2": 80000,
+                    "y2": 220000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_LVT_NCH_2C5F0",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Port",
+                            "x1": 33600,
+                            "y1": 198000,
+                            "x2": 49600,
+                            "y2": 202000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VIP",
+                            "spicePort": true,
+                            "childName": "D"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 52800,
+                            "y1": 202000,
+                            "x2": 56000,
+                            "y2": 206000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "CHOP_N",
+                            "spicePort": true,
+                            "childName": "G"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 27200,
+                            "y1": 182000,
+                            "x2": 43200,
+                            "y2": 186000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "GB",
+                            "spicePort": true,
+                            "childName": "S"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": -4800,
+                            "y1": 198000,
+                            "x2": 4800,
+                            "y2": 202000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VSS",
+                            "spicePort": true,
+                            "childName": "B"
+                        },
+                        {
+                            "class": "Text",
+                            "x1": 40000,
+                            "y1": 200000,
+                            "x2": 40000,
+                            "y2": 200000,
+                            "layer": "TXT",
+                            "net": "",
+                            "name": "xn_chi1"
+                        }
+                    ],
+                    "instanceName": "xn_chi1",
+                    "angle": "",
+                    "cell": "REYATR_LVT_NCH_2C5F0",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Instance",
+                    "x1": 0,
+                    "y1": 220000,
+                    "x2": 80000,
+                    "y2": 260000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_LVT_NCH_2C5F0",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Port",
+                            "x1": 33600,
+                            "y1": 238000,
+                            "x2": 49600,
+                            "y2": 242000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "OB",
+                            "spicePort": true,
+                            "childName": "D"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 52800,
+                            "y1": 242000,
+                            "x2": 56000,
+                            "y2": 246000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "CHOP",
+                            "spicePort": true,
+                            "childName": "G"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 27200,
+                            "y1": 222000,
+                            "x2": 43200,
+                            "y2": 226000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VBP",
+                            "spicePort": true,
+                            "childName": "S"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": -4800,
+                            "y1": 238000,
+                            "x2": 4800,
+                            "y2": 242000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VSS",
+                            "spicePort": true,
+                            "childName": "B"
+                        },
+                        {
+                            "class": "Text",
+                            "x1": 40000,
+                            "y1": 240000,
+                            "x2": 40000,
+                            "y2": 240000,
+                            "layer": "TXT",
+                            "net": "",
+                            "name": "xn_cho3"
+                        }
+                    ],
+                    "instanceName": "xn_cho3",
+                    "angle": "",
+                    "cell": "REYATR_LVT_NCH_2C5F0",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Instance",
+                    "x1": 0,
+                    "y1": 260000,
+                    "x2": 80000,
+                    "y2": 300000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_LVT_NCH_2C5F0",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Port",
+                            "x1": 33600,
+                            "y1": 278000,
+                            "x2": 49600,
+                            "y2": 282000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "OB",
+                            "spicePort": true,
+                            "childName": "D"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 52800,
+                            "y1": 282000,
+                            "x2": 56000,
+                            "y2": 286000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "CHOP_N",
+                            "spicePort": true,
+                            "childName": "G"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": 27200,
+                            "y1": 262000,
+                            "x2": 43200,
+                            "y2": 266000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VO",
+                            "spicePort": true,
+                            "childName": "S"
+                        },
+                        {
+                            "class": "Port",
+                            "x1": -4800,
+                            "y1": 278000,
+                            "x2": 4800,
+                            "y2": 282000,
+                            "layer": "M1",
+                            "net": "",
+                            "name": "VSS",
+                            "spicePort": true,
+                            "childName": "B"
+                        },
+                        {
+                            "class": "Text",
+                            "x1": 40000,
+                            "y1": 280000,
+                            "x2": 40000,
+                            "y2": 280000,
+                            "layer": "TXT",
+                            "net": "",
+                            "name": "xn_cho1"
+                        }
+                    ],
+                    "instanceName": "xn_cho1",
+                    "angle": "",
+                    "cell": "REYATR_LVT_NCH_2C5F0",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Instance",
+                    "x1": 0,
+                    "y1": 20000,
+                    "x2": 80000,
+                    "y2": 60000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_NCH_4C5F0",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": true,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [],
+                    "instanceName": "xfill_n2b_0",
+                    "angle": "",
+                    "cell": "REYATR_NCH_4C5F0",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Instance",
+                    "x1": 0,
+                    "y1": 0,
+                    "x2": 80000,
+                    "y2": 20000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_NCH_4CTAPBOTS",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": true,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [],
+                    "instanceName": "xstack_n2b_bot",
+                    "angle": "",
+                    "cell": "REYATR_NCH_4CTAPBOTS",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Instance",
+                    "x1": 0,
+                    "y1": 300000,
+                    "x2": 80000,
+                    "y2": 320000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_NCH_4CTAPTOPS",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": true,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [],
+                    "instanceName": "xstack_n2b_top",
+                    "angle": "",
+                    "cell": "REYATR_NCH_4CTAPTOPS",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 38500,
+                    "x2": 80000,
+                    "y2": 41500,
+                    "layer": "M1",
+                    "net": "VSS"
+                },
+                {
+                    "class": "Rect",
+                    "x1": 38500,
+                    "y1": 10000,
+                    "x2": 41500,
+                    "y2": 40000,
+                    "layer": "M1",
+                    "net": "VSS"
+                },
+                {
+                    "class": "Path",
+                    "x1": 20700,
+                    "y1": 159600,
+                    "x2": 24100,
+                    "y2": 248400,
+                    "layer": "PR",
+                    "net": "CHOP",
+                    "name": "CHOP",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Instance",
+                            "x1": 20700,
+                            "y1": 159600,
+                            "x2": 24100,
+                            "y2": 168400,
+                            "layer": "PR",
+                            "net": "CHOP",
+                            "name": "cut_M1M2_1x2",
+                            "has_pr": false,
+                            "abstract": false,
+                            "physicalOnly": false,
+                            "libcell": false,
+                            "ckt": {},
+                            "children": [],
+                            "instanceName": "",
+                            "angle": "",
+                            "cell": "cut_M1M2_1x2",
+                            "libpath": "",
+                            "xcell": 0,
+                            "ycell": 0
+                        },
+                        {
+                            "class": "Rect",
+                            "x1": 20900,
+                            "y1": 164000,
+                            "x2": 23900,
+                            "y2": 245500,
+                            "layer": "M2",
+                            "net": "CHOP"
+                        },
+                        {
+                            "class": "Instance",
+                            "x1": 20700,
+                            "y1": 239600,
+                            "x2": 24100,
+                            "y2": 248400,
+                            "layer": "PR",
+                            "net": "CHOP",
+                            "name": "cut_M1M2_1x2",
+                            "has_pr": false,
+                            "abstract": false,
+                            "physicalOnly": false,
+                            "libcell": false,
+                            "ckt": {},
+                            "children": [],
+                            "instanceName": "",
+                            "angle": "",
+                            "cell": "cut_M1M2_1x2",
+                            "libpath": "",
+                            "xcell": 0,
+                            "ycell": 0
+                        }
+                    ],
+                    "routeLayer": "M1",
+                    "options": "1cuts,2vcuts",
+                    "steps": [
+                        {
+                            "step": "start"
+                        },
+                        {
+                            "step": "up",
+                            "layer": null
+                        },
+                        {
+                            "step": "movey",
+                            "anchor": {
+                                "kind": "landing",
+                                "axis": "y"
+                            },
+                            "noext": false
+                        },
+                        {
+                            "step": "end"
+                        }
+                    ]
+                },
+                {
+                    "class": "Path",
+                    "x1": 52700,
+                    "y1": 199600,
+                    "x2": 56100,
+                    "y2": 288400,
+                    "layer": "PR",
+                    "net": "CHOP_N",
+                    "name": "CHOP_N",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Instance",
+                            "x1": 52700,
+                            "y1": 199600,
+                            "x2": 56100,
+                            "y2": 208400,
+                            "layer": "PR",
+                            "net": "CHOP_N",
+                            "name": "cut_M1M2_1x2",
+                            "has_pr": false,
+                            "abstract": false,
+                            "physicalOnly": false,
+                            "libcell": false,
+                            "ckt": {},
+                            "children": [],
+                            "instanceName": "",
+                            "angle": "",
+                            "cell": "cut_M1M2_1x2",
+                            "libpath": "",
+                            "xcell": 0,
+                            "ycell": 0
+                        },
+                        {
+                            "class": "Rect",
+                            "x1": 52900,
+                            "y1": 204000,
+                            "x2": 55900,
+                            "y2": 285500,
+                            "layer": "M2",
+                            "net": "CHOP_N"
+                        },
+                        {
+                            "class": "Instance",
+                            "x1": 52700,
+                            "y1": 279600,
+                            "x2": 56100,
+                            "y2": 288400,
+                            "layer": "PR",
+                            "net": "CHOP_N",
+                            "name": "cut_M1M2_1x2",
+                            "has_pr": false,
+                            "abstract": false,
+                            "physicalOnly": false,
+                            "libcell": false,
+                            "ckt": {},
+                            "children": [],
+                            "instanceName": "",
+                            "angle": "",
+                            "cell": "cut_M1M2_1x2",
+                            "libpath": "",
+                            "xcell": 0,
+                            "ycell": 0
+                        }
+                    ],
+                    "routeLayer": "M1",
+                    "options": "1cuts,2vcuts",
+                    "steps": [
+                        {
+                            "step": "start"
+                        },
+                        {
+                            "step": "up",
+                            "layer": null
+                        },
+                        {
+                            "step": "movey",
+                            "anchor": {
+                                "kind": "landing",
+                                "axis": "y"
+                            },
+                            "noext": false
+                        },
+                        {
+                            "step": "end"
+                        }
+                    ]
+                },
+                {
+                    "class": "Path",
+                    "x1": 27200,
+                    "y1": 142000,
+                    "x2": 30200,
+                    "y2": 186000,
+                    "layer": "PR",
+                    "net": "GB",
+                    "name": "GB",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Rect",
+                            "x1": 27200,
+                            "y1": 142000,
+                            "x2": 30200,
+                            "y2": 186000,
+                            "layer": "M1",
+                            "net": "GB"
+                        }
+                    ],
+                    "routeLayer": "M1",
+                    "options": "1cuts,2vcuts",
+                    "steps": [
+                        {
+                            "step": "trunk",
+                            "direction": "v",
+                            "at": {
+                                "kind": "trunk",
+                                "axis": "x",
+                                "trunk": "trunkleft"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "class": "Path",
+                    "x1": 46600,
+                    "y1": 238000,
+                    "x2": 49600,
+                    "y2": 282000,
+                    "layer": "PR",
+                    "net": "OB",
+                    "name": "OB",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Rect",
+                            "x1": 46600,
+                            "y1": 238000,
+                            "x2": 49600,
+                            "y2": 282000,
+                            "layer": "M1",
+                            "net": "OB"
+                        }
+                    ],
+                    "routeLayer": "M1",
+                    "options": "1cuts,2vcuts",
+                    "steps": [
+                        {
+                            "step": "trunk",
+                            "direction": "v",
+                            "at": {
+                                "kind": "trunk",
+                                "axis": "x",
+                                "trunk": "trunkright"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 62000,
+                    "x2": 35200,
+                    "y2": 66000,
+                    "layer": "M1",
+                    "net": "VSS"
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 102000,
+                    "x2": 35200,
+                    "y2": 106000,
+                    "layer": "M1",
+                    "net": "VSS"
+                },
+                {
+                    "class": "cIcCore::Route",
+                    "x1": 30400,
+                    "y1": 78000,
+                    "x2": 52800,
+                    "y2": 120000,
+                    "layer": "PR",
+                    "net": "D3",
+                    "name": "D3",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Rect",
+                            "x1": 49800,
+                            "y1": 80000,
+                            "x2": 52800,
+                            "y2": 84000,
+                            "layer": "M1",
+                            "net": "D3"
+                        },
+                        {
+                            "class": "Rect",
+                            "x1": 49800,
+                            "y1": 80000,
+                            "x2": 52800,
+                            "y2": 120000,
+                            "layer": "M1",
+                            "net": "D3"
+                        },
+                        {
+                            "class": "Text",
+                            "x1": 30400,
+                            "y1": 78000,
+                            "x2": 30400,
+                            "y2": 78000,
+                            "layer": "TXT",
+                            "net": "D3",
+                            "name": "D3"
+                        }
+                    ]
+                },
+                {
+                    "class": "cIcCore::Route",
+                    "x1": 30400,
+                    "y1": 78000,
+                    "x2": 59100,
+                    "y2": 84000,
+                    "layer": "PR",
+                    "net": "D3",
+                    "name": "D3",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Rect",
+                            "x1": 56100,
+                            "y1": 80000,
+                            "x2": 59100,
+                            "y2": 84000,
+                            "layer": "M1",
+                            "net": "D3"
+                        },
+                        {
+                            "class": "Text",
+                            "x1": 30400,
+                            "y1": 78000,
+                            "x2": 30400,
+                            "y2": 78000,
+                            "layer": "TXT",
+                            "net": "D3",
+                            "name": "D3"
+                        }
+                    ]
+                },
+                {
+                    "class": "Port",
+                    "x1": 20900,
+                    "y1": 164000,
+                    "x2": 23900,
+                    "y2": 245500,
+                    "layer": "M2",
+                    "net": "",
+                    "name": "CHOP",
+                    "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 52900,
+                    "y1": 204000,
+                    "x2": 55900,
+                    "y2": 285500,
+                    "layer": "M2",
+                    "net": "",
+                    "name": "CHOP_N",
+                    "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 30400,
+                    "y1": 78000,
+                    "x2": 59200,
+                    "y2": 82000,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "D3",
+                    "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 27200,
+                    "y1": 182000,
+                    "x2": 43200,
+                    "y2": 186000,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "GB",
+                    "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 33600,
+                    "y1": 278000,
+                    "x2": 49600,
+                    "y2": 282000,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "OB",
+                    "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 56000,
+                    "y1": 122000,
+                    "x2": 59200,
+                    "y2": 126000,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "PWRUP_N_1V8",
+                    "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 27200,
+                    "y1": 222000,
+                    "x2": 43200,
+                    "y2": 226000,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "VBP",
+                    "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 33600,
+                    "y1": 158000,
+                    "x2": 49600,
+                    "y2": 162000,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "VIN",
+                    "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 33600,
+                    "y1": 198000,
+                    "x2": 49600,
+                    "y2": 202000,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "VIP",
+                    "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": 27200,
+                    "y1": 262000,
+                    "x2": 43200,
+                    "y2": 266000,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "VO",
+                    "spicePort": true
+                },
+                {
+                    "class": "Port",
+                    "x1": -4800,
+                    "y1": 78000,
+                    "x2": 4800,
+                    "y2": 82000,
+                    "layer": "M1",
+                    "net": "",
+                    "name": "VSS",
+                    "spicePort": true
+                }
+            ],
+            "useHalfHeight": false,
+            "alternateGroup": false,
+            "noPowerRoute": true,
+            "cellgroups": [
+                {
+                    "class": "CellGroup",
+                    "name": "nmos",
+                    "bbox": {
+                        "x1": 0,
+                        "y1": 0,
+                        "x2": 80000.0,
+                        "y2": 320000.0,
+                        "layer": "",
+                        "net": ""
+                    },
+                    "ports": [
+                        {
+                            "x1": 52800.0,
+                            "y1": 162000.0,
+                            "x2": 56000.0,
+                            "y2": 166000.0,
+                            "layer": "M1",
+                            "net": "CHOP",
+                            "name": "CHOP",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
+                        {
+                            "x1": 52800.0,
+                            "y1": 282000.0,
+                            "x2": 56000.0,
+                            "y2": 286000.0,
+                            "layer": "M1",
+                            "net": "CHOP_N",
+                            "name": "CHOP_N",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
+                        {
+                            "x1": 56000.0,
+                            "y1": 82000.0,
+                            "x2": 59200.0,
+                            "y2": 86000.0,
+                            "layer": "M1",
+                            "net": "D3",
+                            "name": "D3",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
+                        {
+                            "x1": 27200.0,
+                            "y1": 182000.0,
+                            "x2": 43200.0,
+                            "y2": 186000.0,
+                            "layer": "M1",
+                            "net": "GB",
+                            "name": "GB",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
+                        {
+                            "x1": 33600.0,
+                            "y1": 278000.0,
+                            "x2": 49600.0,
+                            "y2": 282000.0,
+                            "layer": "M1",
+                            "net": "OB",
+                            "name": "OB",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
+                        {
+                            "x1": 56000.0,
+                            "y1": 122000.0,
+                            "x2": 59200.0,
+                            "y2": 126000.0,
+                            "layer": "M1",
+                            "net": "PWRUP_N_1V8",
+                            "name": "PWRUP_N_1V8",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
+                        {
+                            "x1": 27200.0,
+                            "y1": 222000.0,
+                            "x2": 43200.0,
+                            "y2": 226000.0,
+                            "layer": "M1",
+                            "net": "VBP",
+                            "name": "VBP",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
+                        {
+                            "x1": 33600.0,
+                            "y1": 158000.0,
+                            "x2": 49600.0,
+                            "y2": 162000.0,
+                            "layer": "M1",
+                            "net": "VIN",
+                            "name": "VIN",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
+                        {
+                            "x1": 33600.0,
+                            "y1": 198000.0,
+                            "x2": 49600.0,
+                            "y2": 202000.0,
+                            "layer": "M1",
+                            "net": "VIP",
+                            "name": "VIP",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
+                        {
+                            "x1": 27200.0,
+                            "y1": 262000.0,
+                            "x2": 43200.0,
+                            "y2": 266000.0,
+                            "layer": "M1",
+                            "net": "VO",
+                            "name": "VO",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        },
+                        {
+                            "x1": 24000.0,
+                            "y1": 102000.0,
+                            "x2": 46400.0,
+                            "y2": 106000.0,
+                            "layer": "M1",
+                            "net": "VSS",
+                            "name": "VSS",
+                            "routeLayer": "M1",
+                            "side": "boundary",
+                            "spicePort": false
+                        }
+                    ],
+                    "stacks": [
+                        {
+                            "class": "StackGroup",
+                            "name": "n2b",
+                            "kind": "stack",
+                            "bbox": {
+                                "x1": 0,
+                                "y1": 0,
+                                "x2": 80000.0,
+                                "y2": 320000.0,
+                                "layer": "",
+                                "net": ""
+                            },
+                            "ports": [
+                                {
+                                    "x1": 52800.0,
+                                    "y1": 162000.0,
+                                    "x2": 56000.0,
+                                    "y2": 166000.0,
+                                    "layer": "M1",
+                                    "net": "CHOP",
+                                    "name": "CHOP",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 52800.0,
+                                    "y1": 282000.0,
+                                    "x2": 56000.0,
+                                    "y2": 286000.0,
+                                    "layer": "M1",
+                                    "net": "CHOP_N",
+                                    "name": "CHOP_N",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 56000.0,
+                                    "y1": 82000.0,
+                                    "x2": 59200.0,
+                                    "y2": 86000.0,
+                                    "layer": "M1",
+                                    "net": "D3",
+                                    "name": "D3",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 27200.0,
+                                    "y1": 182000.0,
+                                    "x2": 43200.0,
+                                    "y2": 186000.0,
+                                    "layer": "M1",
+                                    "net": "GB",
+                                    "name": "GB",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 33600.0,
+                                    "y1": 278000.0,
+                                    "x2": 49600.0,
+                                    "y2": 282000.0,
+                                    "layer": "M1",
+                                    "net": "OB",
+                                    "name": "OB",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 56000.0,
+                                    "y1": 122000.0,
+                                    "x2": 59200.0,
+                                    "y2": 126000.0,
+                                    "layer": "M1",
+                                    "net": "PWRUP_N_1V8",
+                                    "name": "PWRUP_N_1V8",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 27200.0,
+                                    "y1": 222000.0,
+                                    "x2": 43200.0,
+                                    "y2": 226000.0,
+                                    "layer": "M1",
+                                    "net": "VBP",
+                                    "name": "VBP",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 33600.0,
+                                    "y1": 158000.0,
+                                    "x2": 49600.0,
+                                    "y2": 162000.0,
+                                    "layer": "M1",
+                                    "net": "VIN",
+                                    "name": "VIN",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 33600.0,
+                                    "y1": 198000.0,
+                                    "x2": 49600.0,
+                                    "y2": 202000.0,
+                                    "layer": "M1",
+                                    "net": "VIP",
+                                    "name": "VIP",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 27200.0,
+                                    "y1": 262000.0,
+                                    "x2": 43200.0,
+                                    "y2": 266000.0,
+                                    "layer": "M1",
+                                    "net": "VO",
+                                    "name": "VO",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                },
+                                {
+                                    "x1": 24000.0,
+                                    "y1": 102000.0,
+                                    "x2": 46400.0,
+                                    "y2": 106000.0,
+                                    "layer": "M1",
+                                    "net": "VSS",
+                                    "name": "VSS",
+                                    "routeLayer": "M1",
+                                    "side": "boundary",
+                                    "spicePort": false
+                                }
+                            ],
+                            "preserve_order": true,
+                            "instances": [
+                                "xn_cbd1",
+                                "xn_off3",
+                                "xn_chi3",
+                                "xn_chi1",
+                                "xn_cho3",
+                                "xn_cho1",
+                                "xfill_n2b_0"
+                            ],
+                            "tap_instances": [
+                                "xstack_n2b_bot",
+                                "xstack_n2b_top"
+                            ],
+                            "route_bundles": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,16 +1,17 @@
-"""REYTEMP_CMP: the comparator with its timing capacitor, 40 x 32 um.
+"""REYTEMP_CMP: half of the oscillator, 40 x 32 um: the comparator, its
+timing capacitor, and its half of the latch below the capacitor.
 
     n_bias      n_load      c_side      p_in        p_tail
-    bias_m<3>   off3        n_steer     cap         p_steer
+    bias_m<3>   off3        n_steer     cap         .
     bias_m<2>   gain1
-    bias_m<1>   load2       cap         cap         tail_m<2>
+    bias_m<1>   load2       cap, latch  cap         tail_m<2>
     bias_m<0>   load1                               tail_m<1>
-    bias1       off2        cap         in2         tail_m<0>
+    bias1       off2        cap, taps   in2         tail_m<0>
     off1        rst2                    in1         tail1
-    fill        rst1        cap         tail2       off1
+    fill        rst1        cap, taps   tail2       off1
 
-The capacitors have nothing below them, so they stand where the n-well has to
-keep away from the nmos. Neighbours in a column share a net: VT, VN, VO1 and
+The capacitors stand where the n-well has to keep away from the nmos, with tap
+cells below them that have a ring for each. Neighbours in a column share a net: VT, VN, VO1 and
 CMPO from the bottom of n_load.
 
 Layers (cicpy names) between the columns:
@@ -21,13 +22,14 @@ Layers (cicpy names) between the columns:
 """
 from cicpy.core.path import (PITCH, left_of_pins, pin, right_of_pins,
                              tab_lane)
-from cicpy.sidecar import SidecarCell, Stack
+from cicpy.sidecar import Block, SidecarCell, Stack
 
 
 TWO, TALL = "2cuts,1vcuts", "1cuts,2vcuts"
 
-#- the lanes under the capacitors, in pitches from their left edge
-LANE = {"RST": 1, "VN": 3, "VO1": 5, "CMPO": 7}
+#- the lanes on each side of the latch, in pitches from the left edge of the
+#- capacitors. The last two are over the edge of p_in
+LANE = {"RST": 1, "VN": 10, "VO1": 12, "CMPO": 14}
 
 
 class _Col(Stack):
@@ -51,6 +53,16 @@ class _Caps(Stack):
     def beforeRoute(self, entry):
         "The plates are joined at the level above."
         return True
+
+
+class _Taps(Stack):
+    """The tap cells of rey_tr, with nmos and a ring on VSS to the left, and
+    pmos and one on VDD_1V8 to the right."""
+    group = "taps"
+    fill = False
+    ongrid = False
+    blocked = [("VSS", "the guard ring carries it"),
+               ("VDD_1V8", "the guard ring carries it")]
 
 
 class REYTEMP_CMP(SidecarCell):
@@ -93,6 +105,15 @@ class REYTEMP_CMP(SidecarCell):
         match = r"^xc_osc<[0-2]>$"
         group = "cap"
 
+    class t_side(_Taps):
+        match = r"^xtap_side<\d+>$"
+
+    class t_logic(Block):
+        "Its half of the latch, on top of the tap cells."
+        cell = "REYTEMP_LATCH"
+        groups = ["xlogic"]
+        ongrid = False
+
     class c_top(_Caps):
         match = r"^xc_osc<[34]>$"
         group = "cap"
@@ -111,11 +132,8 @@ class REYTEMP_CMP(SidecarCell):
                  r"xp_tail_m<2>"]
         paths = [dict(net="VS", layer="M1", steps=[("trunk", right_of_pins())])]
 
-    class p_steer(_Col):
-        match = r"^xp_steer1$"
-        group = "pmos"
-
-    rows = [[n_bias, n_load, c_side, p_in, p_tail, n_steer, c_top, p_steer]]
+    rows = [[n_bias, n_load, c_side, p_in, p_tail, n_steer, c_top, t_side,
+             t_logic]]
     supplies = [{"net": "VDD_1V8"}, {"net": "VSS"}]
     routes = []
 
@@ -126,13 +144,12 @@ class REYTEMP_CMP(SidecarCell):
 
     @property
     def paths(self):
-        return (self.signals() + self.capacitor() + self.steering()
-                + self.guard() + [
+        return (self.signals() + self.capacitor() + self.latch() + [
                     #- in from the top
                     dict(net="IBC", start=("xn_bias", "IBC"),
                          stop=("xn_bias", "IBC"), options=TALL,
                          steps=[("up", "M2"),
-                                ("movey", pin("xp_steer", "VT", "y")
+                                ("movey", pin("xn_steer", "IT", "y")
                                  + 5 * PITCH)])])
 
     def signals(self):
@@ -178,63 +195,60 @@ class REYTEMP_CMP(SidecarCell):
                 ("movey", pin("xc_side", "VT", "y") + PITCH)], options=TALL),
             self.wire("VT", "xn_steer", "xc_top", [
                 ("up", "M5"), ("movex", pin("xc_top", "VT", "x"))]),
-            self.wire("VT", "xp_steer", "xc_top", [
-                ("movex", pin("xp_steer", "VT", "x2") - PITCH), ("up", "M5"),
-                ("movex", pin("xc_top", "VT", "x"))]),
             self.wire("VSS", "xc_side", "xc_top", [
                 ("movey", pin("xc_top", "VSS", "y")),
                 ("movex", pin("xc_top", "VSS", "x")),
                 ("movey", pin("xn_steer", "VT", "y"))]),
-            #- to the guard ring between n_load and the capacitors
+            #- to the guard ring between n_load and the capacitors, in the
+            #- middle of the taps
             self.wire("VSS", "xc_side", "xn_steer", [
-                ("movey", pin("xc_side", "VSS", "y2") + PITCH),
+                ("movey", pin("xc_side", "VSS", "y2") + 0.5 * PITCH),
                 ("movex", pin("xn_steer", "VSS", "x")), ("down", "M1")]),
         ]
 
-    def steering(self):
-        "RST from the reset to the pmos of the switch, and IT to both."
-        top = pin("xn_steer", "RST_N", "y") + 2.5 * PITCH
+    def latch(self):
+        """RST on a lane as high as the cell, where the level above meets it,
+        and to the latch. RST_N from the latch to the switch."""
+        lane = lambda net: ("movex", pin("xc_side", "VSS", "x1")
+                            + LANE[net] * PITCH)
         return [
-            self.wire("RST", "xn_load", "xp_steer", [
-                ("up", "M3"),
-                ("movex", pin("xc_side", "VSS", "x1") + LANE["RST"] * PITCH),
-                ("down", "M2"), ("movey", top), ("up", "M3"),
-                ("movex", pin("xp_steer", "RST", "x")), ("down", "M2"),
-                ("movey", pin("xp_steer", "RST", "y")), ("down", "M1"),
+            self.wire("RST", "xn_load", "xn_load", [
+                ("up", "M3"), lane("RST"), ("down", "M2"),
+                ("movey", pin("xn_steer", "RST_N", "y") + 2.2 * PITCH)],
+                options=TALL),
+            self.wire("RST", "xt_logic", "xn_load", [
+                ("up", "M3"), lane("RST"), ("down", "M2")], options=TALL),
+            self.wire("CMPO", "xt_logic", "xn_load", [
+                lane("CMPO"), ("down", "M2")]),
+            self.wire("RST_N", "xt_logic", "xn_steer", [
+                ("movex", pin("xn_steer", "RST_N", "x")), ("up", "M2"),
+                ("movey", pin("xn_steer", "RST_N", "y")), ("down", "M1"),
                 ("end",)], options=TALL),
-            self.wire("IT", "xn_steer", "xp_steer", [
-                ("up", "M3"),
-                ("movex", pin("xp_steer", "IT", "x1") + 0.6 * PITCH),
-                ("movey", pin("xp_steer", "IT", "y")), ("down", "M1")]),
         ]
-
-    def guard(self):
-        "The ring of p_steer does not reach the one of p_tail below it."
-        d = self.wire("VDD_1V8", "xp_steer", "xp_tail", [
-            ("movey", pin("xp_tail", "VDD_1V8", "y"))])
-        d["wide"] = 3
-        return [d]
 
     def afterPlace(self, layout):
         """The short columns get something on top."""
         super().afterPlace(layout)
-        for name, under in (("xn_steer", "xc_side"), ("xc_top", "xp_in"),
-                            ("xp_steer", "xp_tail")):
+        for name, under in (("xn_steer", "xc_side"), ("xc_top", "xp_in")):
             top = layout.getInstanceFromInstanceName(name)
             below = layout.getInstanceFromInstanceName(under)
             top.moveTo(int(below.x1), int(below.y2))
+        #- the tap cells below the capacitors, from the first row of
+        #- transistors and up
+        tap, caps = (layout.getInstanceFromInstanceName(n)
+                     for n in ("xt_side", "xc_side"))
+        row = int(caps.y2 - caps.y1) // 6
+        tap.moveTo(int(caps.x1), int(caps.y1) + row // 2)
+        logic = layout.getInstanceFromInstanceName("xt_logic")
+        logic.moveTo(int(caps.x1), int(tap.y2))
         layout.updateBoundingRect()
 
     def afterRoute(self, layout):
         """The nets that have a wire on M2 have their pin on it, where the
         level above can meet it at any height."""
         super().afterRoute(layout)
-        for net in ("RST", "CMPO", "PWRUP_N_1V8", "IBC"):
+        for net in ("RST", "RST_N", "PWRUP_N_1V8", "IBC"):
             wires = [m for m in layout.flatMetal() if m.layer == "M2"
                      and m.isVertical() and m.net == net]
             bar = max(wires, key=lambda q: q.height()).getCopy()
             layout.updatePort(net, bar, routeLayer="M2")
-        #- IT on the short piece of M3 beside the other comparator
-        for m in layout.flatMetal():
-            if m.layer == "M3" and m.isVertical() and m.net == "IT":
-                layout.updatePort("IT", m.getCopy(), routeLayer="M3")

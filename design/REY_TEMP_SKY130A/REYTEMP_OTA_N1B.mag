@@ -1,0 +1,74 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 6400
+<< locali >>
+rect 0 770 1600 830
+rect 770 200 830 800
+rect 0 2040 704 2120
+rect 0 2840 704 2920
+rect 0 3640 704 3720
+rect 0 4440 704 4520
+rect 0 1240 704 1320
+rect 0 5240 704 5320
+rect 996 2400 1056 2480
+rect 996 2400 1056 3200
+rect 996 2400 1056 3280
+rect 996 2400 1056 4000
+rect 996 2400 1056 4080
+rect 996 2400 1056 4800
+rect 996 2400 1056 4880
+rect 996 1600 1056 2400
+rect 1122 2400 1182 2480
+rect 1122 2400 1182 3200
+rect 1122 2400 1182 3280
+rect 1122 2400 1182 4000
+rect 1122 2400 1182 4080
+rect 1122 2400 1182 4800
+rect 1122 2400 1182 4880
+rect 1122 2400 1182 5680
+rect 1120 2440 1184 2520
+rect 608 5560 1056 5640
+rect 1120 1640 1184 1720
+rect -96 1560 96 1640
+use REYATR_NCH_4C5F0 xn_off2 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 1200
+box 0 1200 1600 2000
+use REYATR_NCH_4C5F0D xn_mir_b<0> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 2000
+box 0 2000 1600 2800
+use REYATR_NCH_4C5F0D xn_mir_b<1> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 2800
+box 0 2800 1600 3600
+use REYATR_NCH_4C5F0D xn_mir_b<2> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 3600
+box 0 3600 1600 4400
+use REYATR_NCH_4C5F0D xn_mir_b<3> ../REY_ATR_SKY130A
+transform 1 0 0 0 1 4400
+box 0 4400 1600 5200
+use REYATR_NCH_4C5F0 xn_out2 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 5200
+box 0 5200 1600 6000
+use REYATR_NCH_4C5F0 xfill_n1b_0 ../REY_ATR_SKY130A
+transform 1 0 0 0 1 400
+box 0 400 1600 1200
+use REYATR_NCH_4CTAPBOTS xstack_n1b_bot ../REY_ATR_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 400
+use REYATR_NCH_4CTAPTOPS xstack_n1b_top ../REY_ATR_SKY130A
+transform 1 0 0 0 1 6000
+box 0 6000 1600 6400
+<< labels >>
+flabel locali s 1120 2440 1184 2520 0 FreeSans 400 0 0 0 DB
+port 1 nsew signal bidirectional
+flabel locali s 608 5560 1056 5640 0 FreeSans 400 0 0 0 OB
+port 2 nsew signal bidirectional
+flabel locali s 1120 1640 1184 1720 0 FreeSans 400 0 0 0 PWRUP_N_1V8
+port 3 nsew power bidirectional
+flabel locali s -96 1560 96 1640 0 FreeSans 400 0 0 0 VSS
+port 4 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 6400
+<< end >>

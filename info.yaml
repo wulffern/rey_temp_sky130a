@@ -15,5 +15,4 @@ doc:
       - REYTEMP_OSC
       - REYTEMP_CMP
       - REYTEMP_SD
-      - REYTEMP_TG
       - tt_um_rey_temp_analogicus

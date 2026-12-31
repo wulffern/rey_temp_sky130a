@@ -13,7 +13,9 @@ A temperature sensor where the microcontroller chooses between low power and
 high accuracy. It is based on
 [lelo_temp](https://github.com/wulffern/lelo_temp_sky130a).
 
-**Schematic only, the layout is not made yet.** See [PLAN.md](PLAN.md).
+**The layout is not finished.** The oscillator and the amplifier are done, see
+[PLAN.md](PLAN.md). The numbers on this page are from before the switches got a
+low threshold, and are being simulated again.
 
 # How
 

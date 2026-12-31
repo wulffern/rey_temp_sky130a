@@ -1,14 +1,15 @@
 # REY_TEMP plan
 
-Status 2026-12-31: schematics drawn and simulated. The layout of the oscillator,
-`REYTEMP_OSC`, is done, 89 x 35 um with its supply rails: two comparators,
-`REYTEMP_CMP`, mirrored about the ring they share, and the latch. DRC, LVS and
-antenna are clean. The rest has no layout yet, `REY_TEMP.mag` and the Tiny
-Tapeout `.mag` are the empty template.
+Status 2026-12-31: schematics drawn and simulated. Two blocks have a layout, each
+one row of 32 um, clean in DRC, LVS and antenna:
 
-With the extracted oscillator and the rest as schematic, typical, both
-frequencies are 12 to 13 % lower. The error without calibration is -0.5 to
-+0.3 C, with the constants from the schematic.
+| Block | um | What |
+|:--|--:|:--|
+| `REYTEMP_OSC` | 80 x 32 | Two halves, `REYTEMP_CMP`, mirrored, each with its part of the latch |
+| `REYTEMP_OTA` | 72 x 32 | The chopped amplifier, mirrored, with 8 of the capacitors |
+
+The rest has no layout yet, `REY_TEMP.mag` and the Tiny Tapeout `.mag` are the
+empty template.
 
 ## Decisions
 
@@ -23,8 +24,31 @@ frequencies are 12 to 13 % lower. The error without calibration is -0.5 to
   so nothing has to settle inside one, and there is no ripple.
 - **SWAP is needed.** With CHOP alone, the mismatch and the flicker noise of the
   two mirror transistors are what is left.
+- **Every switch in the signal path is one low threshold nmos.** They shall
+  conduct at 0.87 V with a 1.7 V supply at -40 C. An ordinary nmos hardly does,
+  and a pmos beside it never does.
 
 `py/gen_sch.py` draws all schematics. Change a size there, not in xschem.
+
+## Rules for the layout
+
+- **Every block is one row, 32 um high:** seven transistors and two taps. Three
+  rows are 96 um, and the tile is 111.52 um.
+- **Neighbours stand on the same guard ring.** A block starts on VSS, and the
+  next one continues from the ring the last one ended on, so two blocks need
+  nothing between them.
+- **Between nmos and pmos stand capacitors, with tap cells of rey_tr below.**
+  `REYTR_TAPCELLB_CV` has a ring on VSS to the left and one on VDD_1V8 to the
+  right, and a transistor of each kind that is always off. The first one stands
+  at the first row of transistors, where its contacts meet those of rey_atr. 17
+  of them fill a row. They use only poly and locali, so signals cross on met1
+  and met2.
+- **Logic can take the place of tap cells.** Below the timing capacitors only
+  the latch, which switches with the oscillator itself, and nothing that runs on
+  the sampling clock. The inverters of the control pins can go in the amplifier.
+- **No supply rails outside the cells.** A bar on met2 lies on the upper taps
+  for VDD_1V8 and one on the lower for VSS, with the outline of the guard ring,
+  `addGuardBar` in cicpy.
 
 ## Area
 
@@ -46,10 +70,9 @@ tile.
 
 ## Next
 
-1. Layout with cicpy, one sidecar for each block: `REYTEMP_SD`, `REYTEMP_OTA`,
-   `REYTEMP_BIAS`, then the top. The
-   blocks are 32 um high, on the 8 um grid, so that three rows fill the tile. Flip-flops as far from the
-   timing capacitors as the tile allows.
+1. Layout with cicpy, one sidecar for each block: the rest of `REYTEMP_BIAS`,
+   `REYTEMP_SD`, then the top. Flip-flops as far from the timing capacitors as
+   the tile allows.
 2. DRC, LVS and extraction, then corners and mismatch on the extracted layout.
 3. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run.
 

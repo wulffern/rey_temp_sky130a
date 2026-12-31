@@ -82,61 +82,64 @@ C {devices/lab_pin.sym} -310 -100 3 0 {name=l45 sig_type=std_logic lab=VD2}
 C {devices/lab_pin.sym} -310 -130 2 0 {name=l46 sig_type=std_logic lab=VSS}
 T {Amplifier} -260 -710 0 0 0.4 0.4 {}
 C {REY_TEMP_SKY130A/REYTEMP_OTA.sym} 0 -450 0 0 {name=xota0}
-C {devices/lab_pin.sym} -150 -600 0 0 {name=l47 sig_type=std_logic lab=VR1}
-C {devices/lab_pin.sym} -150 -580 0 0 {name=l48 sig_type=std_logic lab=VC}
-C {devices/lab_pin.sym} -150 -560 0 0 {name=l49 sig_type=std_logic lab=CHOP}
-C {devices/lab_pin.sym} -150 -540 0 0 {name=l50 sig_type=std_logic lab=CHOP_N}
+C {devices/lab_pin.sym} -150 -620 0 0 {name=l47 sig_type=std_logic lab=VR1}
+C {devices/lab_pin.sym} -150 -600 0 0 {name=l48 sig_type=std_logic lab=VC}
+C {devices/lab_pin.sym} -150 -580 0 0 {name=l49 sig_type=std_logic lab=CHOP}
+C {devices/lab_pin.sym} -150 -560 0 0 {name=l50 sig_type=std_logic lab=CHOP_N}
 C {devices/lab_pin.sym} -150 -520 0 0 {name=l51 sig_type=std_logic lab=PWRUP_1V8}
 C {devices/lab_pin.sym} -150 -500 0 0 {name=l52 sig_type=std_logic lab=PWRUP_N_1V8}
-C {devices/lab_pin.sym} 150 -600 2 0 {name=l53 sig_type=std_logic lab=LPO}
-C {devices/lab_pin.sym} 150 -580 2 0 {name=l54 sig_type=std_logic lab=VCP}
-C {devices/lab_pin.sym} -150 -480 0 0 {name=l55 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} -150 -460 0 0 {name=l56 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} -150 -540 0 0 {name=l53 sig_type=std_logic lab=VTAIL}
+C {devices/lab_pin.sym} 150 -620 2 0 {name=l54 sig_type=std_logic lab=LPO}
+C {devices/lab_pin.sym} 150 -600 2 0 {name=l55 sig_type=std_logic lab=VCP}
+C {devices/lab_pin.sym} -150 -480 0 0 {name=l56 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} -150 -460 0 0 {name=l57 sig_type=std_logic lab=VSS}
 T {Selects the current: no switch stands in the way of Delta V} 360 -710 0 0 0.4 0.4 {}
 C {REY_ATR_SKY130A/REYATR_NCH_11C5F0.sym} 420 -560 0 0 {name=xn_sel1}
-C {devices/lab_pin.sym} 420 -560 0 0 {name=l57 sig_type=std_logic lab=SEL_N}
-C {devices/lab_pin.sym} 460 -590 1 0 {name=l58 sig_type=std_logic lab=VB2}
-C {devices/lab_pin.sym} 460 -530 3 0 {name=l59 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} 460 -560 2 0 {name=l60 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 420 -560 0 0 {name=l58 sig_type=std_logic lab=SEL_N}
+C {devices/lab_pin.sym} 460 -590 1 0 {name=l59 sig_type=std_logic lab=VB2}
+C {devices/lab_pin.sym} 460 -530 3 0 {name=l60 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 460 -560 2 0 {name=l61 sig_type=std_logic lab=VSS}
 C {REY_ATR_SKY130A/REYATR_PCH_2C5F0.sym} 680 -560 0 0 {name=xp_sel1}
-C {devices/lab_pin.sym} 680 -560 0 0 {name=l61 sig_type=std_logic lab=SEL_N}
-C {devices/lab_pin.sym} 720 -590 1 0 {name=l62 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} 720 -530 3 0 {name=l63 sig_type=std_logic lab=VB2}
-C {devices/lab_pin.sym} 720 -560 2 0 {name=l64 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 680 -560 0 0 {name=l62 sig_type=std_logic lab=SEL_N}
+C {devices/lab_pin.sym} 720 -590 1 0 {name=l63 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 720 -530 3 0 {name=l64 sig_type=std_logic lab=VB2}
+C {devices/lab_pin.sym} 720 -560 2 0 {name=l65 sig_type=std_logic lab=VDD_1V8}
 C {REY_ATR_SKY130A/REYATR_NCH_11C5F0.sym} 940 -560 0 0 {name=xn_sel2}
-C {devices/lab_pin.sym} 940 -560 0 0 {name=l65 sig_type=std_logic lab=SEL}
-C {devices/lab_pin.sym} 980 -590 1 0 {name=l66 sig_type=std_logic lab=RB0}
-C {devices/lab_pin.sym} 980 -530 3 0 {name=l67 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} 980 -560 2 0 {name=l68 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 940 -560 0 0 {name=l66 sig_type=std_logic lab=SEL}
+C {devices/lab_pin.sym} 980 -590 1 0 {name=l67 sig_type=std_logic lab=RB0}
+C {devices/lab_pin.sym} 980 -530 3 0 {name=l68 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 980 -560 2 0 {name=l69 sig_type=std_logic lab=VSS}
 T {Swap} 1360 -710 0 0 0.4 0.4 {}
-C {REY_TEMP_SKY130A/REYTEMP_TG.sym} 1560 -520 0 0 {name=xt_swp0}
-C {devices/lab_pin.sym} 1410 -610 0 0 {name=l69 sig_type=std_logic lab=I0}
-C {devices/lab_pin.sym} 1710 -610 2 0 {name=l70 sig_type=std_logic lab=VR1}
-C {devices/lab_pin.sym} 1410 -590 0 0 {name=l71 sig_type=std_logic lab=SWAP_N}
-C {devices/lab_pin.sym} 1410 -570 0 0 {name=l72 sig_type=std_logic lab=SWAP}
-C {devices/lab_pin.sym} 1410 -550 0 0 {name=l73 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} 1410 -530 0 0 {name=l74 sig_type=std_logic lab=VSS}
-C {REY_TEMP_SKY130A/REYTEMP_TG.sym} 1560 -280 0 0 {name=xt_swp1}
-C {devices/lab_pin.sym} 1410 -370 0 0 {name=l75 sig_type=std_logic lab=I1}
-C {devices/lab_pin.sym} 1710 -370 2 0 {name=l76 sig_type=std_logic lab=IT}
-C {devices/lab_pin.sym} 1410 -350 0 0 {name=l77 sig_type=std_logic lab=SWAP_N}
-C {devices/lab_pin.sym} 1410 -330 0 0 {name=l78 sig_type=std_logic lab=SWAP}
-C {devices/lab_pin.sym} 1410 -310 0 0 {name=l79 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} 1410 -290 0 0 {name=l80 sig_type=std_logic lab=VSS}
-C {REY_TEMP_SKY130A/REYTEMP_TG.sym} 1560 -40 0 0 {name=xt_swp2}
-C {devices/lab_pin.sym} 1410 -130 0 0 {name=l81 sig_type=std_logic lab=I0}
-C {devices/lab_pin.sym} 1710 -130 2 0 {name=l82 sig_type=std_logic lab=IT}
-C {devices/lab_pin.sym} 1410 -110 0 0 {name=l83 sig_type=std_logic lab=SWAP}
-C {devices/lab_pin.sym} 1410 -90 0 0 {name=l84 sig_type=std_logic lab=SWAP_N}
-C {devices/lab_pin.sym} 1410 -70 0 0 {name=l85 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} 1410 -50 0 0 {name=l86 sig_type=std_logic lab=VSS}
-C {REY_TEMP_SKY130A/REYTEMP_TG.sym} 1560 200 0 0 {name=xt_swp3}
-C {devices/lab_pin.sym} 1410 110 0 0 {name=l87 sig_type=std_logic lab=I1}
-C {devices/lab_pin.sym} 1710 110 2 0 {name=l88 sig_type=std_logic lab=VR1}
-C {devices/lab_pin.sym} 1410 130 0 0 {name=l89 sig_type=std_logic lab=SWAP}
-C {devices/lab_pin.sym} 1410 150 0 0 {name=l90 sig_type=std_logic lab=SWAP_N}
-C {devices/lab_pin.sym} 1410 170 0 0 {name=l91 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} 1410 190 0 0 {name=l92 sig_type=std_logic lab=VSS}
+C {REY_ATR_SKY130A/REYATR_LVT_NCH_2C5F0.sym} 1420 -560 0 0 {name=xn_swp0}
+C {devices/lab_pin.sym} 1420 -560 0 0 {name=l70 sig_type=std_logic lab=SWAP_N}
+C {devices/lab_pin.sym} 1460 -590 1 0 {name=l71 sig_type=std_logic lab=I0}
+C {devices/lab_pin.sym} 1460 -530 3 0 {name=l72 sig_type=std_logic lab=VR1}
+C {devices/lab_pin.sym} 1460 -560 2 0 {name=l73 sig_type=std_logic lab=VSS}
+C {REY_ATR_SKY130A/REYATR_LVT_NCH_2C5F0.sym} 1660 -560 0 0 {name=xn_swp1}
+C {devices/lab_pin.sym} 1660 -560 0 0 {name=l74 sig_type=std_logic lab=SWAP_N}
+C {devices/lab_pin.sym} 1700 -590 1 0 {name=l75 sig_type=std_logic lab=I1}
+C {devices/lab_pin.sym} 1700 -530 3 0 {name=l76 sig_type=std_logic lab=IT}
+C {devices/lab_pin.sym} 1700 -560 2 0 {name=l77 sig_type=std_logic lab=VSS}
+C {REY_ATR_SKY130A/REYATR_LVT_NCH_2C5F0.sym} 1420 -350 0 0 {name=xn_swp2}
+C {devices/lab_pin.sym} 1420 -350 0 0 {name=l78 sig_type=std_logic lab=SWAP}
+C {devices/lab_pin.sym} 1460 -380 1 0 {name=l79 sig_type=std_logic lab=I0}
+C {devices/lab_pin.sym} 1460 -320 3 0 {name=l80 sig_type=std_logic lab=IT}
+C {devices/lab_pin.sym} 1460 -350 2 0 {name=l81 sig_type=std_logic lab=VSS}
+C {REY_ATR_SKY130A/REYATR_LVT_NCH_2C5F0.sym} 1660 -350 0 0 {name=xn_swp3}
+C {devices/lab_pin.sym} 1660 -350 0 0 {name=l82 sig_type=std_logic lab=SWAP}
+C {devices/lab_pin.sym} 1700 -380 1 0 {name=l83 sig_type=std_logic lab=I1}
+C {devices/lab_pin.sym} 1700 -320 3 0 {name=l84 sig_type=std_logic lab=VR1}
+C {devices/lab_pin.sym} 1700 -350 2 0 {name=l85 sig_type=std_logic lab=VSS}
+T {Tail of the amplifier} 1360 -160 0 0 0.4 0.4 {}
+C {REY_ATR_SKY130A/REYATR_PCH_11C5F0.sym} 1420 -20 0 0 {name=xp_tail0}
+C {devices/lab_pin.sym} 1420 -20 0 0 {name=l86 sig_type=std_logic lab=PWRUP_N_1V8}
+C {devices/lab_pin.sym} 1460 -50 1 0 {name=l87 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 1460 10 3 0 {name=l88 sig_type=std_logic lab=VDS}
+C {devices/lab_pin.sym} 1460 -20 2 0 {name=l89 sig_type=std_logic lab=VDD_1V8}
+C {REY_ATR_SKY130A/REYATR_RES_36C2F0.sym} 1720 -20 0 0 {name=xr_tail[1:0]}
+C {devices/lab_pin.sym} 1760 0 3 0 {name=l90 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 1720 -20 0 0 {name=l91 sig_type=std_logic lab=VDS,RT[1]}
+C {devices/lab_pin.sym} 1800 -20 2 0 {name=l92 sig_type=std_logic lab=RT[1],VTAIL}
 T {Startup} 360 -430 0 0 0.4 0.4 {}
 C {REY_ATR_SKY130A/REYATR_PCH_2C5F0.sym} 420 -290 0 0 {name=xp_su1}
 C {devices/lab_pin.sym} 420 -290 0 0 {name=l93 sig_type=std_logic lab=VSU}
@@ -149,13 +152,10 @@ C {devices/lab_pin.sym} 720 -320 1 0 {name=l98 sig_type=std_logic lab=VSU}
 C {devices/lab_pin.sym} 720 -260 3 0 {name=l99 sig_type=std_logic lab=VC}
 C {devices/lab_pin.sym} 720 -290 2 0 {name=l100 sig_type=std_logic lab=VDD_1V8}
 T {Compensation} 360 -160 0 0 0.4 0.4 {}
-C {REY_ATR_SKY130A/REYATR_CAPX1.sym} 460 -20 0 0 {name=xc_lpi[15:0]}
+C {REY_ATR_SKY130A/REYATR_CAPX1.sym} 460 -20 0 0 {name=xc_lpi[10:0]}
 C {devices/lab_pin.sym} 460 -80 1 0 {name=l101 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} 460 -10 3 0 {name=l102 sig_type=std_logic lab=LPI}
-C {REY_ATR_SKY130A/REYATR_CAPX1.sym} 720 -20 0 0 {name=xc_vcp[2:0]}
-C {devices/lab_pin.sym} 720 -80 1 0 {name=l103 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} 720 -10 3 0 {name=l104 sig_type=std_logic lab=VCP}
-C {REY_ATR_SKY130A/REYATR_CAPX1.sym} 980 -20 0 0 {name=xc_vdt[23:0]}
-C {devices/lab_pin.sym} 980 -80 1 0 {name=l105 sig_type=std_logic lab=VSS}
-C {devices/lab_pin.sym} 980 -10 3 0 {name=l106 sig_type=std_logic lab=VD2}
-P 4 5 -1540 -860 1800 -860 1800 350 -1540 350 -1540 -860 {dash=4}
+C {REY_ATR_SKY130A/REYATR_CAPX1.sym} 720 -20 0 0 {name=xc_vdt[23:0]}
+C {devices/lab_pin.sym} 720 -80 1 0 {name=l103 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 720 -10 3 0 {name=l104 sig_type=std_logic lab=VD2}
+P 4 5 -1540 -860 1960 -860 1960 110 -1540 110 -1540 -860 {dash=4}

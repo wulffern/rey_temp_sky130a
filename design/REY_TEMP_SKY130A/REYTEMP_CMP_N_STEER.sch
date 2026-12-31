@@ -8,7 +8,7 @@ C {devices/iopin.sym} 0 0 0 0 {name=p0 lab=IT}
 C {devices/iopin.sym} 0 20 0 0 {name=p1 lab=RST_N}
 C {devices/iopin.sym} 0 40 0 0 {name=p2 lab=VSS}
 C {devices/iopin.sym} 0 60 0 0 {name=p3 lab=VT}
-C {REY_ATR_SKY130A/REYATR_NCH_2C1F2.sym} 400 0 0 0 {name=Xxn_steer1}
+C {REY_ATR_SKY130A/REYATR_LVT_NCH_2C5F0.sym} 400 0 0 0 {name=Xxn_steer1}
 N 440.0 -50.0 440.0 -30.0 {lab=IT}
 C {devices/lab_pin.sym} 440.0 -50.0 1 0 {name=l0 sig_type=std_logic lab=IT }
 N 380.0 0.0 400.0 0.0 {lab=RST_N}

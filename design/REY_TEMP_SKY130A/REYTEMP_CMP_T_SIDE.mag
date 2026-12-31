@@ -1,0 +1,38 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 2240
+<< locali >>
+rect 1184 210 1376 270
+rect 224 210 416 270
+use REYTR_TAPCELLB_CV xtap_side<0> ../REY_TR_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 320
+use REYTR_TAPCELLB_CV xtap_side<1> ../REY_TR_SKY130A
+transform 1 0 0 0 1 320
+box 0 320 1600 640
+use REYTR_TAPCELLB_CV xtap_side<2> ../REY_TR_SKY130A
+transform 1 0 0 0 1 640
+box 0 640 1600 960
+use REYTR_TAPCELLB_CV xtap_side<3> ../REY_TR_SKY130A
+transform 1 0 0 0 1 960
+box 0 960 1600 1280
+use REYTR_TAPCELLB_CV xtap_side<4> ../REY_TR_SKY130A
+transform 1 0 0 0 1 1280
+box 0 1280 1600 1600
+use REYTR_TAPCELLB_CV xtap_side<5> ../REY_TR_SKY130A
+transform 1 0 0 0 1 1600
+box 0 1600 1600 1920
+use REYTR_TAPCELLB_CV xtap_side<6> ../REY_TR_SKY130A
+transform 1 0 0 0 1 1920
+box 0 1920 1600 2240
+<< labels >>
+flabel locali s 1184 210 1376 270 0 FreeSans 400 0 0 0 VDD_1V8
+port 1 nsew power bidirectional
+flabel locali s 224 210 416 270 0 FreeSans 400 0 0 0 VSS
+port 2 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 2240
+<< end >>
