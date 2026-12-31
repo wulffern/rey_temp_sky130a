@@ -1771,9 +1771,9 @@
                 },
                 {
                     "class": "Path",
-                    "x1": 20700,
+                    "x1": 52900,
                     "y1": 199600,
-                    "x2": 24100,
+                    "x2": 65100,
                     "y2": 288400,
                     "layer": "PR",
                     "net": "CHOP",
@@ -1785,10 +1785,19 @@
                     "ckt": {},
                     "children": [
                         {
+                            "class": "Rect",
+                            "x1": 54400,
+                            "y1": 202500,
+                            "x2": 64900,
+                            "y2": 205500,
+                            "layer": "M1",
+                            "net": "CHOP"
+                        },
+                        {
                             "class": "Instance",
-                            "x1": 20700,
+                            "x1": 61700,
                             "y1": 199600,
-                            "x2": 24100,
+                            "x2": 65100,
                             "y2": 208400,
                             "layer": "PR",
                             "net": "CHOP",
@@ -1808,18 +1817,18 @@
                         },
                         {
                             "class": "Rect",
-                            "x1": 20900,
+                            "x1": 61900,
                             "y1": 204000,
-                            "x2": 23900,
+                            "x2": 64900,
                             "y2": 285500,
                             "layer": "M2",
                             "net": "CHOP"
                         },
                         {
                             "class": "Instance",
-                            "x1": 20700,
+                            "x1": 61700,
                             "y1": 279600,
-                            "x2": 24100,
+                            "x2": 65100,
                             "y2": 288400,
                             "layer": "PR",
                             "net": "CHOP",
@@ -1836,6 +1845,15 @@
                             "libpath": "",
                             "xcell": 0,
                             "ycell": 0
+                        },
+                        {
+                            "class": "Rect",
+                            "x1": 52900,
+                            "y1": 282500,
+                            "x2": 63400,
+                            "y2": 285500,
+                            "layer": "M1",
+                            "net": "CHOP"
                         }
                     ],
                     "routeLayer": "M1",
@@ -1845,16 +1863,36 @@
                             "step": "start"
                         },
                         {
+                            "step": "movex",
+                            "anchor": {
+                                "kind": "pin",
+                                "axis": "x",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 1.5
+                                },
+                                "instance": "xn_chi2",
+                                "terminal": "CHOP"
+                            },
+                            "noext": false
+                        },
+                        {
                             "step": "up",
-                            "layer": null
+                            "layer": "M2"
                         },
                         {
                             "step": "movey",
                             "anchor": {
-                                "kind": "landing",
-                                "axis": "y"
+                                "kind": "pin",
+                                "axis": "y",
+                                "instance": "xn_cho2",
+                                "terminal": "CHOP"
                             },
                             "noext": false
+                        },
+                        {
+                            "step": "down",
+                            "layer": "M1"
                         },
                         {
                             "step": "end"
@@ -1938,13 +1976,15 @@
                         },
                         {
                             "step": "up",
-                            "layer": null
+                            "layer": "M2"
                         },
                         {
                             "step": "movey",
                             "anchor": {
-                                "kind": "landing",
-                                "axis": "y"
+                                "kind": "pin",
+                                "axis": "y",
+                                "instance": "xn_cho0",
+                                "terminal": "CHOP_N"
                             },
                             "noext": false
                         },
@@ -2138,9 +2178,9 @@
                 },
                 {
                     "class": "Port",
-                    "x1": 20900,
+                    "x1": 61900,
                     "y1": 204000,
-                    "x2": 23900,
+                    "x2": 64900,
                     "y2": 285500,
                     "layer": "M2",
                     "net": "",
@@ -2276,9 +2316,9 @@
                     "ports": [
                         {
                             "x1": 52800.0,
-                            "y1": 202000.0,
+                            "y1": 282000.0,
                             "x2": 56000.0,
-                            "y2": 206000.0,
+                            "y2": 286000.0,
                             "layer": "M1",
                             "net": "CHOP",
                             "name": "CHOP",
@@ -2423,9 +2463,9 @@
                             "ports": [
                                 {
                                     "x1": 52800.0,
-                                    "y1": 202000.0,
+                                    "y1": 282000.0,
                                     "x2": 56000.0,
-                                    "y2": 206000.0,
+                                    "y2": 286000.0,
                                     "layer": "M1",
                                     "net": "CHOP",
                                     "name": "CHOP",

@@ -1,0 +1,32 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 4800
+<< metal1 >>
+rect 770 800 830 4030
+rect 1215 800 1275 4030
+rect 1209 3900 1281 4100
+rect 495 495 1105 1105
+<< locali >>
+rect 0 0 1600 222
+use REYTEMP_PNP xq2<0> ../REY_TEMP_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 1600
+use REYTEMP_PNP xq2<1> ../REY_TEMP_SKY130A
+transform 1 0 0 0 1 1600
+box 0 1600 1600 3200
+use REYTEMP_PNP xq2<2> ../REY_TEMP_SKY130A
+transform 1 0 0 0 1 3200
+box 0 3200 1600 4800
+<< labels >>
+flabel metal1 s 1209 3900 1281 4100 0 FreeSans 400 0 0 0 VB2
+port 1 nsew signal bidirectional
+flabel metal1 s 495 495 1105 1105 0 FreeSans 400 0 0 0 VD2
+port 2 nsew signal bidirectional
+flabel locali s 0 0 1600 222 0 FreeSans 400 0 0 0 VSS
+port 3 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 4800
+<< end >>

@@ -1,21 +1,21 @@
-"""REYTEMP_OTA: the chopped amplifier, nine columns, 72 x 32 um.
+"""REYTEMP_OTA: the chopped amplifier, ten columns, 80 x 32 um.
 
-    row  n2a    n1a    c_a   p_a    p_c    p_b    c_b   n1b    n2b
-     6   cho2   out1   vo    out1   pwr4   out2   vo    out2   cho1
-     5   cho0   mir_a        pwr2   cb<0>  pwr3         mir_b  cho3
-     4   chi2   mir_a  vcp   in_a   cb<1>  in_b   vo    mir_b  chi1
-     3   chi0   mir_a        in_a   cb<2>  in_b         mir_b  chi3
-     2   cb     mir_a  vcp   in_a   cb<3>  in_b   vo    mir_b  off3
-     1   cb     off1         in_a   cb<4>  in_b         off2   cbd1
-     0   cb     fill   vcp   in_c1  cb<5>  in_c2  vo    fill   fill
+    row  n2a    n1a    c_a   p_c    pair_a pair_b   p_d    c_b   n1b    n2b
+     6   cho2   out1   vo    pwr4   out1   out2   pwr3   vo    out2   cho1
+     5   cho0   mir_a        cb<0>  tie1   tie2   pwr2         mir_b  cho3
+     4   chi2   mir_a  vcp   cb<1>  in_a   in_b   fill   vo    mir_b  chi1
+     3   chi0   mir_a        cb<2>  in_a   in_b   fill         mir_b  chi3
+     2   cb     mir_a  vcp   cb<3>  in_a   in_b   fill   vo    mir_b  off3
+     1   cb     off1         cb<4>  in_a   in_b   fill         off2   cbd1
+     0   cb     fill   vcp   cb<5>  in_c1  in_c2  fill   vo    fill   fill
 
-The two halves that CHOP trades are each other's mirror image. The order of the
-rows gives every net between the columns a straight line of its own on M3.
-VDD_1V8 and VSS are bars on M3 along the upper and the lower taps.
+The order of the rows gives every net between the columns a
+straight line of its own on M3. VDD_1V8 and VSS are bars on M3 along the upper
+and the lower taps.
 """
 from cicpy.core.path import (PITCH, landing, left_of_pins, pin, right_of_pins,
                              tab_lane)
-from cicpy.sidecar import SidecarCell, Stack
+from cicpy.sidecar import DiffPair, Mirror, SidecarCell, Stack
 
 TWO, TALL = "2cuts,1vcuts", "1cuts,2vcuts"
 
@@ -24,7 +24,6 @@ TAP = 16 / 3
 
 GUARD = [("VSS", "the guard ring carries it"),
          ("VDD_1V8", "the guard ring carries it")]
-CHOPPED = GUARD + [("CHOP", "a lane"), ("CHOP_N", "a lane")]
 
 
 def rail(net, where):
@@ -40,48 +39,29 @@ def beside(net, low, high):
                        ("movex", pin(high, net, "x")), ("end",)])
 
 
+def lane(net, low, high, out=0):
+    """On M2 over the gate of `low` and that of `high`, or `out` pitches to
+    the right of them, where it passes the gates between."""
+    side = [("movex", pin(low, net, "x") + out * PITCH)] if out else []
+    back = [("down", "M1")] if out else []
+    return dict(net=net, layer="M1", start=(low, net), stop=(high, net),
+                options=TALL, steps=side + [
+                    ("up", "M2"), ("movey", pin(high, net, "y"))]
+                + back + [("end",)])
+
+
 class _Col(Stack):
     #- {net: device} where the level above meets the net
     meet = {}
-    #- {net: device} the same, on the left end of its gate
-    far = {}
-    #- {net: (side, devices)} gates that a lane on M2 joins, over the others
-    lanes = {}
+    #- nets that the level above meets on their lane
+    lanes = ()
 
     blocked = GUARD
-
-    def gate(self, net, name, side):
-        "One end of a gate. cicpy only gives the right one as a pin."
-        inst = self.layout.getInstanceFromInstanceName(name)
-        r = next(q.get() for q in inst.children
-                 if q.isPort() and q.childName == "G")
-        if side == "right":
-            return r.getCopy()
-        ends = [m for m in self.layout.flatMetal() if m.layer == r.layer
-                and m.width() == r.width() and m.y1 == r.y1
-                and inst.x1 + 2 * r.width() < m.x2 < r.x1]
-        end = min(ends, key=lambda m: m.x1).getCopy()
-        end.setNet(net)
-        return end
-
-    def beforeRoute(self, entry):
-        for net, (side, names) in self.lanes.items():
-            ends = [self.gate(net, n, side) for n in names]
-            for a, b in zip(ends, ends[1:]):
-                p = self.layout.path(net, "M1", start=[a], stop=[b],
-                                     options=TALL)
-                p.start()
-                p.up()
-                p.movey(landing("y"))
-                p.end()
 
     def afterPorts(self, entry):
         for net, name in self.meet.items():
             inst = self.layout.getInstanceFromInstanceName(name)
             self.layout.updatePort(net, inst.instancePorts[net].get().getCopy(),
-                                   routeLayer="M1")
-        for net, name in self.far.items():
-            self.layout.updatePort(net, self.gate(net, name, "left"),
                                    routeLayer="M1")
         for net in self.lanes:
             bar = max((m for m in self.layout.flatMetal() if m.layer == "M2"
@@ -117,18 +97,16 @@ class REYTEMP_OTA(SidecarCell):
         order = [r"xn_cb<0>", r"xn_cb<1>", r"xn_cb<2>", "xn_chi0", "xn_chi2",
                  "xn_cho0", "xn_cho2"]
         meet = {"D3": r"xn_cb<0>", "GA": "xn_chi2", "OA": "xn_cho2"}
-        blocked = CHOPPED
-        lanes = {"CHOP": ("left", ["xn_chi2", "xn_cho2"]),
-                 "CHOP_N": ("right", ["xn_chi0", "xn_cho0"])}
-        paths = [rail("D3", tab_lane()), rail("VCP", right_of_pins()),
+        lanes = ("CHOP", "CHOP_N")
+        paths = [lane("CHOP", "xn_chi2", "xn_cho2", 1.5),
+                 lane("CHOP_N", "xn_chi0", "xn_cho0"),
+                 rail("D3", tab_lane()), rail("VCP", right_of_pins()),
                  rail("GA", left_of_pins()), rail("OA", right_of_pins())]
 
-    class n1a(_Col):
-        match = r"^(xn_mir_a<\d>|xn_off1|xn_out1|xfill_n1a_\d+)$"
+    class n1a(Mirror):
         group = "nmos"
-        order = ["xfill_n1a_0", "xn_off1", r"xn_mir_a<0>", r"xn_mir_a<1>",
-                 r"xn_mir_a<2>", r"xn_mir_a<3>", "xn_out1"]
-        meet = {"DA": r"xn_mir_a<0>"}
+        diode, out = r"xn_mir_a<\d>", "xn_out1"
+        below = ["xn_off1"]
 
     class c_a(_Caps):
         match = r"^(xc_vcp<\d>|xc_vo<0>)$"
@@ -138,17 +116,12 @@ class REYTEMP_OTA(SidecarCell):
     class t_a(_Taps):
         match = r"^xtap_a<\d+>$"
 
-    class p_a(_Col):
-        match = r"^(xp_in_a<\d>|xp_in_c1|xp_out1|xp_pwr2)$"
+    class pair(DiffPair):
         group = "pmos"
-        order = ["xp_in_c1", r"xp_in_a<0>", r"xp_in_a<1>", r"xp_in_a<2>",
-                 r"xp_in_a<3>", "xp_pwr2", "xp_out1"]
-        meet = {"DA": r"xp_in_a<1>", "VTAIL": r"xp_in_a<1>",
-                "VBP": "xp_pwr2"}
-        far = {"PWRUP_1V8": "xp_pwr2"}
-        paths = [rail("DA", right_of_pins()), rail("GA", tab_lane()),
-                 rail("VTAIL", left_of_pins()),
-                 beside("VBP", "xp_pwr2", "xp_out1")]
+        a, b = r"xp_in_a<\d>", r"xp_in_b<\d>"
+        off = "xp_tie1", "xp_tie2"
+        below = [("xp_in_c1", "xp_in_c2")]
+        above = [("xp_out1", "xp_out2")]
 
     class p_c(_Col):
         match = r"^(xp_cb<\d>|xp_pwr4)$"
@@ -179,15 +152,12 @@ class REYTEMP_OTA(SidecarCell):
                 wire("VCP", "xp_cb<0>", top, [edge(top, "VCP"),
                                               to(top, "VCP")])]
 
-    class p_b(_Col):
-        match = r"^(xp_in_b<\d>|xp_in_c2|xp_out2|xp_pwr3)$"
+    class p_d(_Col):
+        match = r"^(xp_pwr[23]|xfill_p_d<\d+>)$"
         group = "pmos"
-        order = ["xp_in_c2", r"xp_in_b<0>", r"xp_in_b<1>", r"xp_in_b<2>",
-                 r"xp_in_b<3>", "xp_pwr3", "xp_out2"]
-        meet = {"DB": r"xp_in_b<1>", "VTAIL": r"xp_in_b<1>"}
-        far = {"PWRUP_1V8": "xp_pwr3"}
-        paths = [rail("DB", right_of_pins()), rail("GB", tab_lane()),
-                 rail("VTAIL", left_of_pins())]
+        order = [r"xfill_p_d<\d+>", "xp_pwr2", "xp_pwr3"]
+        meet = {"PWRUP_1V8": "xp_pwr2"}
+        paths = [rail("PWRUP_1V8", tab_lane())]
 
     class c_b(_Caps):
         match = r"^xc_vo<[1-4]>$"
@@ -196,12 +166,10 @@ class REYTEMP_OTA(SidecarCell):
     class t_b(_Taps):
         match = r"^xtap_b<\d+>$"
 
-    class n1b(_Col):
-        match = r"^(xn_mir_b<\d>|xn_off2|xn_out2|xfill_n1b_\d+)$"
+    class n1b(Mirror):
         group = "nmos"
-        order = ["xfill_n1b_0", "xn_off2", r"xn_mir_b<0>", r"xn_mir_b<1>",
-                 r"xn_mir_b<2>", r"xn_mir_b<3>", "xn_out2"]
-        meet = {"DB": r"xn_mir_b<0>"}
+        diode, out = r"xn_mir_b<\d>", "xn_out2"
+        below = ["xn_off2"]
 
     class n2b(_Col):
         match = r"^(xn_cbd1|xn_off3|xn_ch[io][13]|xfill_n2b_\d+)$"
@@ -209,12 +177,12 @@ class REYTEMP_OTA(SidecarCell):
         order = ["xfill_n2b_0", "xn_cbd1", "xn_off3", "xn_chi3", "xn_chi1",
                  "xn_cho3", "xn_cho1"]
         meet = {"GB": "xn_chi1", "OB": "xn_cho1"}
-        blocked = CHOPPED
-        lanes = {"CHOP": ("left", ["xn_chi3", "xn_cho3"]),
-                 "CHOP_N": ("right", ["xn_chi1", "xn_cho1"])}
-        paths = [rail("GB", left_of_pins()), rail("OB", right_of_pins())]
+        lanes = ("CHOP", "CHOP_N")
+        paths = [lane("CHOP", "xn_chi3", "xn_cho3", 1.5),
+                 lane("CHOP_N", "xn_chi1", "xn_cho1"),
+                 rail("GB", left_of_pins()), rail("OB", right_of_pins())]
 
-    rows = [[n2a, n1a, c_a, p_a, p_c, p_b, c_b, n1b, n2b, t_a, t_b]]
+    rows = [[n2a, n1a, c_a, p_c, pair, p_d, c_b, n1b, n2b, t_a, t_b]]
     supplies = [{"net": "VDD_1V8"}, {"net": "VSS"}]
     routes = []
 
@@ -248,35 +216,41 @@ class REYTEMP_OTA(SidecarCell):
         ycp = vin(-16.5)
         return (
             a("CHOP", [("xn2a", TALL, "on"), ("xn2b", TALL, "on")], vin(-22.3))
-            + a("D3", [("xn2a", TALL, "on"), ("xp_a", TWO, ""),
-                       ("xp_b", TWO, ""), ("xn2b", TWO, "M2")],
-                at("xp_a", "D3"))
+            + a("D3", [("xn2a", TALL, "on"), ("xpair_a", TWO, ""),
+                       ("xpair_b", TWO, ""), ("xn2b", TWO, "M2")],
+                at("xpair_a", "D3"))
             + a("VCP", [("xn2a", TALL, "rail"), ("xp_c", TALL, "on")], ycp)
             + a("PWRUP_N_1V8", [("xn1a", TALL, ""), ("xn1b", TALL, ""),
                                 ("xn2b", TALL, "M2")],
                 at("xn1a", "PWRUP_N_1V8"))
-            + a("VTAIL", [("xp_a", TWO, ""), ("xp_b", TWO, "")])
-            + a("DA", [("xn1a", TALL, "on"), ("xp_a", TWO, "")],
-                at("xp_a", "DA"))
-            + a("DB", [("xn1b", TALL, "on"), ("xp_b", TWO, "")],
-                at("xp_b", "DB"))
+            + a("DA", [("xn1a", TALL, "on"), ("xpair_a", TWO, "")],
+                at("xpair_a", "DA"))
+            + a("DB", [("xn1b", TALL, "on"), ("xpair_b", TWO, "")],
+                at("xpair_b", "DB"))
             + a("CHOP_N", [("xn2a", TALL, "on"), ("xn2b", TALL, "on")],
                 vin(-3.5))
             + a("VIN", [("xn2a", TWO, ""), ("xn2b", TWO, "")])
-            + a("GA", [("xn2a", TWO, ""), ("xp_a", TALL, "on")],
+            + a("GA", [("xn2a", TWO, ""), ("xpair_a", TALL, "on")],
                 at("xn2a", "GA"))
-            + a("GB", [("xn2b", TWO, ""), ("xp_b", TALL, "on")],
+            + a("GB", [("xn2b", TWO, ""), ("xpair_b", TALL, "on")],
                 at("xn2b", "GB"))
             + a("VIP", [("xn2a", TWO, ""), ("xn2b", TWO, "")])
-            + a("VBP", [("xn2a", TWO, ""), ("xp_a", TWO, "M2"),
-                        ("xp_b", TALL, "M2"), ("xn2b", TWO, "")],
-                at("xn2a", "VBP"))
-            + a("PWRUP_1V8", [("xp_a", TALL, ""), ("xp_c", TALL, "M2"),
-                              ("xp_b", TALL, "")], at("xp_a", "PWRUP_1V8"))
-            + a("VO", [("xn2a", TWO, ""), ("xp_b", TWO, "M2"),
+            + a("VBP", [("xn2a", TWO, ""), ("xp_d", TWO, "M2"),
+                        ("xn2b", TWO, "")], at("xn2a", "VBP"))
+            #- inside the gates below, the same on both sides
+            + [dict(net="VBP", start=(col, "VBP"), stop=("xn2a", "VBP"),
+                    options=TWO, steps=[
+                        ("movey", pin(col, "VBP", "y1") - 1.25 * PITCH),
+                        ("movex", pin(col, "VBP", "x") + side * PITCH),
+                        ("up", "M2"), ("movey", at("xn2a", "VBP")),
+                        ("up", "M3")])
+               for col, side in (("xpair_a", -1.5), ("xpair_b", 1.5))]
+            + a("PWRUP_1V8", [("xp_c", TALL, "M2"), ("xp_d", TALL, "")],
+                at("xp_d", "PWRUP_1V8"))
+            + a("VO", [("xn2a", TWO, ""), ("xp_d", TWO, "M2"),
                        ("xn2b", TWO, "")], at("xn2a", "VO"))
-            + a("OA", [("xn2a", TWO, ""), ("xn1a", TWO, ""), ("xp_a", TWO, "")])
-            + a("OB", [("xn2b", TWO, ""), ("xn1b", TWO, ""), ("xp_b", TWO, "")])
+            + a("OA", [("xn2a", TWO, ""), ("xn1a", TWO, ""), ("xpair_a", TWO, "")])
+            + a("OB", [("xn2b", TWO, ""), ("xn1b", TWO, ""), ("xpair_b", TWO, "")])
             + self.capacitors(ycp, at("xn2a", "VO")))
 
     def capacitors(self, ycp, yo):
@@ -296,11 +270,11 @@ class REYTEMP_OTA(SidecarCell):
                 up("xc_b", "VO", "xn1b", "OB", yo),
                 #- and down over the other three
                 dict(net="VO", start=("xc_b", "VO"), stop=("xc_b", "VO"),
-                     steps=[("movey", pin("xp_a", "D3", "y"))]),
-                vdd("xc_a", "xp_a"), vdd("xc_b", "xp_b")]
+                     steps=[("movey", pin("xpair_a", "D3", "y"))]),
+                vdd("xc_a", "xp_c"), vdd("xc_b", "xp_d")]
 
     def afterPlace(self, layout):
-        """The b half is mirrored, and the tap cells go below the capacitors,
+        """The b half is mirrored too, and the tap cells go below the capacitors,
         from the first row of transistors and up."""
         super().afterPlace(layout)
         for name, cap in (("xt_a", "xc_a"), ("xt_b", "xc_b")):
@@ -308,7 +282,7 @@ class REYTEMP_OTA(SidecarCell):
                       for n in (name, cap))
             row = int(c.y2 - c.y1) // 8
             tap.moveTo(int(c.x1), int(c.y1) + row // 2)
-        for name in ("xp_b", "xt_b", "xn1b", "xn2b"):
+        for name in ("xp_d", "xt_b", "xn1b", "xn2b"):
             inst = layout.getInstanceFromInstanceName(name)
             x, y = int(inst.x1), int(inst.y1)
             inst.setAngle("MY")
@@ -323,7 +297,7 @@ class REYTEMP_OTA(SidecarCell):
                     for n in ("xn2a", "xn1a", "xn2b"))
         col = int(a1.x1 - a.x1)
         at = lambda k: (int(a.x1) + k * col, a.y1, a.y2)
-        layout.addGuardBar("VDD_1V8", "top", [at(k) for k in (3, 4, 5, 6)],
-                           bare=[at(k)[0] for k in (3, 6)])
+        layout.addGuardBar("VDD_1V8", "top", [at(k) for k in range(3, 8)],
+                           bare=[at(k)[0] for k in (3, 7)])
         layout.addGuardBar("VSS", "bottom",
-                           [at(k) for k in (0, 1, 2, 7, 8, 9)])
+                           [at(k) for k in (0, 1, 2, 8, 9, 10)])

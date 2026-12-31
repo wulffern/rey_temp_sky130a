@@ -33,7 +33,8 @@
 *-     29u  b10
 *-   32.5u  b00
 VSS  VSS  0     dc 0
-VDD  VDD_1V8  VSS  pwl 0 0 10n {AVDD}
+*- To 0, not to VSS: with VSS here ngspice can end up with tiny time steps.
+VDD  VDD_1V8  0  pwl 0 0 10n {AVDD}
 VPWR PWRUP_1V8 VSS pwl 0 0 2u 0 2.001u {AVDD}
 VSEL SEL_REF_1V8 VSS pwl 0 0 22u 0 22.001u {AVDD}
 VCHO CHOP_1V8 VSS pwl 0 0 7u 0 7.001u {AVDD} 17u {AVDD} 17.001u 0 25.5u 0 25.501u {AVDD} 32.5u {AVDD} 32.501u 0

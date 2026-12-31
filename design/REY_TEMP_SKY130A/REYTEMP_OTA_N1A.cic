@@ -1722,6 +1722,84 @@
                     "net": "VSS"
                 },
                 {
+                    "class": "Path",
+                    "x1": 49800,
+                    "y1": 78000,
+                    "x2": 52800,
+                    "y2": 246000,
+                    "layer": "PR",
+                    "net": "DA",
+                    "name": "DA",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Rect",
+                            "x1": 49800,
+                            "y1": 78000,
+                            "x2": 52800,
+                            "y2": 246000,
+                            "layer": "M1",
+                            "net": "DA"
+                        }
+                    ],
+                    "routeLayer": "M1",
+                    "options": "1cuts,2vcuts",
+                    "steps": [
+                        {
+                            "step": "trunk",
+                            "direction": "v",
+                            "at": {
+                                "kind": "trunk",
+                                "axis": "x",
+                                "trunk": "trunkright"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "class": "Path",
+                    "x1": 56100,
+                    "y1": 118000,
+                    "x2": 59100,
+                    "y2": 286000,
+                    "layer": "PR",
+                    "net": "DA",
+                    "name": "DA",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Rect",
+                            "x1": 56100,
+                            "y1": 118000,
+                            "x2": 59100,
+                            "y2": 286000,
+                            "layer": "M1",
+                            "net": "DA"
+                        }
+                    ],
+                    "routeLayer": "M1",
+                    "options": "1cuts,2vcuts",
+                    "steps": [
+                        {
+                            "step": "trunk",
+                            "direction": "v",
+                            "at": {
+                                "kind": "trunk",
+                                "axis": "x",
+                                "trunk": "trunktab"
+                            }
+                        }
+                    ]
+                },
+                {
                     "class": "Rect",
                     "x1": 0,
                     "y1": 102000,
@@ -1774,204 +1852,6 @@
                     "y2": 266000,
                     "layer": "M1",
                     "net": "VSS"
-                },
-                {
-                    "class": "cIcCore::Route",
-                    "x1": 30400,
-                    "y1": 80000,
-                    "x2": 52800,
-                    "y2": 244000,
-                    "layer": "PR",
-                    "net": "DA",
-                    "name": "DA",
-                    "has_pr": false,
-                    "abstract": false,
-                    "physicalOnly": false,
-                    "libcell": false,
-                    "ckt": {},
-                    "children": [
-                        {
-                            "class": "Rect",
-                            "x1": 49800,
-                            "y1": 120000,
-                            "x2": 52800,
-                            "y2": 124000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 49800,
-                            "y1": 120000,
-                            "x2": 52800,
-                            "y2": 160000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 49800,
-                            "y1": 120000,
-                            "x2": 52800,
-                            "y2": 164000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 49800,
-                            "y1": 120000,
-                            "x2": 52800,
-                            "y2": 200000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 49800,
-                            "y1": 120000,
-                            "x2": 52800,
-                            "y2": 204000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 49800,
-                            "y1": 120000,
-                            "x2": 52800,
-                            "y2": 240000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 49800,
-                            "y1": 120000,
-                            "x2": 52800,
-                            "y2": 244000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 49800,
-                            "y1": 80000,
-                            "x2": 52800,
-                            "y2": 120000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Text",
-                            "x1": 30400,
-                            "y1": 118000,
-                            "x2": 30400,
-                            "y2": 118000,
-                            "layer": "TXT",
-                            "net": "DA",
-                            "name": "DA"
-                        }
-                    ]
-                },
-                {
-                    "class": "cIcCore::Route",
-                    "x1": 30400,
-                    "y1": 118000,
-                    "x2": 59100,
-                    "y2": 284000,
-                    "layer": "PR",
-                    "net": "DA",
-                    "name": "DA",
-                    "has_pr": false,
-                    "abstract": false,
-                    "physicalOnly": false,
-                    "libcell": false,
-                    "ckt": {},
-                    "children": [
-                        {
-                            "class": "Rect",
-                            "x1": 56100,
-                            "y1": 120000,
-                            "x2": 59100,
-                            "y2": 124000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 56100,
-                            "y1": 120000,
-                            "x2": 59100,
-                            "y2": 160000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 56100,
-                            "y1": 120000,
-                            "x2": 59100,
-                            "y2": 164000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 56100,
-                            "y1": 120000,
-                            "x2": 59100,
-                            "y2": 200000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 56100,
-                            "y1": 120000,
-                            "x2": 59100,
-                            "y2": 204000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 56100,
-                            "y1": 120000,
-                            "x2": 59100,
-                            "y2": 240000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 56100,
-                            "y1": 120000,
-                            "x2": 59100,
-                            "y2": 244000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Rect",
-                            "x1": 56100,
-                            "y1": 120000,
-                            "x2": 59100,
-                            "y2": 284000,
-                            "layer": "M1",
-                            "net": "DA"
-                        },
-                        {
-                            "class": "Text",
-                            "x1": 30400,
-                            "y1": 118000,
-                            "x2": 30400,
-                            "y2": 118000,
-                            "layer": "TXT",
-                            "net": "DA",
-                            "name": "DA"
-                        }
-                    ]
                 },
                 {
                     "class": "Port",
@@ -2087,7 +1967,7 @@
                         {
                             "class": "StackGroup",
                             "name": "n1a",
-                            "kind": "stack",
+                            "kind": "mirror",
                             "bbox": {
                                 "x1": 0,
                                 "y1": 0,

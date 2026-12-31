@@ -13,7 +13,8 @@
 .param TCK = 62.5n
 
 VSS  VSS  0     dc 0
-VDD  VDD_1V8  VSS  pwl 0 0 10n {AVDD}
+*- To 0, not to VSS: with VSS here ngspice can end up with tiny time steps.
+VDD  VDD_1V8  0  pwl 0 0 10n {AVDD}
 VPWR PWRUP_1V8 VSS pwl 0 0 200n 0 201n {AVDD}
 VSEL SEL_REF_1V8 VSS dc 0
 VCHO CHOP_1V8 VSS dc 0

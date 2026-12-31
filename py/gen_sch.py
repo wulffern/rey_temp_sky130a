@@ -138,9 +138,22 @@ def ota():
     s.text("Taps below the capacitors", x - 460, y + 600)
     taps(s, "xtap_a", x - 360, y + 700, 17)
     taps(s, "xtap_b", x - 120, y + 700, 17)
+    s.text("Always off: a drain on the gates of the pair", x - 1880, y + 1000)
+    pch(s, "2C5F0", "xp_tie1", x - 1700, y + 1150, VDD, VDD, "GA")
+    pch(s, "2C5F0", "xp_tie2", x - 1440, y + 1150, VDD, VDD, "GB")
+    pch(s, "11C5F0", "xfill_p_d", x - 1100, y + 1150, VDD, VDD, VDD, 5)
     s.text("Compensation", x - 1880, y + 600)
     cap(s, "xc_vo", x - 1700, y + 760, VDD, "VO", NC_VO)
     cap(s, "xc_vcp", x - 1440, y + 760, VDD, "VCP", NC_VCP)
+    return s
+
+
+def pnp():
+    s = Sheet("REYTEMP_PNP", [("E", "inout"), ("B", "in"), (VSS, "in")], SEARCH,
+              "REYTEMP_PNP: one bipolar on the 8 um grid")
+    s.inst("sky130_fd_pr/pnp_05v5.sym", "Q1", -1250, -500,
+           "model=pnp_05v5_W3p40L3p40 spiceprefix=X m=1",
+           emitter="E", base="B", collector=VSS)
     return s
 
 
@@ -148,11 +161,10 @@ def bip():
     s = Sheet("REYTEMP_BIP", [("VD1", "inout"), ("VD2", "inout"),
                               ("VB2", "in"), (VSS, "in")], SEARCH,
               "REYTEMP_BIP: Q1, and Q2 which is eight of them")
-    q = "sky130_fd_pr/pnp_05v5.sym"
-    p = "model=pnp_05v5_W3p40L3p40 spiceprefix=X m=1"
-    s.inst(q, "Q1", -1250, -500, p, emitter="VD1", base=VSS, collector=VSS)
-    s.inst(q, bus("Q2", NMIR), -950, -500, p, emitter="VD2", base="VB2", collector=VSS)
-    s.text("VB2 at VDD turns Q2 off", -1400, -400, 0.3)
+    cell(s, "REYTEMP_PNP", "xq1", -1250, -500, E="VD1", B=VSS, VSS=VSS)
+    cell(s, "REYTEMP_PNP", bus("xq2", NMIR), -850, -500, E="VD2", B="VB2",
+         VSS=VSS)
+    s.text("VB2 at VDD turns Q2 off", -1400, -300, 0.3)
     return s
 
 
@@ -362,7 +374,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     out = DESIGN / LIB
     #- the bottom cells first: a sheet reads the symbols of its children
-    for f in (ota, bip, bias, cmp, osc, sd, top):
+    for f in (ota, pnp, bip, bias, cmp, osc, sd, top):
         f().write(str(out))
     tt().write(str(out), symbol=False)
 

@@ -1,12 +1,13 @@
 # REY_TEMP plan
 
-Status 2026-12-31: schematics drawn and simulated. Two blocks have a layout, each
-one row of 32 um, clean in DRC, LVS and antenna:
+Status 2026-12-31: schematics drawn and simulated. Three blocks have a layout,
+clean in DRC, LVS and antenna. The rows are 32 um:
 
 | Block | um | What |
 |:--|--:|:--|
 | `REYTEMP_OSC` | 80 x 32 | Two halves, `REYTEMP_CMP`, mirrored, each with its part of the latch |
-| `REYTEMP_OTA` | 72 x 32 | The chopped amplifier, mirrored, with 8 of the capacitors |
+| `REYTEMP_OTA` | 80 x 32 | The chopped amplifier, with 8 of the capacitors. The input pair is a `DiffPair` in the middle |
+| `REYTEMP_BIP` | 24 x 24 | Q1 in the middle of the eight of Q2, `REYTEMP_PNP` on the 8 um grid |
 
 The rest has no layout yet, `REY_TEMP.mag` and the Tiny Tapeout `.mag` are the
 empty template.

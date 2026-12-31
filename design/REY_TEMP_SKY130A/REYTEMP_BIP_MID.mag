@@ -1,0 +1,45 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 4800
+<< metal1 >>
+rect 1245 2370 1425 2430
+rect 1361 2312 1429 2488
+rect 315 770 800 830
+rect 315 800 375 4030
+rect 345 3970 830 4030
+rect 1245 770 1575 830
+rect 1515 800 1575 4030
+rect 1215 3970 1545 4030
+rect 1209 3900 1281 4100
+rect 495 2095 1105 2705
+rect 495 495 1105 1105
+rect 1209 2300 1281 2500
+<< locali >>
+rect 1361 2312 1425 2480
+<< viali >>
+rect 1367 2324 1419 2376
+rect 1367 2416 1419 2468
+use REYTEMP_PNP xq2<3> ../REY_TEMP_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 1600
+use REYTEMP_PNP xq1 ../REY_TEMP_SKY130A
+transform 1 0 0 0 1 1600
+box 0 1600 1600 3200
+use REYTEMP_PNP xq2<4> ../REY_TEMP_SKY130A
+transform 1 0 0 0 1 3200
+box 0 3200 1600 4800
+<< labels >>
+flabel metal1 s 1209 3900 1281 4100 0 FreeSans 400 0 0 0 VB2
+port 1 nsew signal bidirectional
+flabel metal1 s 495 2095 1105 2705 0 FreeSans 400 0 0 0 VD1
+port 2 nsew signal bidirectional
+flabel metal1 s 495 495 1105 1105 0 FreeSans 400 0 0 0 VD2
+port 3 nsew signal bidirectional
+flabel metal1 s 1209 2300 1281 2500 0 FreeSans 400 0 0 0 VSS
+port 4 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 4800
+<< end >>

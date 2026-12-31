@@ -1,0 +1,31 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 1600
+<< locali >>
+rect 0 0 1600 222
+rect 0 1378 1600 1600
+rect 0 222 222 1378
+rect 1378 222 1600 1378
+rect 1209 700 1281 900
+<< viali >>
+rect 1228 729 1262 763
+rect 1228 837 1262 871
+<< metal1 >>
+rect 495 495 1105 1105
+rect 1209 700 1281 900
+use sky130_fd_pr__rf_pnp_05v5_W3p40L3p40 xq1 $PDKPATH/libs.ref/sky130_fd_pr/mag
+transform 1 0 130 0 1 130
+box 0 0 1340 1340
+<< labels >>
+flabel metal1 s 495 495 1105 1105 0 FreeSans 400 0 0 0 E
+port 1 nsew signal bidirectional
+flabel metal1 s 1209 700 1281 900 0 FreeSans 400 0 0 0 B
+port 2 nsew signal bidirectional
+flabel locali s 0 0 1600 222 0 FreeSans 400 0 0 0 VSS
+port 3 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 1600
+<< end >>

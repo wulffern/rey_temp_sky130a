@@ -1026,23 +1026,21 @@
             "y2": 320000,
             "layer": "PR",
             "net": "",
-            "name": "REYTEMP_OTA_P_B",
+            "name": "REYTEMP_OTA_PAIR_A",
             "has_pr": false,
             "abstract": false,
             "physicalOnly": false,
             "libcell": false,
             "ckt": {
                 "class": "",
-                "name": "REYTEMP_OTA_P_B",
+                "name": "REYTEMP_OTA_PAIR_A",
                 "nodes": [
                     "D3",
-                    "DB",
-                    "GB",
-                    "OB",
-                    "PWRUP_1V8",
+                    "DA",
+                    "GA",
+                    "OA",
                     "VBP",
                     "VDD_1V8",
-                    "VO",
                     "VTAIL"
                 ],
                 "properties": {},
@@ -1050,70 +1048,70 @@
                 "instances": [
                     {
                         "class": "",
-                        "name": "xp_in_b<0>",
+                        "name": "xp_in_a<0>",
                         "nodes": [
-                            "DB",
-                            "GB",
+                            "DA",
+                            "GA",
                             "VTAIL",
                             "VDD_1V8"
                         ],
                         "properties": {},
                         "subcktName": "REYATR_LVT_PCH_11C5F0",
-                        "groupName": "xp_in_b",
+                        "groupName": "xp_in_a",
                         "deviceName": "subckt",
                         "groupTag": "<0>"
                     },
                     {
                         "class": "",
-                        "name": "xp_in_b<1>",
+                        "name": "xp_in_a<1>",
                         "nodes": [
-                            "DB",
-                            "GB",
+                            "DA",
+                            "GA",
                             "VTAIL",
                             "VDD_1V8"
                         ],
                         "properties": {},
                         "subcktName": "REYATR_LVT_PCH_11C5F0",
-                        "groupName": "xp_in_b",
+                        "groupName": "xp_in_a",
                         "deviceName": "subckt",
                         "groupTag": "<1>"
                     },
                     {
                         "class": "",
-                        "name": "xp_in_b<2>",
+                        "name": "xp_in_a<2>",
                         "nodes": [
-                            "DB",
-                            "GB",
+                            "DA",
+                            "GA",
                             "VTAIL",
                             "VDD_1V8"
                         ],
                         "properties": {},
                         "subcktName": "REYATR_LVT_PCH_11C5F0",
-                        "groupName": "xp_in_b",
+                        "groupName": "xp_in_a",
                         "deviceName": "subckt",
                         "groupTag": "<2>"
                     },
                     {
                         "class": "",
-                        "name": "xp_in_b<3>",
+                        "name": "xp_in_a<3>",
                         "nodes": [
-                            "DB",
-                            "GB",
+                            "DA",
+                            "GA",
                             "VTAIL",
                             "VDD_1V8"
                         ],
                         "properties": {},
                         "subcktName": "REYATR_LVT_PCH_11C5F0",
-                        "groupName": "xp_in_b",
+                        "groupName": "xp_in_a",
                         "deviceName": "subckt",
                         "groupTag": "<3>"
                     },
                     {
                         "class": "",
-                        "name": "xp_in_c2",
+                        "name": "xp_in_c1",
                         "nodes": [
                             "D3",
-                            "GB",
+                            "GA",
                             "VTAIL",
                             "VDD_1V8"
                         ],
@@ -1121,13 +1119,13 @@
                         "subcktName": "REYATR_LVT_PCH_11C5F0",
                         "groupName": "xp_in_c",
                         "deviceName": "subckt",
-                        "groupTag": "2"
+                        "groupTag": "1"
                     },
                     {
                         "class": "",
-                        "name": "xp_out2",
+                        "name": "xp_out1",
                         "nodes": [
-                            "OB",
+                            "OA",
                             "VBP",
                             "VDD_1V8",
                             "VDD_1V8"
@@ -1136,22 +1134,22 @@
                         "subcktName": "REYATR_PCH_11C5F0",
                         "groupName": "xp_out",
                         "deviceName": "subckt",
-                        "groupTag": "2"
+                        "groupTag": "1"
                     },
                     {
                         "class": "",
-                        "name": "xp_pwr3",
+                        "name": "xp_tie1",
                         "nodes": [
-                            "VO",
-                            "PWRUP_1V8",
+                            "GA",
+                            "VDD_1V8",
                             "VDD_1V8",
                             "VDD_1V8"
                         ],
                         "properties": {},
-                        "subcktName": "REYATR_PCH_11C5F0",
-                        "groupName": "xp_pwr",
+                        "subcktName": "REYATR_PCH_2C5F0",
+                        "groupName": "xp_tie",
                         "deviceName": "subckt",
-                        "groupTag": "3"
+                        "groupTag": "1"
                     }
                 ]
             },
@@ -1191,7 +1189,7 @@
                             "y2": 46000,
                             "layer": "M1",
                             "net": "",
-                            "name": "GB",
+                            "name": "GA",
                             "spicePort": true,
                             "childName": "G"
                         },
@@ -1227,10 +1225,10 @@
                             "y2": 40000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xp_in_c2"
+                            "name": "xp_in_c1"
                         }
                     ],
-                    "instanceName": "xp_in_c2",
+                    "instanceName": "xp_in_c1",
                     "angle": "",
                     "cell": "REYATR_LVT_PCH_11C5F0",
                     "libpath": "REY_ATR_SKY130A",
@@ -1260,7 +1258,7 @@
                             "y2": 82000,
                             "layer": "M1",
                             "net": "",
-                            "name": "DB",
+                            "name": "DA",
                             "spicePort": true,
                             "childName": "D"
                         },
@@ -1272,7 +1270,7 @@
                             "y2": 86000,
                             "layer": "M1",
                             "net": "",
-                            "name": "GB",
+                            "name": "GA",
                             "spicePort": true,
                             "childName": "G"
                         },
@@ -1308,10 +1306,10 @@
                             "y2": 80000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xp_in_b<0>"
+                            "name": "xp_in_a<0>"
                         }
                     ],
-                    "instanceName": "xp_in_b<0>",
+                    "instanceName": "xp_in_a<0>",
                     "angle": "",
                     "cell": "REYATR_LVT_PCH_11C5F0",
                     "libpath": "REY_ATR_SKY130A",
@@ -1341,7 +1339,7 @@
                             "y2": 122000,
                             "layer": "M1",
                             "net": "",
-                            "name": "DB",
+                            "name": "DA",
                             "spicePort": true,
                             "childName": "D"
                         },
@@ -1353,7 +1351,7 @@
                             "y2": 126000,
                             "layer": "M1",
                             "net": "",
-                            "name": "GB",
+                            "name": "GA",
                             "spicePort": true,
                             "childName": "G"
                         },
@@ -1389,10 +1387,10 @@
                             "y2": 120000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xp_in_b<1>"
+                            "name": "xp_in_a<1>"
                         }
                     ],
-                    "instanceName": "xp_in_b<1>",
+                    "instanceName": "xp_in_a<1>",
                     "angle": "",
                     "cell": "REYATR_LVT_PCH_11C5F0",
                     "libpath": "REY_ATR_SKY130A",
@@ -1422,7 +1420,7 @@
                             "y2": 162000,
                             "layer": "M1",
                             "net": "",
-                            "name": "DB",
+                            "name": "DA",
                             "spicePort": true,
                             "childName": "D"
                         },
@@ -1434,7 +1432,7 @@
                             "y2": 166000,
                             "layer": "M1",
                             "net": "",
-                            "name": "GB",
+                            "name": "GA",
                             "spicePort": true,
                             "childName": "G"
                         },
@@ -1470,10 +1468,10 @@
                             "y2": 160000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xp_in_b<2>"
+                            "name": "xp_in_a<2>"
                         }
                     ],
-                    "instanceName": "xp_in_b<2>",
+                    "instanceName": "xp_in_a<2>",
                     "angle": "",
                     "cell": "REYATR_LVT_PCH_11C5F0",
                     "libpath": "REY_ATR_SKY130A",
@@ -1503,7 +1501,7 @@
                             "y2": 202000,
                             "layer": "M1",
                             "net": "",
-                            "name": "DB",
+                            "name": "DA",
                             "spicePort": true,
                             "childName": "D"
                         },
@@ -1515,7 +1513,7 @@
                             "y2": 206000,
                             "layer": "M1",
                             "net": "",
-                            "name": "GB",
+                            "name": "GA",
                             "spicePort": true,
                             "childName": "G"
                         },
@@ -1551,10 +1549,10 @@
                             "y2": 200000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xp_in_b<3>"
+                            "name": "xp_in_a<3>"
                         }
                     ],
-                    "instanceName": "xp_in_b<3>",
+                    "instanceName": "xp_in_a<3>",
                     "angle": "",
                     "cell": "REYATR_LVT_PCH_11C5F0",
                     "libpath": "REY_ATR_SKY130A",
@@ -1569,7 +1567,7 @@
                     "y2": 260000,
                     "layer": "PR",
                     "net": "",
-                    "name": "REYATR_PCH_11C5F0",
+                    "name": "REYATR_PCH_2C5F0",
                     "has_pr": false,
                     "abstract": false,
                     "physicalOnly": false,
@@ -1578,33 +1576,33 @@
                     "children": [
                         {
                             "class": "Port",
-                            "x1": 20800,
+                            "x1": 33600,
                             "y1": 238000,
-                            "x2": 65600,
+                            "x2": 49600,
                             "y2": 242000,
                             "layer": "M1",
                             "net": "",
-                            "name": "VO",
+                            "name": "GA",
                             "spicePort": true,
                             "childName": "D"
                         },
                         {
                             "class": "Port",
-                            "x1": 68800,
+                            "x1": 52800,
                             "y1": 242000,
-                            "x2": 72000,
+                            "x2": 56000,
                             "y2": 246000,
                             "layer": "M1",
                             "net": "",
-                            "name": "PWRUP_1V8",
+                            "name": "VDD_1V8",
                             "spicePort": true,
                             "childName": "G"
                         },
                         {
                             "class": "Port",
-                            "x1": 14400,
+                            "x1": 27200,
                             "y1": 222000,
-                            "x2": 59200,
+                            "x2": 43200,
                             "y2": 226000,
                             "layer": "M1",
                             "net": "",
@@ -1632,12 +1630,12 @@
                             "y2": 240000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xp_pwr3"
+                            "name": "xp_tie1"
                         }
                     ],
-                    "instanceName": "xp_pwr3",
+                    "instanceName": "xp_tie1",
                     "angle": "",
-                    "cell": "REYATR_PCH_11C5F0",
+                    "cell": "REYATR_PCH_2C5F0",
                     "libpath": "REY_ATR_SKY130A",
                     "xcell": 0,
                     "ycell": 0
@@ -1665,7 +1663,7 @@
                             "y2": 282000,
                             "layer": "M1",
                             "net": "",
-                            "name": "OB",
+                            "name": "OA",
                             "spicePort": true,
                             "childName": "D"
                         },
@@ -1713,10 +1711,10 @@
                             "y2": 280000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xp_out2"
+                            "name": "xp_out1"
                         }
                     ],
-                    "instanceName": "xp_out2",
+                    "instanceName": "xp_out1",
                     "angle": "",
                     "cell": "REYATR_PCH_11C5F0",
                     "libpath": "REY_ATR_SKY130A",
@@ -1738,7 +1736,7 @@
                     "libcell": false,
                     "ckt": {},
                     "children": [],
-                    "instanceName": "xstack_p_b_bot",
+                    "instanceName": "xstack_pair_a_bot",
                     "angle": "",
                     "cell": "REYATR_PCH_11CTAPBOTS",
                     "libpath": "REY_ATR_SKY130A",
@@ -1760,7 +1758,7 @@
                     "libcell": false,
                     "ckt": {},
                     "children": [],
-                    "instanceName": "xstack_p_b_top",
+                    "instanceName": "xstack_pair_a_top",
                     "angle": "",
                     "cell": "REYATR_PCH_11CTAPTOPS",
                     "libpath": "REY_ATR_SKY130A",
@@ -1769,13 +1767,79 @@
                 },
                 {
                     "class": "Path",
+                    "x1": 40100,
+                    "y1": 244000,
+                    "x2": 55900,
+                    "y2": 257500,
+                    "layer": "PR",
+                    "net": "VDD_1V8",
+                    "name": "VDD_1V8",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Rect",
+                            "x1": 52900,
+                            "y1": 244000,
+                            "x2": 55900,
+                            "y2": 257500,
+                            "layer": "M1",
+                            "net": "VDD_1V8"
+                        },
+                        {
+                            "class": "Rect",
+                            "x1": 40100,
+                            "y1": 254500,
+                            "x2": 54400,
+                            "y2": 257500,
+                            "layer": "M1",
+                            "net": "VDD_1V8"
+                        }
+                    ],
+                    "routeLayer": "M1",
+                    "options": "",
+                    "steps": [
+                        {
+                            "step": "start"
+                        },
+                        {
+                            "step": "movey",
+                            "anchor": {
+                                "kind": "pin",
+                                "axis": "y",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": 2.6666666666666665
+                                },
+                                "instance": "xp_tie1",
+                                "terminal": "GA"
+                            },
+                            "noext": false
+                        },
+                        {
+                            "step": "movex",
+                            "anchor": {
+                                "kind": "pin",
+                                "axis": "x",
+                                "instance": "xp_tie1",
+                                "terminal": "GA"
+                            },
+                            "noext": false
+                        }
+                    ]
+                },
+                {
+                    "class": "Path",
                     "x1": 62600,
                     "y1": 78000,
                     "x2": 65600,
                     "y2": 202000,
                     "layer": "PR",
-                    "net": "DB",
-                    "name": "DB",
+                    "net": "DA",
+                    "name": "DA",
                     "has_pr": false,
                     "abstract": false,
                     "physicalOnly": false,
@@ -1789,7 +1853,7 @@
                             "x2": 65600,
                             "y2": 202000,
                             "layer": "M1",
-                            "net": "DB"
+                            "net": "DA"
                         }
                     ],
                     "routeLayer": "M1",
@@ -1813,8 +1877,8 @@
                     "x2": 71900,
                     "y2": 206000,
                     "layer": "PR",
-                    "net": "GB",
-                    "name": "GB",
+                    "net": "GA",
+                    "name": "GA",
                     "has_pr": false,
                     "abstract": false,
                     "physicalOnly": false,
@@ -1828,7 +1892,7 @@
                             "x2": 71900,
                             "y2": 206000,
                             "layer": "M1",
-                            "net": "GB"
+                            "net": "GA"
                         }
                     ],
                     "routeLayer": "M1",
@@ -1885,6 +1949,117 @@
                     ]
                 },
                 {
+                    "class": "Path",
+                    "x1": 41600,
+                    "y1": 202500,
+                    "x2": 71900,
+                    "y2": 241500,
+                    "layer": "PR",
+                    "net": "GA",
+                    "name": "GA",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": false,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [
+                        {
+                            "class": "Rect",
+                            "x1": 41600,
+                            "y1": 238500,
+                            "x2": 49600,
+                            "y2": 241500,
+                            "layer": "M1",
+                            "net": "GA"
+                        },
+                        {
+                            "class": "Rect",
+                            "x1": 46600,
+                            "y1": 222500,
+                            "x2": 49600,
+                            "y2": 240000,
+                            "layer": "M1",
+                            "net": "GA"
+                        },
+                        {
+                            "class": "Rect",
+                            "x1": 48100,
+                            "y1": 222500,
+                            "x2": 71900,
+                            "y2": 225500,
+                            "layer": "M1",
+                            "net": "GA"
+                        },
+                        {
+                            "class": "Rect",
+                            "x1": 68900,
+                            "y1": 202500,
+                            "x2": 71900,
+                            "y2": 224000,
+                            "layer": "M1",
+                            "net": "GA"
+                        }
+                    ],
+                    "routeLayer": "M1",
+                    "options": "1cuts,2vcuts",
+                    "steps": [
+                        {
+                            "step": "start"
+                        },
+                        {
+                            "step": "movex",
+                            "anchor": {
+                                "kind": "pin",
+                                "axis": "x2",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": -0.25
+                                },
+                                "instance": "xp_tie1",
+                                "terminal": "GA"
+                            },
+                            "noext": false
+                        },
+                        {
+                            "step": "movey",
+                            "anchor": {
+                                "kind": "pin",
+                                "axis": "y",
+                                "offset": {
+                                    "rule": "pitch",
+                                    "count": -2.6666666666666665
+                                },
+                                "instance": "xp_tie1",
+                                "terminal": "GA"
+                            },
+                            "noext": false
+                        },
+                        {
+                            "step": "movex",
+                            "anchor": {
+                                "kind": "pin",
+                                "axis": "x",
+                                "instance": "xp_in_a<3>",
+                                "terminal": "GA"
+                            },
+                            "noext": false
+                        },
+                        {
+                            "step": "movey",
+                            "anchor": {
+                                "kind": "pin",
+                                "axis": "y",
+                                "instance": "xp_in_a<3>",
+                                "terminal": "GA"
+                            },
+                            "noext": false
+                        },
+                        {
+                            "step": "end"
+                        }
+                    ]
+                },
+                {
                     "class": "Rect",
                     "x1": 0,
                     "y1": 262000,
@@ -1897,7 +2072,7 @@
                     "class": "Rect",
                     "x1": 0,
                     "y1": 222000,
-                    "x2": 36800,
+                    "x2": 35200,
                     "y2": 226000,
                     "layer": "M1",
                     "net": "VDD_1V8"
@@ -1921,18 +2096,18 @@
                     "y2": 122000,
                     "layer": "M1",
                     "net": "",
-                    "name": "DB",
+                    "name": "DA",
                     "spicePort": true
                 },
                 {
                     "class": "Port",
                     "x1": 68800,
-                    "y1": 82000,
+                    "y1": 202000,
                     "x2": 72000,
-                    "y2": 86000,
+                    "y2": 206000,
                     "layer": "M1",
                     "net": "",
-                    "name": "GB",
+                    "name": "GA",
                     "spicePort": true
                 },
                 {
@@ -1943,18 +2118,7 @@
                     "y2": 282000,
                     "layer": "M1",
                     "net": "",
-                    "name": "OB",
-                    "spicePort": true
-                },
-                {
-                    "class": "Port",
-                    "x1": 8000,
-                    "y1": 242000,
-                    "x2": 11200,
-                    "y2": 246000,
-                    "layer": "M1",
-                    "net": "",
-                    "name": "PWRUP_1V8",
+                    "name": "OA",
                     "spicePort": true
                 },
                 {
@@ -1977,17 +2141,6 @@
                     "layer": "M1",
                     "net": "",
                     "name": "VDD_1V8",
-                    "spicePort": true
-                },
-                {
-                    "class": "Port",
-                    "x1": 20800,
-                    "y1": 238000,
-                    "x2": 65600,
-                    "y2": 242000,
-                    "layer": "M1",
-                    "net": "",
-                    "name": "VO",
                     "spicePort": true
                 },
                 {
@@ -2036,8 +2189,8 @@
                             "x2": 65600.0,
                             "y2": 202000.0,
                             "layer": "M1",
-                            "net": "DB",
-                            "name": "DB",
+                            "net": "DA",
+                            "name": "DA",
                             "routeLayer": "M1",
                             "side": "boundary",
                             "spicePort": false
@@ -2048,8 +2201,8 @@
                             "x2": 72000.0,
                             "y2": 206000.0,
                             "layer": "M1",
-                            "net": "GB",
-                            "name": "GB",
+                            "net": "GA",
+                            "name": "GA",
                             "routeLayer": "M1",
                             "side": "boundary",
                             "spicePort": false
@@ -2060,20 +2213,8 @@
                             "x2": 65600.0,
                             "y2": 282000.0,
                             "layer": "M1",
-                            "net": "OB",
-                            "name": "OB",
-                            "routeLayer": "M1",
-                            "side": "boundary",
-                            "spicePort": false
-                        },
-                        {
-                            "x1": 68800.0,
-                            "y1": 242000.0,
-                            "x2": 72000.0,
-                            "y2": 246000.0,
-                            "layer": "M1",
-                            "net": "PWRUP_1V8",
-                            "name": "PWRUP_1V8",
+                            "net": "OA",
+                            "name": "OA",
                             "routeLayer": "M1",
                             "side": "boundary",
                             "spicePort": false
@@ -2103,18 +2244,6 @@
                             "spicePort": false
                         },
                         {
-                            "x1": 20800.0,
-                            "y1": 238000.0,
-                            "x2": 65600.0,
-                            "y2": 242000.0,
-                            "layer": "M1",
-                            "net": "VO",
-                            "name": "VO",
-                            "routeLayer": "M1",
-                            "side": "boundary",
-                            "spicePort": false
-                        },
-                        {
                             "x1": 14400.0,
                             "y1": 182000.0,
                             "x2": 59200.0,
@@ -2130,8 +2259,8 @@
                     "stacks": [
                         {
                             "class": "StackGroup",
-                            "name": "p_b",
-                            "kind": "stack",
+                            "name": "pair_a",
+                            "kind": "diffpair",
                             "bbox": {
                                 "x1": 0,
                                 "y1": 0,
@@ -2159,8 +2288,8 @@
                                     "x2": 65600.0,
                                     "y2": 202000.0,
                                     "layer": "M1",
-                                    "net": "DB",
-                                    "name": "DB",
+                                    "net": "DA",
+                                    "name": "DA",
                                     "routeLayer": "M1",
                                     "side": "boundary",
                                     "spicePort": false
@@ -2171,8 +2300,8 @@
                                     "x2": 72000.0,
                                     "y2": 206000.0,
                                     "layer": "M1",
-                                    "net": "GB",
-                                    "name": "GB",
+                                    "net": "GA",
+                                    "name": "GA",
                                     "routeLayer": "M1",
                                     "side": "boundary",
                                     "spicePort": false
@@ -2183,20 +2312,8 @@
                                     "x2": 65600.0,
                                     "y2": 282000.0,
                                     "layer": "M1",
-                                    "net": "OB",
-                                    "name": "OB",
-                                    "routeLayer": "M1",
-                                    "side": "boundary",
-                                    "spicePort": false
-                                },
-                                {
-                                    "x1": 68800.0,
-                                    "y1": 242000.0,
-                                    "x2": 72000.0,
-                                    "y2": 246000.0,
-                                    "layer": "M1",
-                                    "net": "PWRUP_1V8",
-                                    "name": "PWRUP_1V8",
+                                    "net": "OA",
+                                    "name": "OA",
                                     "routeLayer": "M1",
                                     "side": "boundary",
                                     "spicePort": false
@@ -2226,18 +2343,6 @@
                                     "spicePort": false
                                 },
                                 {
-                                    "x1": 20800.0,
-                                    "y1": 238000.0,
-                                    "x2": 65600.0,
-                                    "y2": 242000.0,
-                                    "layer": "M1",
-                                    "net": "VO",
-                                    "name": "VO",
-                                    "routeLayer": "M1",
-                                    "side": "boundary",
-                                    "spicePort": false
-                                },
-                                {
                                     "x1": 14400.0,
                                     "y1": 182000.0,
                                     "x2": 59200.0,
@@ -2252,17 +2357,17 @@
                             ],
                             "preserve_order": true,
                             "instances": [
-                                "xp_in_c2",
-                                "xp_in_b<0>",
-                                "xp_in_b<1>",
-                                "xp_in_b<2>",
-                                "xp_in_b<3>",
-                                "xp_pwr3",
-                                "xp_out2"
+                                "xp_in_c1",
+                                "xp_in_a<0>",
+                                "xp_in_a<1>",
+                                "xp_in_a<2>",
+                                "xp_in_a<3>",
+                                "xp_tie1",
+                                "xp_out1"
                             ],
                             "tap_instances": [
-                                "xstack_p_b_bot",
-                                "xstack_p_b_top"
+                                "xstack_pair_a_bot",
+                                "xstack_pair_a_top"
                             ],
                             "route_bundles": []
                         }

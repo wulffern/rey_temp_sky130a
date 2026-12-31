@@ -1,0 +1,72 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 4800 4800
+<< metal1 >>
+rect 770 800 830 1470
+rect 712 1406 888 1474
+rect 2370 800 2430 1470
+rect 2312 1406 2488 1474
+rect 3970 800 4030 1470
+rect 3912 1406 4088 1474
+rect 1215 3330 1275 4000
+rect 1211 3272 1279 3448
+rect 2815 3330 2875 4000
+rect 2811 3272 2879 3448
+rect 4415 3330 4475 4000
+rect 4411 3272 4479 3448
+rect 2312 2366 2488 2434
+rect 2095 2095 2705 2705
+rect 495 495 1105 1105
+rect 1209 3900 1281 4100
+<< via1 >>
+rect 724 1412 780 1468
+rect 820 1412 876 1468
+rect 2324 1412 2380 1468
+rect 2420 1412 2476 1468
+rect 3924 1412 3980 1468
+rect 4020 1412 4076 1468
+rect 1217 3284 1273 3340
+rect 1217 3380 1273 3436
+rect 2817 3284 2873 3340
+rect 2817 3380 2873 3436
+rect 4417 3284 4473 3340
+rect 4417 3380 4473 3436
+rect 2324 2372 2380 2428
+rect 2420 2372 2476 2428
+<< metal2 >>
+rect 712 1406 888 1474
+rect 800 1410 4030 1470
+rect 2312 1406 2488 1474
+rect 3912 1406 4088 1474
+rect 1211 3272 1279 3448
+rect 1245 3330 4475 3390
+rect 2811 3272 2879 3448
+rect 4411 3272 4479 3448
+rect 2312 2366 2488 2434
+rect 770 2370 2400 2430
+<< locali >>
+rect 0 0 1600 222
+use REYTEMP_BIP_LEFT xleft 
+transform 1 0 0 0 1 0
+box 0 0 1600 4800
+use REYTEMP_BIP_MID xmid 
+transform 1 0 1600 0 1 0
+box 1600 0 3200 4800
+use REYTEMP_BIP_RIGHT xright 
+transform 1 0 3200 0 1 0
+box 3200 0 4800 4800
+<< labels >>
+flabel metal1 s 2095 2095 2705 2705 0 FreeSans 400 0 0 0 VD1
+port 1 nsew signal bidirectional
+flabel metal1 s 495 495 1105 1105 0 FreeSans 400 0 0 0 VD2
+port 2 nsew signal bidirectional
+flabel metal1 s 1209 3900 1281 4100 0 FreeSans 400 0 0 0 VB2
+port 3 nsew signal bidirectional
+flabel locali s 0 0 1600 222 0 FreeSans 400 0 0 0 VSS
+port 4 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 4800 4800
+<< end >>

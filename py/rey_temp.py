@@ -19,7 +19,7 @@ T0 = 273.15
 #- line in temperature: K scales Delta V so that its slope cancels that of V_C.
 #- Refit with fit.py when the schematic or the layout changes.
 K = 1.255
-POLY = [735.882, -14.745]
+POLY = [735.907, -14.759]
 
 
 def rate(bits, fs):

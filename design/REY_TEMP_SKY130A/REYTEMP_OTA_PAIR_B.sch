@@ -8,11 +8,9 @@ C {devices/iopin.sym} 0 0 0 0 {name=p0 lab=D3}
 C {devices/iopin.sym} 0 20 0 0 {name=p1 lab=DB}
 C {devices/iopin.sym} 0 40 0 0 {name=p2 lab=GB}
 C {devices/iopin.sym} 0 60 0 0 {name=p3 lab=OB}
-C {devices/iopin.sym} 0 80 0 0 {name=p4 lab=PWRUP_1V8}
-C {devices/iopin.sym} 0 100 0 0 {name=p5 lab=VBP}
-C {devices/iopin.sym} 0 120 0 0 {name=p6 lab=VDD_1V8}
-C {devices/iopin.sym} 0 140 0 0 {name=p7 lab=VO}
-C {devices/iopin.sym} 0 160 0 0 {name=p8 lab=VTAIL}
+C {devices/iopin.sym} 0 80 0 0 {name=p4 lab=VBP}
+C {devices/iopin.sym} 0 100 0 0 {name=p5 lab=VDD_1V8}
+C {devices/iopin.sym} 0 120 0 0 {name=p6 lab=VTAIL}
 C {REY_ATR_SKY130A/REYATR_LVT_PCH_11C5F0.sym} 400 0 0 0 {name=Xxp_in_b<0>}
 N 440.0 50.0 440.0 30.0 {lab=DB}
 C {devices/lab_pin.sym} 440.0 50.0 3 0 {name=l0 sig_type=std_logic lab=DB }
@@ -67,11 +65,11 @@ N 440.0 800.0 440.0 820.0 {lab=VDD_1V8}
 C {devices/lab_pin.sym} 440.0 800.0 1 0 {name=l22 sig_type=std_logic lab=VDD_1V8 }
 N 460.0 850.0 440.0 850.0 {lab=VDD_1V8}
 C {devices/lab_pin.sym} 460.0 850.0 2 0 {name=l23 sig_type=std_logic lab=VDD_1V8 }
-C {REY_ATR_SKY130A/REYATR_PCH_11C5F0.sym} 900 0 0 0 {name=Xxp_pwr3}
-N 940.0 50.0 940.0 30.0 {lab=VO}
-C {devices/lab_pin.sym} 940.0 50.0 3 0 {name=l24 sig_type=std_logic lab=VO }
-N 880.0 0.0 900.0 0.0 {lab=PWRUP_1V8}
-C {devices/lab_pin.sym} 880.0 0.0 0 0 {name=l25 sig_type=std_logic lab=PWRUP_1V8 }
+C {REY_ATR_SKY130A/REYATR_PCH_2C5F0.sym} 900 0 0 0 {name=Xxp_tie2}
+N 940.0 50.0 940.0 30.0 {lab=GB}
+C {devices/lab_pin.sym} 940.0 50.0 3 0 {name=l24 sig_type=std_logic lab=GB }
+N 880.0 0.0 900.0 0.0 {lab=VDD_1V8}
+C {devices/lab_pin.sym} 880.0 0.0 0 0 {name=l25 sig_type=std_logic lab=VDD_1V8 }
 N 940.0 -50.0 940.0 -30.0 {lab=VDD_1V8}
 C {devices/lab_pin.sym} 940.0 -50.0 1 0 {name=l26 sig_type=std_logic lab=VDD_1V8 }
 N 960.0 0.0 940.0 0.0 {lab=VDD_1V8}

@@ -179,11 +179,27 @@ C {devices/lab_pin.sym} 640 160 3 0 {name=l122 sig_type=std_logic lab=VSS}
 C {REY_TR_SKY130A/REYTR_TAPCELLB_CV.sym} 880 140 0 0 {name=xtap_b[16:0]}
 C {devices/lab_pin.sym} 880 120 1 0 {name=l123 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} 880 160 3 0 {name=l124 sig_type=std_logic lab=VSS}
+T {Always off: a drain on the gates of the pair} -880 440 0 0 0.4 0.4 {}
+C {REY_ATR_SKY130A/REYATR_PCH_2C5F0.sym} -700 590 0 0 {name=xp_tie1}
+C {devices/lab_pin.sym} -700 590 0 0 {name=l125 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} -660 560 1 0 {name=l126 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} -660 620 3 0 {name=l127 sig_type=std_logic lab=GA}
+C {devices/lab_pin.sym} -660 590 2 0 {name=l128 sig_type=std_logic lab=VDD_1V8}
+C {REY_ATR_SKY130A/REYATR_PCH_2C5F0.sym} -440 590 0 0 {name=xp_tie2}
+C {devices/lab_pin.sym} -440 590 0 0 {name=l129 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} -400 560 1 0 {name=l130 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} -400 620 3 0 {name=l131 sig_type=std_logic lab=GB}
+C {devices/lab_pin.sym} -400 590 2 0 {name=l132 sig_type=std_logic lab=VDD_1V8}
+C {REY_ATR_SKY130A/REYATR_PCH_11C5F0.sym} -100 590 0 0 {name=xfill_p_d[4:0]}
+C {devices/lab_pin.sym} -100 590 0 0 {name=l133 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} -60 560 1 0 {name=l134 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} -60 620 3 0 {name=l135 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} -60 590 2 0 {name=l136 sig_type=std_logic lab=VDD_1V8}
 T {Compensation} -880 40 0 0 0.4 0.4 {}
 C {REY_ATR_SKY130A/REYATR_CAPX1.sym} -700 200 0 0 {name=xc_vo[4:0]}
-C {devices/lab_pin.sym} -700 140 1 0 {name=l125 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} -700 210 3 0 {name=l126 sig_type=std_logic lab=VO}
+C {devices/lab_pin.sym} -700 140 1 0 {name=l137 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} -700 210 3 0 {name=l138 sig_type=std_logic lab=VO}
 C {REY_ATR_SKY130A/REYATR_CAPX1.sym} -440 200 0 0 {name=xc_vcp[2:0]}
-C {devices/lab_pin.sym} -440 140 1 0 {name=l127 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} -440 210 3 0 {name=l128 sig_type=std_logic lab=VCP}
-P 4 5 -1490 -860 1400 -860 1400 300 -1490 300 -1490 -860 {dash=4}
+C {devices/lab_pin.sym} -440 140 1 0 {name=l139 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} -440 210 3 0 {name=l140 sig_type=std_logic lab=VCP}
+P 4 5 -1490 -860 1400 -860 1400 740 -1490 740 -1490 -860 {dash=4}
