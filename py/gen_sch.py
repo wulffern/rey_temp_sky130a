@@ -316,6 +316,7 @@ def osc():
 
 
 def sd():
+    #- xda, xdb and xdc are the columns of the layout, from the bottom up
     s = Sheet("REYTEMP_SD",
               [("OSC", "in"), ("CK_1V8", "in"), ("SD_1V8", "in"), (VDD, "in"),
                (VSS, "in"), ("OSC_TEMP_1V8", "out"), ("BS_1V8", "out")],
@@ -323,18 +324,18 @@ def sd():
               "REYTEMP_SD: samples the phase of the oscillator, and puts out "
               "the difference from the last sample")
     y = -480
-    gate(s, "ANX1", "xd_and0", -1300, y, A="CK_1V8", B="SD_1V8", Y="CK")
-    gate(s, "IVX1", "xd_inv0", -1300, y + 200, A="SD_1V8", Y="SD_N")
-    gate(s, "ANX2", "xd_and1", -1000, y + 200, A="OSC", B="SD_N",
+    gate(s, "ANX1", "xdc0", -1300, y, A="CK_1V8", B="SD_1V8", Y="CK")
+    gate(s, "IVX1", "xdc1", -1300, y + 200, A="SD_1V8", Y="SD_N")
+    gate(s, "ANX2", "xdc2", -1000, y + 200, A="OSC", B="SD_N",
          Y="OSC_TEMP_1V8")
     s.text("SD high: the clock runs and OSC_TEMP is quiet. SD low: the "
            "sampler is off", -1400, y + 300, 0.3)
     x = -900
     for i, (d, q) in enumerate([("OSC", "Q1"), ("Q1", "Q2"), ("Q2", "Q3")]):
-        gate(s, "DFQNX1", f"xd_ff{i + 1}", x + 260*i, y, D=d, CK="CK", Q=q)
-    gate(s, "EOX1", "xd_xor0", x + 780, y, A="Q2", B="Q3", Y="DQ")
-    gate(s, "DFQNX1", "xd_ff4", x + 1080, y, D="DQ", CK="CK", Q="Q4")
-    gate(s, "BFX1", "xd_buf0", x + 1340, y, A="Q4", Y="BS_1V8")
+        gate(s, "DFQNX1", ("xda0", "xda1", "xdb1")[i], x + 260*i, y, D=d, CK="CK", Q=q)
+    gate(s, "EOX1", "xdc3", x + 780, y, A="Q2", B="Q3", Y="DQ")
+    gate(s, "DFQNX1", "xdb0", x + 1080, y, D="DQ", CK="CK", Q="Q4")
+    gate(s, "BFX1", "xdc4", x + 1340, y, A="Q4", Y="BS_1V8")
     return s
 
 
@@ -348,8 +349,8 @@ def top():
     for i, (a, n) in enumerate([("PWRUP_1V8", "PWRUP"), ("SEL_REF_1V8", "SEL"),
                                 ("CHOP_1V8", "CHOP"),
                                 ("SWAP_1V8", "SWAP")]):
-        gate(s, "IVX1", f"xi_n{i}", -1320, y + 150*i, A=a, Y=n + "_N")
-        gate(s, "IVX1", f"xi_p{i}", -1000, y + 150*i, A=n + "_N", Y=n + "_B")
+        gate(s, "IVX1", f"xinv{2*i}", -1320, y + 150*i, A=a, Y=n + "_N")
+        gate(s, "IVX1", f"xinv{2*i + 1}", -1000, y + 150*i, A=n + "_N", Y=n + "_B")
     p = {VDD: VDD, VSS: VSS}
     cell(s, "REYTEMP_BIAS", "xbias0", -500, y + 130, PWRUP_1V8="PWRUP_B",
          PWRUP_N_1V8="PWRUP_N", SEL="SEL_B", SEL_N="SEL_N", CHOP="CHOP_B",

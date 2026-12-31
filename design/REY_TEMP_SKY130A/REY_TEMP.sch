@@ -15,42 +15,42 @@ C {devices/ipin.sym} -440 -740 0 0 {name=p6 lab=VDD_1V8}
 C {devices/ipin.sym} -280 -740 0 0 {name=p7 lab=VSS}
 C {devices/opin.sym} -120 -740 0 0 {name=p8 lab=OSC_TEMP_1V8}
 C {devices/opin.sym} 50 -740 0 0 {name=p9 lab=BS_1V8}
-C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1320 -520 0 0 {name=xi_n0}
+C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1320 -520 0 0 {name=xinv0}
 C {devices/lab_pin.sym} -1280 -560 2 0 {name=l1 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} -1280 -480 2 0 {name=l2 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} -1320 -520 0 0 {name=l3 sig_type=std_logic lab=PWRUP_1V8}
 C {devices/lab_pin.sym} -1240 -520 2 0 {name=l4 sig_type=std_logic lab=PWRUP_N}
-C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1000 -520 0 0 {name=xi_p0}
+C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1000 -520 0 0 {name=xinv1}
 C {devices/lab_pin.sym} -960 -560 2 0 {name=l5 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} -960 -480 2 0 {name=l6 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} -1000 -520 0 0 {name=l7 sig_type=std_logic lab=PWRUP_N}
 C {devices/lab_pin.sym} -920 -520 2 0 {name=l8 sig_type=std_logic lab=PWRUP_B}
-C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1320 -370 0 0 {name=xi_n1}
+C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1320 -370 0 0 {name=xinv2}
 C {devices/lab_pin.sym} -1280 -410 2 0 {name=l9 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} -1280 -330 2 0 {name=l10 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} -1320 -370 0 0 {name=l11 sig_type=std_logic lab=SEL_REF_1V8}
 C {devices/lab_pin.sym} -1240 -370 2 0 {name=l12 sig_type=std_logic lab=SEL_N}
-C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1000 -370 0 0 {name=xi_p1}
+C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1000 -370 0 0 {name=xinv3}
 C {devices/lab_pin.sym} -960 -410 2 0 {name=l13 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} -960 -330 2 0 {name=l14 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} -1000 -370 0 0 {name=l15 sig_type=std_logic lab=SEL_N}
 C {devices/lab_pin.sym} -920 -370 2 0 {name=l16 sig_type=std_logic lab=SEL_B}
-C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1320 -220 0 0 {name=xi_n2}
+C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1320 -220 0 0 {name=xinv4}
 C {devices/lab_pin.sym} -1280 -260 2 0 {name=l17 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} -1280 -180 2 0 {name=l18 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} -1320 -220 0 0 {name=l19 sig_type=std_logic lab=CHOP_1V8}
 C {devices/lab_pin.sym} -1240 -220 2 0 {name=l20 sig_type=std_logic lab=CHOP_N}
-C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1000 -220 0 0 {name=xi_p2}
+C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1000 -220 0 0 {name=xinv5}
 C {devices/lab_pin.sym} -960 -260 2 0 {name=l21 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} -960 -180 2 0 {name=l22 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} -1000 -220 0 0 {name=l23 sig_type=std_logic lab=CHOP_N}
 C {devices/lab_pin.sym} -920 -220 2 0 {name=l24 sig_type=std_logic lab=CHOP_B}
-C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1320 -70 0 0 {name=xi_n3}
+C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1320 -70 0 0 {name=xinv6}
 C {devices/lab_pin.sym} -1280 -110 2 0 {name=l25 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} -1280 -30 2 0 {name=l26 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} -1320 -70 0 0 {name=l27 sig_type=std_logic lab=SWAP_1V8}
 C {devices/lab_pin.sym} -1240 -70 2 0 {name=l28 sig_type=std_logic lab=SWAP_N}
-C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1000 -70 0 0 {name=xi_p3}
+C {REY_TR_SKY130A/REYTR_IVX1_CV.sym} -1000 -70 0 0 {name=xinv7}
 C {devices/lab_pin.sym} -960 -110 2 0 {name=l29 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} -960 -30 2 0 {name=l30 sig_type=std_logic lab=VSS}
 C {devices/lab_pin.sym} -1000 -70 0 0 {name=l31 sig_type=std_logic lab=SWAP_N}

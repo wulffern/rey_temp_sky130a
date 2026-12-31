@@ -1,13 +1,13 @@
 # REY_TEMP plan
 
-Status 2026-12-31: schematics drawn and simulated. The oscillator and
-`REYTEMP_BIAS`, with the amplifier in it, have a layout, clean in DRC, LVS and
-antenna. The rows are 32 um:
+Status 2026-12-31: schematics drawn and simulated. All the blocks
+have a layout, clean in DRC, LVS and antenna. The top is left. The rows are 32 um:
 
 | Block | um | What |
 |:--|--:|:--|
 | `REYTEMP_OSC` | 80 x 32 | Two halves, `REYTEMP_CMP`, mirrored, each with its part of the latch |
 | `REYTEMP_BIAS` | 145 x 69 | All of the below, in two rows. The oscillator has its place beside the amplifier |
+| `REYTEMP_SD` | 25 x 29 | The sampler, three columns of rey_tr |
 | `REYTEMP_OTA` | 80 x 32 | The chopped amplifier, with 8 of the capacitors. The input pair is a `DiffPair` in the middle |
 | `REYTEMP_BIP` | 24 x 24 | Q1 in the middle of the eight of Q2, `REYTEMP_PNP` on the 8 um grid |
 | `REYTEMP_MIR` | 40 x 32 | The pmos of `REYTEMP_BIAS`: mirror, cascodes, start-up. A block of the layout only |
@@ -78,9 +78,11 @@ tile.
 
 Layout first, few simulations until it is done.
 
-1. **Layout of `REYTEMP_SD`**, flip-flops as far from the timing capacitors as the
-   tile allows, then the top: `REYTEMP_BIAS` below, the oscillator beside the
-   amplifier, and the logic in the third row. IT, IBC and VC go to the oscillator.
+1. **The top, `REY_TEMP`:** `REYTEMP_BIAS` below, the oscillator beside the amplifier
+   in its upper row, and `REYTEMP_SD` in the third row with the eight inverters
+   `xinv0` to `xinv7` of the control pins in a column beside it. Flip-flops as far
+   from the timing capacitors as the tile allows. LPO of `REYTEMP_BIAS` is joined to
+   LPI here. Then the Tiny Tapeout pins and supplies.
 2. DRC, LVS and extraction, then corners and mismatch on the extracted layout.
 3. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
    put the new numbers in the README.
