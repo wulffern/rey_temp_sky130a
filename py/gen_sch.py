@@ -349,8 +349,8 @@ def top():
     for i, (a, n) in enumerate([("PWRUP_1V8", "PWRUP"), ("SEL_REF_1V8", "SEL"),
                                 ("CHOP_1V8", "CHOP"),
                                 ("SWAP_1V8", "SWAP")]):
-        gate(s, "IVX1", f"xinv{2*i}", -1320, y + 150*i, A=a, Y=n + "_N")
-        gate(s, "IVX1", f"xinv{2*i + 1}", -1000, y + 150*i, A=n + "_N", Y=n + "_B")
+        gate(s, "IVX1", f"xinv{chr(97 + i//2)}{2*(i % 2)}", -1320, y + 150*i, A=a, Y=n + "_N")
+        gate(s, "IVX1", f"xinv{chr(97 + i//2)}{2*(i % 2) + 1}", -1000, y + 150*i, A=n + "_N", Y=n + "_B")
     p = {VDD: VDD, VSS: VSS}
     cell(s, "REYTEMP_BIAS", "xbias0", -500, y + 130, PWRUP_1V8="PWRUP_B",
          PWRUP_N_1V8="PWRUP_N", SEL="SEL_B", SEL_N="SEL_N", CHOP="CHOP_B",

@@ -1,0 +1,59 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 28992 13760
+<< metal1 >>
+rect 14798 11440 14858 13070
+rect 14978 10640 15038 12270
+rect 14991 2095 15601 2705
+<< locali >>
+rect 27840 5560 28288 5640
+rect 23104 5560 23552 5640
+rect 18432 4440 18752 4520
+rect 9856 13000 9920 13080
+rect 21056 5640 21120 5720
+rect 17856 840 17920 920
+rect 21376 3240 21440 3320
+rect 18176 4040 18240 4120
+rect 18176 3240 18240 3320
+<< metal3 >>
+rect 12976 4800 14416 4900
+<< metal2 >>
+rect 0 0 28992 280
+use REYTEMP_BIAS xbias0 ../REY_TEMP_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 28992 13760
+<< labels >>
+flabel metal1 s 14798 11440 14858 13070 0 FreeSans 400 0 0 0 CHOP_B
+port 1 nsew signal bidirectional
+flabel metal1 s 14978 10640 15038 12270 0 FreeSans 400 0 0 0 CHOP_N
+port 2 nsew signal bidirectional
+flabel locali s 27840 5560 28288 5640 0 FreeSans 400 0 0 0 IBC<0>
+port 3 nsew signal bidirectional
+flabel locali s 23104 5560 23552 5640 0 FreeSans 400 0 0 0 IBC<1>
+port 4 nsew signal bidirectional
+flabel locali s 18432 4440 18752 4520 0 FreeSans 400 0 0 0 IT
+port 5 nsew signal bidirectional
+flabel locali s 9856 13000 9920 13080 0 FreeSans 400 0 0 0 PWRUP_B
+port 6 nsew power bidirectional
+flabel locali s 21056 5640 21120 5720 0 FreeSans 400 0 0 0 PWRUP_N
+port 7 nsew power bidirectional
+flabel locali s 17856 840 17920 920 0 FreeSans 400 0 0 0 SEL_B
+port 8 nsew signal bidirectional
+flabel locali s 21376 3240 21440 3320 0 FreeSans 400 0 0 0 SEL_N
+port 9 nsew signal bidirectional
+flabel locali s 18176 4040 18240 4120 0 FreeSans 400 0 0 0 SWAP_B
+port 10 nsew signal bidirectional
+flabel locali s 18176 3240 18240 3320 0 FreeSans 400 0 0 0 SWAP_N
+port 11 nsew signal bidirectional
+flabel metal1 s 14991 2095 15601 2705 0 FreeSans 400 0 0 0 VC
+port 12 nsew signal bidirectional
+flabel metal3 s 12976 4800 14416 4900 0 FreeSans 400 0 0 0 VDD_1V8
+port 13 nsew power bidirectional
+flabel metal2 s 0 0 28992 280 0 FreeSans 400 0 0 0 VSS
+port 14 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 28992 13760
+<< end >>

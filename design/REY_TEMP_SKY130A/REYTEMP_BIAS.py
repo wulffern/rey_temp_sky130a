@@ -6,10 +6,7 @@
 The order is the one of 7680 that has the least wire. The three capacitors that
 have no room above the resistors are above the bipolars.
 """
-import math
-
-from cicpy.core.path import PITCH, pin
-from cicpy.core.rect import Rect
+from cicpy.core.path import PITCH
 from cicpy.sidecar import Block, SidecarCell, Stack
 
 
@@ -111,7 +108,7 @@ class REYTEMP_BIAS(SidecarCell):
 
     #- the wires between the blocks: net, the layer and the place it starts on,
     #- and then x, y and the layer to change to in turn. In um from the corner
-    #- of the first block, see at() and to().
+    #- of the first block, see drawTraces in cicpy.
     H, V = "2cuts,1vcuts", "1cuts,2vcuts"
     wires = [
         #- in the row of the resistors, from the bottom up
@@ -163,32 +160,10 @@ class REYTEMP_BIAS(SidecarCell):
 
     def beforeRoute(self, layout):
         super().beforeRoute(layout)
+        #- the bipolars begin at the ninth column
         bip = layout.getInstanceFromInstanceName("xbip")
-        um = layout.um
-        #- the bipolars begin at column 8, and Q1 is in the middle of them
-        x0, y0 = int(bip.x1) - 64 * um, int(bip.y1)
-        port = bip.instancePorts["VC"].get()
-        px, py = (port.centerX() - x0) / um, (port.centerY() - y0) / um
-        pitch = self._pitch(layout) / um
-        #- a hair past the grid point, since it is cut to a whole number
-        n = lambda d: d / pitch + math.copysign(1e-7, d)
-        to = {"x": lambda v: pin("xbip", "VC", "x") + n(v - px) * PITCH,
-              "y": lambda v: pin("xbip", "VC", "y") + n(v - py) * PITCH}
-        order = ["M1", "M2", "M3", "M4", "M5"]
-        for net, layer, x, y, cuts, steps in self.wires:
-            half = um // 10
-            r = Rect(layer, round(x0 + x * um) - half, round(y0 + y * um) - half,
-                     2 * half, 2 * half)
-            r.setNet(net)
-            p = layout.path(net, layer, start=[r], stop=[r], options=cuts)
-            p.start()
-            for s in steps:
-                if isinstance(s, str):
-                    up = order.index(s) > order.index(layer)
-                    (p.up if up else p.down)(s)
-                    layer = s
-                else:
-                    (p.movex if s[0] == "x" else p.movey)(to[s[0]](s[1]))
+        col = self.spec["place"]["grid"] * layout.um
+        self.drawTraces(self.wires, (int(bip.x1) - 8 * col, int(bip.y1)))
 
     def afterRoute(self, layout):
         "The supply bar of the lower row. That of VDD_1V8 is in REYTEMP_MIR."
@@ -202,8 +177,3 @@ class REYTEMP_BIAS(SidecarCell):
         #- not up the first ring, where the plates of the capacitors come down
         layout.addGuardBar("VSS", "bottom",
                            [at(k) for k in (2, 4, 6, 8, 11, 12)], width=ring)
-
-    @staticmethod
-    def _pitch(layout):
-        from cicpy.core.sidecarcell import length
-        return length(1 * PITCH, layout)

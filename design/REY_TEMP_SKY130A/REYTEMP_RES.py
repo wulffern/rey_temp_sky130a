@@ -143,14 +143,15 @@ class REYTEMP_RES(SidecarCell):
                             stop=(f"xc{cols[-1]}", net), steps=[
                                 ("movex", pin(f"xc{cols[-1]}", net, "x"))]))
         #- the via keeps its distance to the plates, on the outer half of the
-        #- ring for VSS and past the ring for VD2
+        #- ring
         out_to = lambda n: ("movex", pin("xc7", "VSS", "x") + n * PITCH)
         return out + [
-            dict(net="VD2", start=("xc7", "VD2"), stop=("xone", "VD2"),
-                 options=TALL, steps=[
-                     out_to(8.75), ("down", "M3"),
-                     ("movey", pin("xthird", "VD2", "y")),
-                     ("movex", pin("xone", "VD2", "x"))]),
+            #- over the upper end of the plates, and down to the string on M2
+            dict(net="VD2", start=("xc4", "VD2"), stop=("xthird", "VD2"),
+                 options=TWO, steps=[
+                     ("movey", pin("xthird", "VD2", "y") + 7.25 * PITCH),
+                     ("down", "M2"),
+                     ("movey", pin("xthird", "VD2", "y")), ("up", "M3")]),
             dict(net="VSS", start=("xc7", "VSS"), stop=("xc7", "VSS"),
                  options=TALL, steps=[
                      ("movey", low), out_to(85 / 12), ("down", "M1")])]

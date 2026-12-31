@@ -1,0 +1,36 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 4992 5824
+<< metal3 >>
+rect 4386 0 4446 60
+rect 4066 0 4126 60
+rect 1026 0 1086 60
+rect 3426 0 3486 60
+rect 3746 0 3806 60
+<< metal1 >>
+rect 0 5632 4992 5824
+rect 0 0 4992 192
+use REYTEMP_SD xsd0 ../REY_TEMP_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 4992 5824
+<< labels >>
+flabel metal3 s 4386 0 4446 60 0 FreeSans 400 0 0 0 BS_1V8
+port 1 nsew signal bidirectional
+flabel metal3 s 4066 0 4126 60 0 FreeSans 400 0 0 0 CK_1V8
+port 2 nsew signal bidirectional
+flabel metal3 s 1026 0 1086 60 0 FreeSans 400 0 0 0 OSC
+port 3 nsew signal bidirectional
+flabel metal3 s 3426 0 3486 60 0 FreeSans 400 0 0 0 OSC_TEMP_1V8
+port 4 nsew signal bidirectional
+flabel metal3 s 3746 0 3806 60 0 FreeSans 400 0 0 0 SD_1V8
+port 5 nsew signal bidirectional
+flabel metal1 s 0 5632 4992 5824 0 FreeSans 400 0 0 0 VDD_1V8
+port 6 nsew power bidirectional
+flabel metal1 s 0 0 4992 192 0 FreeSans 400 0 0 0 VSS
+port 7 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 4992 5824
+<< end >>
