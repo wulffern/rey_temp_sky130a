@@ -1,0 +1,13 @@
+* Measure REY_TEMP in SD mode
+.control
+echo "MEAS_START"
+load {cicname}.raw
+meas tran os WHEN v(xdut.osc)=0.9 RISE=1 TD=2.5u
+meas tran oe WHEN v(xdut.osc)=0.9 RISE=71 TD=2.5u
+meas tran quiet MAX v(osc_temp_1v8) from=1u to=34u
+meas tran idd AVG i(vdd) from=3u to=33u
+linearize v(bs_1v8) v(ck_1v8) v(xdut.osc)
+set wr_singlescale
+wrdata {cicname}.dat v(bs_1v8) v(ck_1v8) v(xdut.osc)
+echo "MEAS_END"
+.endc

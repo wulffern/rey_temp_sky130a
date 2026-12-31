@@ -1,0 +1,14 @@
+* Measure REYTEMP_BIAS
+.control
+echo "MEAS_START"
+load {cicname}_OP.raw
+let it = i(vit)
+print it
+let verr = v(vc) - v(xdut.vr1)
+print verr
+load {cicname}_LSTB.raw
+meas ac ug when lg_mag=0
+meas ac pm find lg_pm when lg_mag=0
+meas ac gain find lg_mag at=1k
+echo "MEAS_END"
+.endc

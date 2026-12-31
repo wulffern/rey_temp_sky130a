@@ -1,0 +1,370 @@
+#!/usr/bin/env python3
+"""Draw the REY_TEMP schematics.
+
+Every size of the design is one of the constants below. Run from anywhere:
+
+    python3 py/gen_sch.py
+
+It writes the .sch and .sym of all the REYTEMP_* cells and of REY_TEMP in
+design/REY_TEMP_SKY130A. Instance names end in a number, and what stands in
+front of it is the group cicpy places the device in.
+"""
+import logging
+import os
+from pathlib import Path
+
+import click
+from cicpy.eda.schgen import Sheet, bus, RIGHT, LEFT
+
+log = logging.getLogger("gen_sch")
+
+LIB = "REY_TEMP_SKY130A"
+DESIGN = Path(__file__).resolve().parent.parent / "design"
+PDK = Path(os.environ["PDK_ROOT"]) / "sky130A/libs.tech/xschem"
+SEARCH = [str(DESIGN), str(PDK)]
+
+#- Resistor units (REYATR_RES_36C2F0, 15.3 kohm)
+NR1 = 6         # Delta V stands over these when SEL_REF is low
+NR2 = 18        # added below R1 when SEL_REF is high, V_C stands over R1 + R2
+#- Capacitor units (REYATR_CAPX1, 48 fF)
+NC_LPI = 16     # compensation of the bandgap loop
+NC_VCP = 3      # cascode bias
+NC_VD2 = 24     # keeps the loop stable when SEL_REF is high
+NC_OSC = 5      # timing capacitor, one for each half period
+#- Transistors
+NMIR = 8        # mirror ratio, and number of bipolars in Q2
+NIN = 4         # units on each side of the OTA input pair
+
+A, T = "REY_ATR_SKY130A/REYATR_", "REY_TR_SKY130A/REYTR_"
+VDD, VSS = "VDD_1V8", "VSS"
+
+
+def pch(s, size, name, x, y, g, src, d, n=1, lvt=False):
+    s.inst(f"{A}{'LVT_' if lvt else ''}PCH_{size}.sym", bus(name, n), x, y,
+           G=g, S=src, D=d, B=VDD)
+
+
+def nch(s, size, name, x, y, g, d, src=VSS, n=1):
+    s.inst(f"{A}NCH_{size}.sym", bus(name, n), x, y, G=g, D=d, S=src, B=VSS)
+
+
+def cap(s, name, x, y, a, b, n):
+    s.inst(A + "CAPX1.sym", bus(name, n), x, y, A=a, B=b)
+
+
+def string(s, name, x, y, top, bot, mid, n):
+    """n resistor units in series from top to bot, drawn as one bus."""
+    m = f"{mid}[{n - 1}:1]" if n > 2 else f"{mid}[1]"
+    s.inst(A + "RES_36C2F0.sym", bus(name, n), x, y, B=VSS,
+           P=f"{top},{m}", N=f"{m},{bot}")
+
+
+def gate(s, cell, name, x, y, **pins):
+    s.inst(f"{T}{cell}_CV.sym", name, x, y, AVDD=VDD, AVSS=VSS,
+           sides={"AVDD": RIGHT, "AVSS": RIGHT}, **pins)
+
+
+def cell(s, sub, name, x, y, **pins):
+    s.inst(f"{LIB}/{sub}.sym", name, x, y, **pins)
+
+
+def tg(name="REYTEMP_TG", size="2C5F0",
+       note="Long gates: the leakage of a short one is seen on the "
+            "bandgap nodes at 125 C"):
+    s = Sheet(name, [("A", "inout"), ("C", "in"), ("CN", "in"),
+                             (VDD, "in"), (VSS, "in"), ("B", "out")],
+              SEARCH, f"{name}: transmission gate, A to B when C is high")
+    nch(s, size, "xn_sw0", -1300, -500, "C", "A", "B")
+    pch(s, size, "xp_sw0", -1050, -500, "CN", "B", "A")
+    s.text(note, -1400, -400, 0.3)
+    return s
+
+
+def tgs():
+    return tg("REYTEMP_TGS", "2C1F2",
+              "Short gates: little charge into the timing capacitors")
+
+
+OTA = [("VIP", "in"), ("VIN", "in"), ("CHOP", "in"), ("CHOP_N", "in"),
+       ("PWRUP_1V8", "in"), ("PWRUP_N_1V8", "in"), (VDD, "in"), (VSS, "in"),
+       ("VO", "out"), ("VCP", "out")]
+
+
+def ota():
+    s = Sheet("REYTEMP_OTA", OTA, SEARCH,
+              "REYTEMP_OTA: current mirror OTA with choppers. CHOP swaps the "
+              "two halves, the polarity from VIP to VO stays")
+    y = -560
+    s.text("Input chopper", -1400, y - 150)
+    for i, (a, b, c, cn) in enumerate([("VIN", "GA", "CHOP_N", "CHOP"),
+                                       ("VIP", "GB", "CHOP_N", "CHOP"),
+                                       ("VIP", "GA", "CHOP", "CHOP_N"),
+                                       ("VIN", "GB", "CHOP", "CHOP_N")]):
+        cell(s, "REYTEMP_TG", f"xt_in{i}", -1150, y + 40 + 240*i,
+             A=a, B=b, C=c, CN=cn, **{VDD: VDD, VSS: VSS})
+    x = -700
+    s.text("Tail and input pair", x - 60, y - 150)
+    pch(s, "11C5F0", "xp_pwr1", x + 100, y, "PWRUP_N_1V8", VDD, "VDS")
+    string(s, "xr_tail", x + 60, y + 160, "VDS", "VS", "RT", 2)
+    pch(s, "11C5F0", "xp_in_a", x, y + 340, "GA", "VS", "DA", NIN, True)
+    pch(s, "11C5F0", "xp_in_b", x + 240, y + 340, "GB", "VS", "DB", NIN, True)
+    nch(s, "4C5F0", "xn_mir_a", x, y + 540, "DA", "DA", n=4)
+    nch(s, "4C5F0", "xn_mir_b", x + 240, y + 540, "DB", "DB", n=4)
+    nch(s, "4C5F0", "xn_off1", x, y + 740, "PWRUP_N_1V8", "DA")
+    nch(s, "4C5F0", "xn_off2", x + 240, y + 740, "PWRUP_N_1V8", "DB")
+    x = -120
+    s.text("Output branches", x - 60, y - 150)
+    pch(s, "11C5F0", "xp_out1", x, y, "VBP", VDD, "OA")
+    pch(s, "11C5F0", "xp_out2", x + 240, y, "VBP", VDD, "OB")
+    nch(s, "4C5F0", "xn_out1", x, y + 210, "DA", "OA")
+    nch(s, "4C5F0", "xn_out2", x + 240, y + 210, "DB", "OB")
+    pch(s, "11C5F0", "xp_pwr2", x, y + 430, "PWRUP_1V8", VDD, "VBP")
+    pch(s, "11C5F0", "xp_pwr3", x + 240, y + 430, "PWRUP_1V8", VDD, "VO")
+    x = 420
+    s.text("Output chopper", x, y - 150)
+    for i, (a, b, c, cn) in enumerate([("OA", "VBP", "CHOP_N", "CHOP"),
+                                       ("OB", "VO", "CHOP_N", "CHOP"),
+                                       ("OA", "VO", "CHOP", "CHOP_N"),
+                                       ("OB", "VBP", "CHOP", "CHOP_N")]):
+        cell(s, "REYTEMP_TG", f"xt_out{i}", x + 200, y + 40 + 240*i,
+             A=a, B=b, C=c, CN=cn, **{VDD: VDD, VSS: VSS})
+    x = 1000
+    s.text("Cascode bias", x + 70, y - 150)
+    s.inst(A + "PCH_4C1F2.sym", bus("xp_cb", 6), x, y, G="VCP", B=VDD,
+           S=VDD + ",CB[1:5]", D="CB[1:5],VCP")
+    nch(s, "4C5F0", "xn_cb", x, y + 230, "D3", "VCP", n=3)
+    pch(s, "11C5F0", "xp_pwr4", x + 240, y, "PWRUP_1V8", VDD, "VCP")
+    pch(s, "11C5F0", "xp_in_c1", x, y + 440, "GA", "VS", "D3", 1, True)
+    pch(s, "11C5F0", "xp_in_c2", x + 240, y + 440, "GB", "VS", "D3", 1, True)
+    nch(s, "4C5F0", "xn_cbd1", x, y + 650, "D3", "D3")
+    nch(s, "4C5F0", "xn_off3", x + 240, y + 650, "PWRUP_N_1V8", "D3")
+    return s
+
+
+def bip():
+    s = Sheet("REYTEMP_BIP", [("VD1", "inout"), ("VD2", "inout"),
+                              ("VB2", "in"), (VSS, "in")], SEARCH,
+              "REYTEMP_BIP: Q1, and Q2 which is eight of them")
+    q = "sky130_fd_pr/pnp_05v5.sym"
+    p = "model=pnp_05v5_W3p40L3p40 spiceprefix=X m=1"
+    s.inst(q, "Q1", -1250, -500, p, emitter="VD1", base=VSS, collector=VSS)
+    s.inst(q, bus("Q2", NMIR), -950, -500, p, emitter="VD2", base="VB2", collector=VSS)
+    s.text("VB2 at VDD turns Q2 off", -1400, -400, 0.3)
+    return s
+
+
+BIAS = [("PWRUP_1V8", "in"), ("PWRUP_N_1V8", "in"), ("SEL", "in"),
+        ("SEL_N", "in"), ("CHOP", "in"), ("CHOP_N", "in"), ("SWAP", "in"),
+        ("SWAP_N", "in"), (VDD, "in"), (VSS, "in"), ("LPI", "in"),
+        ("IT", "out"), ("IBC[1:0]", "out"), ("VC", "out"), ("LPO", "out")]
+
+
+def bias():
+    s = Sheet("REYTEMP_BIAS", BIAS, SEARCH,
+              "REYTEMP_BIAS: the loop makes VR1 = VC. SEL low: I = Delta V / R1. "
+              "SEL high: I = VC / (R1 + R2)")
+    y = -560
+    x = -1250
+    s.text("Current mirror. SWAP trades the places of xp_src_m0 and "
+           "xp_src_m1", x - 60, y - 150)
+    pch(s, "4C5F0", "xp_src_a", x, y, "LPI", VDD, "SA", NMIR)
+    pch(s, "4C1F2", "xp_cas_a", x, y + 210, "VCP", "SA", "VC", NMIR)
+    for i, d in enumerate(("I0", "I1")):
+        pch(s, "4C5F0", f"xp_src_m{i}", x + 220 + 200*i, y, "LPI", VDD, f"SB{i}")
+        pch(s, "4C1F2", f"xp_cas_m{i}", x + 220 + 200*i, y + 210, "VCP",
+            f"SB{i}", d)
+    pch(s, "4C5F0", "xp_src_c", x + 660, y, "LPI", VDD, "SC[1:0]", 2)
+    pch(s, "4C1F2", "xp_cas_c", x + 660, y + 210, "VCP", "SC[1:0]",
+        "IBC[1:0]", 2)
+    s.text("Bipolars and resistors", x - 60, y + 330)
+    cell(s, "REYTEMP_BIP", "xq0", x + 160, y + 470, VD1="VC", VD2="VD2",
+         VB2="VB2", VSS=VSS)
+    string(s, "xr_one", x + 520, y + 430, "VR1", "VD2", "RA", NR1)
+    string(s, "xr_two", x + 520, y + 560, "VD2", "RB0", "RB", NR2)
+    nch(s, "4C5F0", "xn_su0", x + 900, y + 430, "VR1", "VR1", "VD2")
+    x = -200
+    s.text("Amplifier", x - 60, y - 150)
+    cell(s, "REYTEMP_OTA", "xota0", x + 200, y + 110, VIP="VR1", VIN="VC",
+         CHOP="CHOP", CHOP_N="CHOP_N", PWRUP_1V8="PWRUP_1V8",
+         PWRUP_N_1V8="PWRUP_N_1V8", VO="LPO", VCP="VCP",
+         **{VDD: VDD, VSS: VSS})
+    x = 420
+    s.text("Selects the current: no switch stands in the way of Delta V",
+           x - 60, y - 150)
+    nch(s, "11C5F0", "xn_sel1", x, y, "SEL_N", "VB2")
+    pch(s, "2C5F0", "xp_sel1", x + 260, y, "SEL_N", VDD, "VB2")
+    nch(s, "11C5F0", "xn_sel2", x + 520, y, "SEL", "RB0")
+    s.text("Swap", x + 940, y - 150)
+    for i, (a, b, c, cn) in enumerate([("I0", "VR1", "SWAP_N", "SWAP"),
+                                       ("I1", "IT", "SWAP_N", "SWAP"),
+                                       ("I0", "IT", "SWAP", "SWAP_N"),
+                                       ("I1", "VR1", "SWAP", "SWAP_N")]):
+        cell(s, "REYTEMP_TG", f"xt_swp{i}", x + 1140, y + 40 + 240*i,
+             A=a, B=b, C=c, CN=cn, **{VDD: VDD, VSS: VSS})
+    s.text("Startup", x - 60, y + 130)
+    pch(s, "2C5F0", "xp_su1", x, y + 270, "VSU", VDD, "VSU")
+    pch(s, "2C5F0", "xp_su2", x + 260, y + 270, "VC", "VSU", "VC")
+    s.text("Compensation", x - 60, y + 400)
+    cap(s, "xc_lpi", x + 40, y + 540, "LPI", VDD, NC_LPI)
+    cap(s, "xc_vcp", x + 300, y + 540, "VCP", VDD, NC_VCP)
+    cap(s, "xc_vdt", x + 560, y + 540, "VD2", VSS, NC_VD2)
+    return s
+
+
+CMP = [("VC", "in"), ("RST", "in"), ("VT", "inout"), ("IBC", "in"),
+       ("PWRUP_1V8", "in"),
+       ("PWRUP_N_1V8", "in"), (VDD, "in"), (VSS, "in"), ("CMPO", "out")]
+
+
+def cmp():
+    s = Sheet("REYTEMP_CMP", CMP, SEARCH,
+              "REYTEMP_CMP: CMPO goes high when the capacitor on VT reaches VC. "
+              "IBC biases the comparator")
+    y = -560
+    x = -1300
+    s.text("Capacitor and reset", x - 60, y - 150)
+    cap(s, "xc_osc", x + 40, y + 60, "VT", VSS, NC_OSC)
+    nch(s, "2C5F0", "xn_rst1", x + 260, y, "RST", "VT")
+    nch(s, "2C5F0", "xn_rst2", x + 260, y + 210, "PWRUP_N_1V8", "VT")
+    x = -700
+    s.text("Bias", x - 60, y - 150)
+    pch(s, "2C5F0", "xp_tail1", x, y, "VBP", VDD, "VBP")
+    pch(s, "2C5F0", "xp_off1", x + 260, y, "PWRUP_1V8", VDD, "VBP")
+    nch(s, "2C5F0", "xn_bias1", x, y + 210, "IBC", "IBC")
+    nch(s, "2C5F0", "xn_bias_m", x + 260, y + 210, "IBC", "VBP", n=4)
+    nch(s, "2C5F0", "xn_off1", x, y + 420, "PWRUP_N_1V8", "IBC")
+    x = -100
+    s.text("Differential pair", x - 60, y - 150)
+    pch(s, "2C5F0", "xp_tail_m", x + 130, y, "VBP", VDD, "VS", 3)
+    pch(s, "8C5F0", "xp_in1", x, y + 210, "VC", "VS", "VN", 1, True)
+    pch(s, "8C5F0", "xp_in2", x + 260, y + 210, "VT", "VS", "VO1", 1, True)
+    nch(s, "2C5F0", "xn_load1", x, y + 420, "VN", "VN")
+    nch(s, "2C5F0", "xn_load2", x + 260, y + 420, "VN", "VO1")
+    nch(s, "2C5F0", "xn_off2", x, y + 630, "PWRUP_N_1V8", "VN")
+    x = 500
+    s.text("Second stage", x - 60, y - 150)
+    pch(s, "2C5F0", "xp_tail2", x, y, "VBP", VDD, "CMPO")
+    nch(s, "2C1F2", "xn_gain1", x, y + 210, "VO1", "CMPO")
+    nch(s, "2C5F0", "xn_off3", x + 260, y + 210, "PWRUP_N_1V8", "CMPO")
+    return s
+
+
+def osc():
+    s = Sheet("REYTEMP_OSC",
+              [("IT", "in"), ("IBC[1:0]", "in"), ("VC", "in"), ("PWRUP_1V8", "in"),
+               ("PWRUP_N_1V8", "in"), (VDD, "in"), (VSS, "in"),
+               ("OSC", "out")], SEARCH,
+              "REYTEMP_OSC: the latch sends IT to one capacitor while it holds "
+              "the other at VSS")
+    y = -500
+    p = {VDD: VDD, VSS: VSS, "PWRUP_1V8": "PWRUP_1V8",
+         "PWRUP_N_1V8": "PWRUP_N_1V8", "VC": "VC"}
+    cell(s, "REYTEMP_CMP", "xcmp_a0", -1100, y, RST="RST_B", CMPO="CMPO_A",
+         VT="VTA", IBC="IBC[1]", **p)
+    cell(s, "REYTEMP_CMP", "xcmp_b0", -1100, y + 260, RST="RST_A",
+         CMPO="CMPO_B", VT="VTB", IBC="IBC[0]", **p)
+    q = {VDD: VDD, VSS: VSS}
+    cell(s, "REYTEMP_TGS", "xt_st0", -1100, y + 520, A="IT", B="VTA",
+         C="RST_A", CN="RST_B", **q)
+    cell(s, "REYTEMP_TGS", "xt_st1", -700, y + 520, A="IT", B="VTB",
+         C="RST_B", CN="RST_A", **q)
+    gate(s, "BFX1", "xl_buf0", -700, y, A="CMPO_A", Y="SA")
+    gate(s, "ORX1", "xl_or0", -700, y + 260, A="CMPO_B", B="PWRUP_N_1V8",
+         Y="SB")
+    gate(s, "NRX1", "xl_nor0", -400, y, A="RST_B", B="SA", Y="RST_A")
+    gate(s, "NRX1", "xl_nor1", -400, y + 260, A="SB", B="RST_A", Y="RST_B")
+    gate(s, "BFX1", "xl_buf1", -100, y + 260, A="RST_B", Y="OSC")
+    return s
+
+
+def sd():
+    s = Sheet("REYTEMP_SD",
+              [("OSC", "in"), ("CK_1V8", "in"), ("SD_1V8", "in"), (VDD, "in"),
+               (VSS, "in"), ("OSC_TEMP_1V8", "out"), ("BS_1V8", "out")],
+              SEARCH,
+              "REYTEMP_SD: samples the phase of the oscillator, and puts out "
+              "the difference from the last sample")
+    y = -480
+    gate(s, "ANX1", "xd_and0", -1300, y, A="CK_1V8", B="SD_1V8", Y="CK")
+    gate(s, "IVX1", "xd_inv0", -1300, y + 200, A="SD_1V8", Y="SD_N")
+    gate(s, "ANX2", "xd_and1", -1000, y + 200, A="OSC", B="SD_N",
+         Y="OSC_TEMP_1V8")
+    s.text("SD high: the clock runs and OSC_TEMP is quiet. SD low: the "
+           "sampler is off", -1400, y + 300, 0.3)
+    x = -900
+    for i, (d, q) in enumerate([("OSC", "Q1"), ("Q1", "Q2"), ("Q2", "Q3")]):
+        gate(s, "DFQNX1", f"xd_ff{i + 1}", x + 260*i, y, D=d, CK="CK", Q=q)
+    gate(s, "EOX1", "xd_xor0", x + 780, y, A="Q2", B="Q3", Y="DQ")
+    gate(s, "DFQNX1", "xd_ff4", x + 1080, y, D="DQ", CK="CK", Q="Q4")
+    gate(s, "BFX1", "xd_buf0", x + 1340, y, A="Q4", Y="BS_1V8")
+    return s
+
+
+def top():
+    s = Sheet("REY_TEMP",
+              [("PWRUP_1V8", "in"), ("SEL_REF_1V8", "in"), ("CHOP_1V8", "in"),
+               ("SWAP_1V8", "in"), ("SD_1V8", "in"), ("CK_1V8", "in"), (VDD, "in"), (VSS, "in"),
+               ("OSC_TEMP_1V8", "out"), ("BS_1V8", "out")], SEARCH,
+              "REY_TEMP: temperature to frequency, and frequency to bitstream")
+    y = -520
+    for i, (a, n) in enumerate([("PWRUP_1V8", "PWRUP"), ("SEL_REF_1V8", "SEL"),
+                                ("CHOP_1V8", "CHOP"),
+                                ("SWAP_1V8", "SWAP")]):
+        gate(s, "IVX1", f"xi_n{i}", -1320, y + 150*i, A=a, Y=n + "_N")
+        gate(s, "IVX1", f"xi_p{i}", -1000, y + 150*i, A=n + "_N", Y=n + "_B")
+    p = {VDD: VDD, VSS: VSS}
+    cell(s, "REYTEMP_BIAS", "xbias0", -500, y + 130, PWRUP_1V8="PWRUP_B",
+         PWRUP_N_1V8="PWRUP_N", SEL="SEL_B", SEL_N="SEL_N", CHOP="CHOP_B",
+         CHOP_N="CHOP_N", SWAP="SWAP_B", SWAP_N="SWAP_N", LPI="LPI",
+         LPO="LPI", VC="VC", IT="IT", **{"IBC[1:0]": "IBC[1:0]"}, **p)
+    cell(s, "REYTEMP_OSC", "xosc0", 50, y + 130, PWRUP_1V8="PWRUP_B",
+         PWRUP_N_1V8="PWRUP_N", VC="VC", OSC="OSC", IT="IT",
+         **{"IBC[1:0]": "IBC[1:0]"}, **p)
+    cell(s, "REYTEMP_SD", "xsd0", 600, y + 130, OSC="OSC", CK_1V8="CK_1V8",
+         SD_1V8="SD_1V8", OSC_TEMP_1V8="OSC_TEMP_1V8", BS_1V8="BS_1V8", **p)
+    return s
+
+
+#- REY_TEMP pin: Tiny Tapeout pin
+TT = {"PWRUP_1V8": "ui_in[0]", "SEL_REF_1V8": "ui_in[1]",
+      "CHOP_1V8": "ui_in[2]", "SWAP_1V8": "ui_in[3]", "SD_1V8": "ui_in[4]",
+      "CK_1V8": "clk", "OSC_TEMP_1V8": "uo_out[0]", "BS_1V8": "uo_out[1]"}
+
+
+def tt():
+    c = "tt_um_rey_temp_analogicus"
+    s = Sheet(c, [("uio_oe[7:0]", "out"), ("VDPWR", "in"), ("VGND", "in"),
+                  ("ui_in[7:0]", "in"), ("uio_in[7:0]", "in"), ("ena", "in"),
+                  ("rst_n", "in"), ("clk", "in"), ("uo_out[7:0]", "out"),
+                  ("uio_out[7:0]", "out")], SEARCH,
+              f"{c}: REY_TEMP in a Tiny Tapeout tile")
+    cell(s, "REY_TEMP", "x1", -1000, -400,
+         **{VDD: "VDPWR", VSS: "VGND"}, **TT)
+    s.text("Antenna diodes on the inputs", -1400, -200)
+    for i, n in enumerate(n for n in TT.values() if n[:2] != "uo"):
+        s.inst("sky130_fd_pr/diode.sym", f"D{i}", -1300 + 220*i, -70,
+               "model=diode_pw2nd_05v5 area=2.025e11 perim=1.8e6 "
+               "spiceprefix=X", d0="VGND", d1=n)
+    s.text("Outputs nothing drives, tied low through a metal resistor each",
+           -1400, 80)
+    for i, (n, w) in enumerate([("uio_oe[7:0]", 8), ("uio_out[7:0]", 8),
+                                ("uo_out[7:2]", 6)]):
+        s.inst("sky130_fd_pr/res_generic_m4.sym", bus(f"R{i}", w),
+               -1300 + 300*i, 250,
+               "W=0.3 L=0.3 model=res_generic_m4 mult=1", P=n, M="VGND")
+    return s
+
+
+@click.command()
+def main():
+    """Write all the schematics and symbols."""
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    out = DESIGN / LIB
+    #- the bottom cells first: a sheet reads the symbols of its children
+    for f in (tg, tgs, ota, bip, bias, cmp, osc, sd, top):
+        f().write(str(out))
+    tt().write(str(out), symbol=False)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,31 @@
+* Measure REY_TEMP
+.control
+echo "MEAS_START"
+set fend = .raw
+foreach vtemp {temperatures}
+load {cicname}_$vtemp$fend
+
+*- four periods in each state, 1.9 us after the pins changed
+meas tran a00s_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=1 TD=3.9u
+meas tran a00e_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=5 TD=3.9u
+meas tran a10s_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=1 TD=8.9u
+meas tran a10e_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=5 TD=8.9u
+meas tran a11s_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=1 TD=13.9u
+meas tran a11e_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=5 TD=13.9u
+meas tran a01s_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=1 TD=18.9u
+meas tran a01e_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=5 TD=18.9u
+meas tran b01s_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=1 TD=23.9u
+meas tran b01e_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=5 TD=23.9u
+meas tran b11s_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=1 TD=27.4u
+meas tran b11e_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=5 TD=27.4u
+meas tran b10s_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=1 TD=30.9u
+meas tran b10e_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=5 TD=30.9u
+meas tran b00s_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=1 TD=34.4u
+meas tran b00e_$vtemp WHEN v(osc_temp_1v8)=0.9 RISE=5 TD=34.4u
+
+meas tran idda_$vtemp AVG i(vdd) from=5u to=7u
+meas tran iddb_$vtemp AVG i(vdd) from=33.5u to=36u
+meas tran iddq_$vtemp AVG i(vdd) from=1u to=1.9u
+end
+echo "MEAS_END"
+.endc

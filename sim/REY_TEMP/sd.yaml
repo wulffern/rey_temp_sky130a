@@ -1,0 +1,27 @@
+ferr_tri:
+  src: ferr_tri
+  desc: Frequency error, triangular window over 31 us
+  typ: 0
+  min: -0.2
+  max: 0.2
+  scale: 100
+  digits: 4
+  unit: "%"
+ferr_count:
+  src: ferr_count
+  desc: Frequency error, plain count over 31 us
+  typ: 0
+  min: -2
+  max: 2
+  scale: 100
+  digits: 4
+  unit: "%"
+idd:
+  src: idd
+  desc: Supply current with the sampler running
+  typ: 90
+  min: 5
+  max: 110
+  scale: -1e6
+  digits: 1
+  unit: uA

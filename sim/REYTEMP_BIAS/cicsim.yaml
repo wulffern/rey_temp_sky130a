@@ -1,0 +1,13 @@
+options:
+  useTmpDir: False
+  sha: True
+corner:
+  Lay: ""
+  Sch: ""
+  Ma: |
+    .param SELV=0
+  Mb: |
+    .param SELV=1
+ngspice:
+  library: REY_TEMP_SKY130A
+  cell: REYTEMP_BIAS

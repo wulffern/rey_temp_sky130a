@@ -1,0 +1,13 @@
+description: "The bandgap loop. Corner Ma has SEL low (Delta V over R1), Mb has SEL high (V_C over R1 + R2)."
+simulations:
+   lstb:
+    name: Loop stability
+    description: |
+      Tian probe between LPO and LPI
+    data:
+      - name: Sch_typ
+        src: results/lstb_Sch_typical
+        method: minmax
+      - name: Sch_etc
+        src: results/lstb_Sch_etc
+        method: minmax

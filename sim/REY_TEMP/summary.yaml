@@ -1,0 +1,24 @@
+description: "Schematic. The testbench steps through the eight states of SEL_REF, CHOP and SWAP, at -40, 0, 25, 85 and 125 C."
+simulations:
+   tran:
+    name: Temperature error
+    description: |
+      Corners are ss, ff, sf, fs, hh and ll at 1.7 and 1.9 V. Mismatch is 16 samples at 1.8 V.
+    data:
+      - name: Sch_typ
+        src: results/tran_Sch_typical
+        method: typical
+      - name: Sch_etc
+        src: results/tran_Sch_etc
+        method: minmax
+      - name: Sch_3std
+        src: results/tran_Sch_mc
+        method: 3std
+   sd:
+    name: Bitstream
+    description: |
+      SD high and a 16 MHz clock, 25 C. The frequency from the bitstream against the period of the oscillator.
+    data:
+      - name: Sch_typ
+        src: results/sd_Sch_typical
+        method: typical

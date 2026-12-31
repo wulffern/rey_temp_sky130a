@@ -1,0 +1,81 @@
+err_raw:
+  src: [err_both_raw_max, err_both_raw_min]
+  desc: Not calibrated, CHOP and SWAP averaged
+  typ: 0
+  min: -5
+  max: 5
+  scale: 1
+  digits: 2
+  unit: C
+err_1p:
+  src: [err_both_1p_max, err_both_1p_min]
+  desc: Calibrated at 25 C, CHOP and SWAP averaged
+  typ: 0
+  min: -2
+  max: 2
+  scale: 1
+  digits: 2
+  unit: C
+err_chop_1p:
+  src: [err_chop_1p_max, err_chop_1p_min]
+  desc: Calibrated at 25 C, CHOP averaged
+  typ: 0
+  min: -10
+  max: 10
+  scale: 1
+  digits: 2
+  unit: C
+err_none_1p:
+  src: [err_none_1p_max, err_none_1p_min]
+  desc: Calibrated at 25 C, one state only
+  typ: 0
+  min: -20
+  max: 20
+  scale: 1
+  digits: 2
+  unit: C
+fa:
+  src: [fa_min, fa_max]
+  desc: Frequency, SEL_REF low
+  typ: 2.5
+  min: 1
+  max: 6
+  scale: 1e-6
+  digits: 3
+  unit: MHz
+fb:
+  src: [fb_min, fb_max]
+  desc: Frequency, SEL_REF high
+  typ: 4.2
+  min: 2
+  max: 8
+  scale: 1e-6
+  digits: 3
+  unit: MHz
+idda:
+  src: idda_25
+  desc: Supply current, SEL_REF low
+  typ: 85
+  min: 5
+  max: 100
+  scale: -1e6
+  digits: 1
+  unit: uA
+iddb:
+  src: iddb_25
+  desc: Supply current, SEL_REF high
+  typ: 130
+  min: 5
+  max: 160
+  scale: -1e6
+  digits: 1
+  unit: uA
+iddq:
+  src: iddq_25
+  desc: Power down current
+  typ: 10
+  min: 0
+  max: 50
+  scale: -1e9
+  digits: 2
+  unit: nA

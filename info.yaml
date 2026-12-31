@@ -1,19 +1,20 @@
 library: REY_TEMP_SKY130A
 cell: REY_TEMP
-# Your name
-author: Anonymous
-# Your github username
-github: analogicus
-# Something funny and descriptive
-tagline: The answer is 42
-# Your email, if you so wish
-email: anon@anon.com
-# Your github site, usually <github username>.github.io
-# The repository name is added for you
-url: analogicus.github.io
+author: Carsten Wulff
+github: wulffern
+tagline: Temperature sensor with chopping and a bitstream output
+email: carsten@wulff.no
+url: analogicus.com
 doc:
-  # Make docs
   libraries:
     REY_TEMP_SKY130A:
-      - tt_um_rey_temp_analogicus
       - REY_TEMP
+      - REYTEMP_BIAS
+      - REYTEMP_OTA
+      - REYTEMP_BIP
+      - REYTEMP_OSC
+      - REYTEMP_CMP
+      - REYTEMP_SD
+      - REYTEMP_TG
+      - REYTEMP_TGS
+      - tt_um_rey_temp_analogicus

@@ -1,0 +1,38 @@
+*TB_REY_TEMP_SKY130A/REY_TEMP: the bitstream
+#ifdef Lay
+.include ../../../work/lpe/REY_TEMP_lpe.spi
+#else
+.include ../../../work/xsch/REY_TEMP.spice
+#endif
+
+.option TNOM=27 GMIN=1e-12 reltol=1e-4 method=gear
+.options sparse
+.param AVDD = {vdda}
+
+*- 16 MHz, about the clock of the Tiny Tapeout board
+.param TCK = 62.5n
+
+VSS  VSS  0     dc 0
+VDD  VDD_1V8  VSS  pwl 0 0 10n {AVDD}
+VPWR PWRUP_1V8 VSS pwl 0 0 200n 0 201n {AVDD}
+VSEL SEL_REF_1V8 VSS dc 0
+VCHO CHOP_1V8 VSS dc 0
+VSWA SWAP_1V8 VSS dc 0
+VSD  SD_1V8 VSS dc {AVDD}
+VCK  CK_1V8 VSS dc 0 pulse (0 {AVDD} 500n 200p 200p {TCK/2} {TCK})
+
+.include ../xdut.spi
+
+.save v(osc_temp_1v8) v(bs_1v8) v(ck_1v8) i(vdd)
+#ifdef Sch
+.save v(xdut.osc) v(xdut.it) v(xdut.vc) v(xdut.xsd0.q2)
+#endif
+
+.control
+set num_threads=4
+unset askquit
+tran 1n 34u
+write {cicname}.raw
+quit
+.endc
+.end

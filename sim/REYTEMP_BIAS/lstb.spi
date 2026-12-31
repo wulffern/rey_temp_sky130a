@@ -1,0 +1,47 @@
+*TB_REY_TEMP_SKY130A/REYTEMP_BIAS: loop stability. Corner Ma has SEL low, Mb high
+#ifdef Lay
+.include ../../../work/lpe/REYTEMP_BIAS_lpe.spi
+#else
+.include ../../../work/xsch/REYTEMP_BIAS.spice
+#endif
+
+.option TNOM=27 GMIN=1e-12 reltol=1e-5
+.param AVDD = {vdda}
+.ic v(vc)=0.7 v(xdut.vr1)=0.7 v(lpi)=0.7
+
+VSS  VSS  0     dc 0
+VDD  VDD_1V8  0 dc {AVDD}
+VPWR PWRUP_1V8 0 dc {AVDD}
+VPWN PWRUP_N_1V8 0 dc 0
+VSEL SEL 0 dc {SELV*AVDD}
+VSEN SEL_N 0 dc {(1-SELV)*AVDD}
+VCHO CHOP 0 dc 0
+VCHN CHOP_N 0 dc {AVDD}
+VSWA SWAP 0 dc 0
+VSWN SWAP_N 0 dc {AVDD}
+VIT  IT 0 dc 0.4
+VI0  IBC<0> 0 dc 0.6
+VI1  IBC<1> 0 dc 0.6
+
+.include ../xdut.spi
+.include ../../../../cpdk/ngspice/tian_subckt.lib
+X999 LPI LPO loopgainprobe
+
+.save v(vc) v(xdut.vr1) v(xdut.vd2) v(lpo) v(x999.x) i(v.x999.vi) i(vit) i(vdd)
+
+*- No optran: with it the currents of the operating point are wrong.
+.control
+unset askquit
+op
+write {cicname}_OP.raw
+ac dec 40 100 1G
+alter i.X999.Ii acmag=1
+alter v.X999.Vi acmag=0
+ac dec 40 100 1G
+let lg_mag = db(tian_loop())
+let lg_phase = 180*cph(tian_loop())/pi
+let lg_pm = lg_phase - lg_phase[0] + 180
+write {cicname}_LSTB.raw lg_mag lg_phase lg_pm
+quit
+.endc
+.end

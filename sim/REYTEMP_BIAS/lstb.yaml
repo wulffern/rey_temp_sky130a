@@ -1,0 +1,36 @@
+pm:
+  src: pm
+  desc: Phase margin
+  typ: 60
+  min: 40
+  max: 90
+  scale: 1
+  digits: 1
+  unit: deg
+gain:
+  src: gain
+  desc: Loop gain at 1 kHz
+  typ: 45
+  min: 38
+  max: 80
+  scale: 1
+  digits: 1
+  unit: dB
+ug:
+  src: ug
+  desc: Unity gain frequency
+  typ: 5
+  min: 1
+  max: 20
+  scale: 1e-6
+  digits: 2
+  unit: MHz
+it:
+  src: it
+  desc: Timing current
+  typ: 1.2
+  min: 0.5
+  max: 4
+  scale: 1e6
+  digits: 3
+  unit: uA
