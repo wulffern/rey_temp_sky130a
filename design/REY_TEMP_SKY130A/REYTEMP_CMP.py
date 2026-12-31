@@ -73,6 +73,23 @@ class REYTEMP_CMP(SidecarCell):
         meet = {"IBC": r"xn_bias_m<3>"}
         match = r"^(xn_bias.*|xn_off[14])$"
         group = "nmos"
+        #- the outer column of the oscillator, see py/gen_edge.py
+        def afterPlace(self, entry):
+            for inst in self.instances + self.tap_instances:
+                name = inst.cell.replace("REYATR_NCH_", "REYTEMP_EDGE_")
+                cell = self.layout.parent.getLayoutCell(name)
+                inst.cell, inst.layoutcell, inst._cell_obj = name, cell, cell
+                inst.libpath = cell.libpath
+
+        def afterPorts(self, entry):
+            "The pin on the ring ends where the ring does."
+            super().afterPorts(entry)
+            inst = self.instances[0]
+            pin_ = self.layout.ports["VSS"].get().getCopy()
+            pin_.setLeft(int(inst.x1)
+                         + int(inst.layoutcell.ports["B"].get().x1))
+            self.layout.updatePort("VSS", pin_)
+
         order = ["xn_off4", "xn_off1", "xn_bias1", r"xn_bias_m<0>",
                  r"xn_bias_m<1>", r"xn_bias_m<2>", r"xn_bias_m<3>"]
         paths = [dict(net="VBP", layer="M1", steps=[("trunk", right_of_pins())])]

@@ -25,32 +25,32 @@ rect 1056 5640 1120 5720
 rect 1056 1640 1120 1720
 rect 672 3160 992 3240
 rect 672 760 992 840
-rect -96 760 96 840
-use REYATR_NCH_2C5F0 xn_off4 ../REY_ATR_SKY130A
+rect -52 760 96 840
+use REYTEMP_EDGE_2C5F0 xn_off4 ../REY_TEMP_SKY130A
 transform 1 0 0 0 1 400
 box 0 400 1600 1200
-use REYATR_NCH_2C5F0 xn_off1 ../REY_ATR_SKY130A
+use REYTEMP_EDGE_2C5F0 xn_off1 ../REY_TEMP_SKY130A
 transform 1 0 0 0 1 1200
 box 0 1200 1600 2000
-use REYATR_NCH_2C5F0D xn_bias1 ../REY_ATR_SKY130A
+use REYTEMP_EDGE_2C5F0D xn_bias1 ../REY_TEMP_SKY130A
 transform 1 0 0 0 1 2000
 box 0 2000 1600 2800
-use REYATR_NCH_2C5F0 xn_bias_m<0> ../REY_ATR_SKY130A
+use REYTEMP_EDGE_2C5F0 xn_bias_m<0> ../REY_TEMP_SKY130A
 transform 1 0 0 0 1 2800
 box 0 2800 1600 3600
-use REYATR_NCH_2C5F0 xn_bias_m<1> ../REY_ATR_SKY130A
+use REYTEMP_EDGE_2C5F0 xn_bias_m<1> ../REY_TEMP_SKY130A
 transform 1 0 0 0 1 3600
 box 0 3600 1600 4400
-use REYATR_NCH_2C5F0 xn_bias_m<2> ../REY_ATR_SKY130A
+use REYTEMP_EDGE_2C5F0 xn_bias_m<2> ../REY_TEMP_SKY130A
 transform 1 0 0 0 1 4400
 box 0 4400 1600 5200
-use REYATR_NCH_2C5F0 xn_bias_m<3> ../REY_ATR_SKY130A
+use REYTEMP_EDGE_2C5F0 xn_bias_m<3> ../REY_TEMP_SKY130A
 transform 1 0 0 0 1 5200
 box 0 5200 1600 6000
-use REYATR_NCH_2CTAPBOTS xstack_n_bias_bot ../REY_ATR_SKY130A
+use REYTEMP_EDGE_2CTAPBOTS xstack_n_bias_bot ../REY_TEMP_SKY130A
 transform 1 0 0 0 1 0
 box 0 0 1600 400
-use REYATR_NCH_2CTAPTOPS xstack_n_bias_top ../REY_ATR_SKY130A
+use REYTEMP_EDGE_2CTAPTOPS xstack_n_bias_top ../REY_TEMP_SKY130A
 transform 1 0 0 0 1 6000
 box 0 6000 1600 6400
 << labels >>
@@ -62,7 +62,7 @@ flabel locali s 672 3160 992 3240 0 FreeSans 400 0 0 0 VBP
 port 3 nsew signal bidirectional
 flabel locali s 672 760 992 840 0 FreeSans 400 0 0 0 VO1
 port 4 nsew signal bidirectional
-flabel locali s -96 760 96 840 0 FreeSans 400 0 0 0 VSS
+flabel locali s -52 760 96 840 0 FreeSans 400 0 0 0 VSS
 port 5 nsew ground bidirectional
 << properties >>
 string FIXED_BBOX 0 0 1600 6400

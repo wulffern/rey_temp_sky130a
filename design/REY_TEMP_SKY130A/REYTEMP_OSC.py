@@ -113,7 +113,7 @@ class REYTEMP_OSC(SidecarCell):
         ring = int(a.x2 - b.x1)
         #- the capacitor plates come down on two of the rings
         layout.addGuardBar("VSS", "bottom",
-                           [at(k) for k in (0, 1, 2, 8, 9, 10)],
+                           [at(k) for k in (1, 2, 8, 9)],
                            bare=[at(k)[0] for k in (2, 8)], width=ring)
         layout.addGuardBar("VDD_1V8", "top", [at(k) for k in (4, 5, 6)],
                            width=ring)

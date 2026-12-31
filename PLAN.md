@@ -1,11 +1,17 @@
 # REY_TEMP plan
 
-Status 2026-12-31: schematics drawn and simulated. All the blocks
-have a layout, clean in DRC, LVS and antenna. The top is left. The rows are 32 um:
+Status 2026-12-31: schematics drawn and simulated, and the layout is drawn, with the
+Tiny Tapeout tile. The tile is clean in DRC (magic and KLayout), LVS and antenna, and
+passes the Tiny Tapeout precheck, run on this layout with a stub in Verilog and an
+`info.yaml` from `lelo_temp`. **Nothing is simulated with the parasitics yet.** The
+rows are 32 um:
 
 | Block | um | What |
 |:--|--:|:--|
 | `REYTEMP_OSC` | 80 x 32 | Two halves, `REYTEMP_CMP`, mirrored, each with its part of the latch |
+| `tt_um_rey_temp_analogicus` | 161 x 111.52 | The tile: `REY_TEMP`, a diode on each input, and the unused outputs tied to VGND |
+| `REY_TEMP` | 160.99 x 111.3 | The sensor, with its pins where the tile has them |
+| `REYTEMP_INV` | 17 x 10 | The inverters of the control pins. A block of the layout only |
 | `REYTEMP_BIAS` | 145 x 69 | All of the below, in two rows. The oscillator has its place beside the amplifier |
 | `REYTEMP_SD` | 25 x 29 | The sampler, three columns of rey_tr |
 | `REYTEMP_OTA` | 80 x 32 | The chopped amplifier, with 8 of the capacitors. The input pair is a `DiffPair` in the middle |
@@ -14,8 +20,20 @@ have a layout, clean in DRC, LVS and antenna. The top is left. The rows are 32 u
 | `REYTEMP_RES` | 64 x 32 | The resistors of `REYTEMP_BIAS`, with 32 capacitors above. A block of the layout only |
 | `REYTEMP_SWP` | 8 x 32 | The nmos of `REYTEMP_BIAS`: SWAP, SEL_REF, start-up. A block of the layout only |
 
-The rest has no layout yet, `REY_TEMP.mag` and the Tiny Tapeout `.mag` are the
-empty template.
+## The top
+
+    .                       | sampler | inverters |            | VDD | VSS
+    amplifier, in the bias  | oscillator                       |     |
+    the rest of the bias                                       |     |
+
+- **The flip-flops are 15 um from the timing capacitors.** That takes 15 % more wire
+  than the shortest placement, 522 um and not 452 um, which has them right above.
+- **The amplifier and the oscillator fill the width of the tile.** The guard ring at
+  the right edge is 0.22 um narrower for that, in `REYTEMP_EDGE_*`, made by
+  `py/gen_edge.py` from the cells of `rey_atr`. Run it again if those change.
+- **The p-well of the outer transistors goes past the edge in magic.** It is not in
+  the GDS. It must be out of the LEF for the pin check of the precheck, and the
+  `deliver` target takes it out.
 
 ## Decisions
 
@@ -76,16 +94,11 @@ tile.
 
 ## Next
 
-Layout first, few simulations until it is done.
-
-1. **The top, `REY_TEMP`:** `REYTEMP_BIAS` below, the oscillator beside the amplifier
-   in its upper row, and `REYTEMP_SD` in the third row with the eight inverters
-   `xinv0` to `xinv7` of the control pins in a column beside it. Flip-flops as far
-   from the timing capacitors as the tile allows. LPO of `REYTEMP_BIAS` is joined to
-   LPI here. Then the Tiny Tapeout pins and supplies.
-2. DRC, LVS and extraction, then corners and mismatch on the extracted layout.
+1. Extraction, and one typical run on it, to see that it works.
+2. Corners and mismatch on the extracted layout, with sf at 1.7 V and -40 C.
 3. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
    put the new numbers in the README.
+4. The `tapeout` repository, with `info.yaml`, `project.v` and the documentation.
 
 ## Power down
 
@@ -147,6 +160,5 @@ wires between the rows take four tracks.
 - **The mirror of the amplifier** has one output transistor of 3 um2 on each side,
   which is most of the offset before CHOP. Two would take it from 7.9 to about
   6.6 mV, and there is room in the column of `xp_pwr2`.
-- **GitHub Pages** must be turned on for the repository before DOCS can pass, and
-  LVS in GitHub Actions fails until the top has a layout.
+- **GitHub Pages** must be turned on for the repository before DOCS can pass.
 - **Supply noise** is not simulated.

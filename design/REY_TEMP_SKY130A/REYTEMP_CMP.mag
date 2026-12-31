@@ -281,7 +281,7 @@ transform 1 0 4800 0 1 3200
 box 4800 3200 6400 6400
 use REYTEMP_CMP_N_BIAS xn_bias 
 transform 1 0 0 0 1 0
-box 0 0 1696 6400
+box 0 0 1652 6400
 use REYTEMP_CMP_N_LOAD xn_load 
 transform 1 0 1600 0 1 0
 box 1600 0 3296 6400

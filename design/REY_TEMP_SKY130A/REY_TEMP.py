@@ -45,7 +45,7 @@ class REY_TEMP(SidecarCell):
 
     #- (block, x, y) in um, of the first metal of the block from the corner of
     #- the tile. The oscillator is on the last guard ring of the amplifier
-    PLACE = [("xbias", 0, 0.2), ("xosc", 80, 37.2), ("xsd", 64.5, 80.2),
+    PLACE = [("xbias", 0, 0.2), ("xosc", 80.22, 37.2), ("xsd", 64.5, 80.2),
              ("xinv", 93.5, 80.2)]
 
     def afterPlace(self, layout):
@@ -69,10 +69,11 @@ class REY_TEMP(SidecarCell):
     T = [69.9 + 0.8 * k for k in range(13)]
     LOGIC = ["M4", ("y", 80.2)]
     TOP = ("y", 110.4)
-    #- the pins of the tile, by the Tiny Tapeout template
-    PINS = {"PWRUP_1V8": 137.98, "SEL_REF_1V8": 135.22, "CHOP_1V8": 132.46,
-            "SWAP_1V8": 129.7, "SD_1V8": 126.94, "CK_1V8": 143.5,
-            "OSC_TEMP_1V8": 93.82, "BS_1V8": 91.06}
+    #- the pins of the tile, from the right in the Tiny Tapeout template, see
+    #- tt_um_rey_temp_analogicus.py for where the sensor is in the tile
+    PINS = {net: 146.135 - 2.76 * k for net, k in (
+        ("CK_1V8", 1), ("PWRUP_1V8", 3), ("SEL_REF_1V8", 4), ("CHOP_1V8", 5),
+        ("SWAP_1V8", 6), ("SD_1V8", 7), ("OSC_TEMP_1V8", 19), ("BS_1V8", 20))}
 
     def wires(self):
         V, H, T, LOGIC, TOP, x = (self.V, self.H, self.T, self.LOGIC, self.TOP,

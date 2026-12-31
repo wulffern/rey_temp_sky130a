@@ -3,41 +3,41 @@ tech sky130A
 magscale 1 2
 timestamp 1798671600
 << checkpaint >>
-rect 0 0 16192 6400
+rect 0 0 16104 6400
 << metal1 >>
-rect 14978 5680 15038 6230
-rect 1154 5680 1214 6230
-rect 2754 1640 2814 5720
+rect 14934 5680 14994 6230
+rect 1110 5680 1170 6230
+rect 2710 1640 2770 5720
 << locali >>
-rect 3968 5560 4288 5640
-rect 3520 4130 3712 4190
-rect 7552 840 7616 920
-rect 6144 1640 6208 1720
+rect 3924 5560 4244 5640
+rect 3476 4130 3668 4190
+rect 7508 840 7572 920
+rect 6100 1640 6164 1720
 << metal2 >>
-rect 0 6120 16192 6360
-rect 0 40 16192 280
+rect 0 6120 16104 6360
+rect 0 40 16104 280
 use REYTEMP_OSC xosc0 ../REY_TEMP_SKY130A
 transform 1 0 0 0 1 0
-box 0 0 16192 6400
+box 0 0 16104 6400
 << labels >>
-flabel metal1 s 14978 5680 15038 6230 0 FreeSans 400 0 0 0 IBC<0>
+flabel metal1 s 14934 5680 14994 6230 0 FreeSans 400 0 0 0 IBC<0>
 port 1 nsew signal bidirectional
-flabel metal1 s 1154 5680 1214 6230 0 FreeSans 400 0 0 0 IBC<1>
+flabel metal1 s 1110 5680 1170 6230 0 FreeSans 400 0 0 0 IBC<1>
 port 2 nsew signal bidirectional
-flabel locali s 3968 5560 4288 5640 0 FreeSans 400 0 0 0 IT
+flabel locali s 3924 5560 4244 5640 0 FreeSans 400 0 0 0 IT
 port 3 nsew signal bidirectional
-flabel locali s 3520 4130 3712 4190 0 FreeSans 400 0 0 0 OSC
+flabel locali s 3476 4130 3668 4190 0 FreeSans 400 0 0 0 OSC
 port 4 nsew signal bidirectional
-flabel locali s 7552 840 7616 920 0 FreeSans 400 0 0 0 PWRUP_B
+flabel locali s 7508 840 7572 920 0 FreeSans 400 0 0 0 PWRUP_B
 port 5 nsew power bidirectional
-flabel metal1 s 2754 1640 2814 5720 0 FreeSans 400 0 0 0 PWRUP_N
+flabel metal1 s 2710 1640 2770 5720 0 FreeSans 400 0 0 0 PWRUP_N
 port 6 nsew power bidirectional
-flabel locali s 6144 1640 6208 1720 0 FreeSans 400 0 0 0 VC
+flabel locali s 6100 1640 6164 1720 0 FreeSans 400 0 0 0 VC
 port 7 nsew signal bidirectional
-flabel metal2 s 0 6120 16192 6360 0 FreeSans 400 0 0 0 VDD_1V8
+flabel metal2 s 0 6120 16104 6360 0 FreeSans 400 0 0 0 VDD_1V8
 port 8 nsew power bidirectional
-flabel metal2 s 0 40 16192 280 0 FreeSans 400 0 0 0 VSS
+flabel metal2 s 0 40 16104 280 0 FreeSans 400 0 0 0 VSS
 port 9 nsew ground bidirectional
 << properties >>
-string FIXED_BBOX 0 0 16192 6400
+string FIXED_BBOX 0 0 16104 6400
 << end >>
