@@ -1,0 +1,143 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 1600 2560
+<< locali >>
+rect 224 370 640 430
+rect 640 794 867 828
+rect 571 383 709 417
+rect 571 794 709 828
+rect 640 1092 867 1126
+rect 224 1970 640 2030
+rect 571 1092 709 1126
+rect 571 1983 709 2017
+rect 224 690 800 750
+rect 733 1274 867 1308
+rect 731 703 869 737
+rect 731 1274 869 1308
+rect 480 612 867 646
+rect 224 1170 480 1230
+rect 480 2234 867 2268
+rect 463 508 497 646
+rect 411 1183 549 1217
+rect 463 2234 497 2372
+rect 480 154 867 188
+rect 463 154 497 292
+rect 733 1754 867 1788
+rect 731 1754 869 1788
+rect 733 1572 867 1606
+rect 731 1572 869 1606
+rect 224 2450 1120 2510
+rect 1051 2463 1189 2497
+rect 1184 210 1376 270
+rect 224 210 416 270
+<< viali >>
+rect 587 383 621 417
+rect 659 383 693 417
+rect 587 794 621 828
+rect 659 794 693 828
+rect 587 1092 621 1126
+rect 659 1092 693 1126
+rect 587 1983 621 2017
+rect 659 1983 693 2017
+rect 747 703 781 737
+rect 819 703 853 737
+rect 747 1274 781 1308
+rect 819 1274 853 1308
+rect 463 524 497 558
+rect 463 596 497 630
+rect 427 1183 461 1217
+rect 499 1183 533 1217
+rect 463 2250 497 2284
+rect 463 2322 497 2356
+rect 463 170 497 204
+rect 463 242 497 276
+rect 747 1754 781 1788
+rect 819 1754 853 1788
+rect 747 1572 781 1606
+rect 819 1572 853 1606
+rect 1067 2463 1101 2497
+rect 1139 2463 1173 2497
+<< metal1 >>
+rect 575 377 705 423
+rect 575 788 705 834
+rect 610 377 670 834
+rect 575 1086 705 1132
+rect 575 1977 705 2023
+rect 610 1086 670 2023
+rect 735 697 865 743
+rect 735 1268 865 1314
+rect 770 697 830 1314
+rect 457 512 503 642
+rect 415 1177 545 1223
+rect 457 2238 503 2368
+rect 450 512 510 2368
+rect 457 158 503 288
+rect 414 197 546 249
+rect 735 1748 865 1794
+rect 734 1745 866 1797
+rect 735 1566 865 1612
+rect 734 1563 866 1615
+rect 1055 2457 1185 2503
+rect 1054 2454 1186 2506
+rect 770 697 830 1314
+rect 450 512 510 2368
+<< via1 >>
+rect 420 197 472 249
+rect 488 197 540 249
+rect 740 1745 792 1797
+rect 808 1745 860 1797
+rect 740 1563 792 1615
+rect 808 1563 860 1615
+rect 1060 2454 1112 2506
+rect 1128 2454 1180 2506
+<< metal2 >>
+rect 414 197 546 249
+rect 0 193 480 253
+rect 0 193 60 253
+rect 734 1745 866 1797
+rect 0 1741 800 1801
+rect 0 1741 60 1801
+rect 734 1563 866 1615
+rect 0 1559 800 1619
+rect 0 1559 60 1619
+rect 1054 2454 1186 2506
+rect 1120 2450 1600 2510
+rect 1540 2450 1600 2510
+use REYTR_BFX1_CV xlatch0 ../REY_TR_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 1600 480
+use REYTR_NRX1_CV xlatch1 ../REY_TR_SKY130A
+transform 1 0 0 0 1 480
+box 0 480 1600 960
+use REYTR_NRX1_CV xlatch2 ../REY_TR_SKY130A
+transform 1 0 0 0 1 960
+box 0 960 1600 1440
+use REYTR_ORX1_CV xlatch3 ../REY_TR_SKY130A
+transform 1 0 0 0 1 1440
+box 0 1440 1600 2080
+use REYTR_BFX1_CV xlatch4 ../REY_TR_SKY130A
+transform 1 0 0 0 1 2080
+box 0 2080 1600 2560
+<< labels >>
+flabel metal2 s 0 193 60 253 0 FreeSans 400 0 0 0 CMPO_A
+port 1 nsew signal bidirectional
+flabel metal2 s 0 1741 60 1801 0 FreeSans 400 0 0 0 CMPO_B
+port 2 nsew signal bidirectional
+flabel metal2 s 0 1559 60 1619 0 FreeSans 400 0 0 0 PWRUP_N_1V8
+port 4 nsew power bidirectional
+flabel metal2 s 1540 2450 1600 2510 0 FreeSans 400 0 0 0 OSC
+port 3 nsew signal bidirectional
+flabel metal1 s 770 697 830 1314 0 FreeSans 400 0 0 0 RST_A
+port 5 nsew signal bidirectional
+flabel metal1 s 450 512 510 2368 0 FreeSans 400 0 0 0 RST_B
+port 6 nsew signal bidirectional
+flabel locali s 1184 210 1376 270 0 FreeSans 400 0 0 0 VDD_1V8
+port 7 nsew power bidirectional
+flabel locali s 224 210 416 270 0 FreeSans 400 0 0 0 VSS
+port 8 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 1600 2560
+<< end >>

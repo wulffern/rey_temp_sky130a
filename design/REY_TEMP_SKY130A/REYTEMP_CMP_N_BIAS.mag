@@ -21,7 +21,7 @@ rect 1058 2400 1118 3280
 rect 1058 2400 1118 4080
 rect 1058 2400 1118 4880
 rect 1058 2400 1118 5680
-rect 672 1560 992 1640
+rect 1056 5640 1120 5720
 rect 1056 1640 1120 1720
 rect 672 3160 992 3240
 rect -96 1560 96 1640
@@ -53,7 +53,7 @@ use REYATR_NCH_2CTAPTOPS xstack_n_bias_top ../REY_ATR_SKY130A
 transform 1 0 0 0 1 6000
 box 0 6000 1600 6400
 << labels >>
-flabel locali s 672 1560 992 1640 0 FreeSans 400 0 0 0 IBC
+flabel locali s 1056 5640 1120 5720 0 FreeSans 400 0 0 0 IBC
 port 1 nsew signal bidirectional
 flabel locali s 1056 1640 1120 1720 0 FreeSans 400 0 0 0 PWRUP_N_1V8
 port 2 nsew power bidirectional

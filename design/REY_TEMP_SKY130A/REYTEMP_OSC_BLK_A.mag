@@ -1,0 +1,47 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1798671600
+<< checkpaint >>
+rect 0 0 8096 6400
+<< metal1 >>
+rect 4090 770 4150 4800
+rect 1058 5680 1118 6230
+rect 2658 1640 2718 5720
+rect 3370 880 3430 6010
+<< metal2 >>
+rect 6986 5410 7046 5600
+<< locali >>
+rect 7456 840 7520 920
+rect 4256 5640 4320 5720
+rect 6048 1640 6112 1720
+rect 4704 2360 4896 2440
+<< metal3 >>
+rect 3280 0 4720 100
+use REYTEMP_CMP xcmp_a0 ../REY_TEMP_SKY130A
+transform 1 0 0 0 1 0
+box 0 0 8096 6400
+<< labels >>
+flabel metal1 s 4090 770 4150 4800 0 FreeSans 400 0 0 0 CMPO_A
+port 1 nsew signal bidirectional
+flabel metal1 s 1058 5680 1118 6230 0 FreeSans 400 0 0 0 IBC<1>
+port 2 nsew signal bidirectional
+flabel metal2 s 6986 5410 7046 5600 0 FreeSans 400 0 0 0 IT
+port 3 nsew signal bidirectional
+flabel locali s 7456 840 7520 920 0 FreeSans 400 0 0 0 PWRUP_1V8
+port 4 nsew power bidirectional
+flabel metal1 s 2658 1640 2718 5720 0 FreeSans 400 0 0 0 PWRUP_N_1V8
+port 5 nsew power bidirectional
+flabel locali s 4256 5640 4320 5720 0 FreeSans 400 0 0 0 RST_A
+port 6 nsew signal bidirectional
+flabel metal1 s 3370 880 3430 6010 0 FreeSans 400 0 0 0 RST_B
+port 7 nsew signal bidirectional
+flabel locali s 6048 1640 6112 1720 0 FreeSans 400 0 0 0 VC
+port 8 nsew signal bidirectional
+flabel locali s 4704 2360 4896 2440 0 FreeSans 400 0 0 0 VDD_1V8
+port 9 nsew power bidirectional
+flabel metal3 s 3280 0 4720 100 0 FreeSans 400 0 0 0 VSS
+port 10 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 8096 6400
+<< end >>

@@ -1,9 +1,14 @@
 # REY_TEMP plan
 
-Status 2026-12-31: schematics drawn and simulated. The layout of the comparator,
-`REYTEMP_CMP`, is done: 40 x 32 um, with the timing capacitor and its switch.
-DRC, LVS and antenna are clean. The rest has no layout yet, `REY_TEMP.mag` and
-the Tiny Tapeout `.mag` are the empty template.
+Status 2026-12-31: schematics drawn and simulated. The layout of the oscillator,
+`REYTEMP_OSC`, is done, 89 x 35 um with its supply rails: two comparators,
+`REYTEMP_CMP`, mirrored about the ring they share, and the latch. DRC, LVS and
+antenna are clean. The rest has no layout yet, `REY_TEMP.mag` and the Tiny
+Tapeout `.mag` are the empty template.
+
+With the extracted oscillator and the rest as schematic, typical, both
+frequencies are 12 to 13 % lower. The error without calibration is -0.5 to
++0.3 C, with the constants from the schematic.
 
 ## Decisions
 
@@ -41,8 +46,8 @@ tile.
 
 ## Next
 
-1. Layout with cicpy, one sidecar for each block: `REYTEMP_OSC` from two
-   comparators, `REYTEMP_SD`, `REYTEMP_OTA`, `REYTEMP_BIAS`, then the top. The
+1. Layout with cicpy, one sidecar for each block: `REYTEMP_SD`, `REYTEMP_OTA`,
+   `REYTEMP_BIAS`, then the top. The
    blocks are 32 um high, on the 8 um grid, so that three rows fill the tile. Flip-flops as far from the
    timing capacitors as the tile allows.
 2. DRC, LVS and extraction, then corners and mismatch on the extracted layout.

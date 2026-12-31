@@ -58,6 +58,7 @@ class REYTEMP_CMP(SidecarCell):
     place = {"grid": 8}
 
     class n_bias(_Col):
+        meet = {"IBC": r"xn_bias_m<3>"}
         match = r"^(xn_bias.*|xn_off1|xfill_n_bias_\d+)$"
         group = "nmos"
         order = ["xfill_n_bias_0", "xn_off1", "xn_bias1", r"xn_bias_m<0>",
@@ -126,7 +127,13 @@ class REYTEMP_CMP(SidecarCell):
     @property
     def paths(self):
         return (self.signals() + self.capacitor() + self.steering()
-                + self.guard())
+                + self.guard() + [
+                    #- in from the top
+                    dict(net="IBC", start=("xn_bias", "IBC"),
+                         stop=("xn_bias", "IBC"), options=TALL,
+                         steps=[("up", "M2"),
+                                ("movey", pin("xp_steer", "VT", "y")
+                                 + 5 * PITCH)])])
 
     def signals(self):
         out = []
@@ -217,3 +224,17 @@ class REYTEMP_CMP(SidecarCell):
             below = layout.getInstanceFromInstanceName(under)
             top.moveTo(int(below.x1), int(below.y2))
         layout.updateBoundingRect()
+
+    def afterRoute(self, layout):
+        """The nets that have a wire on M2 have their pin on it, where the
+        level above can meet it at any height."""
+        super().afterRoute(layout)
+        for net in ("RST", "CMPO", "PWRUP_N_1V8", "IBC"):
+            wires = [m for m in layout.flatMetal() if m.layer == "M2"
+                     and m.isVertical() and m.net == net]
+            bar = max(wires, key=lambda q: q.height()).getCopy()
+            layout.updatePort(net, bar, routeLayer="M2")
+        #- IT on the short piece of M3 beside the other comparator
+        for m in layout.flatMetal():
+            if m.layer == "M3" and m.isVertical() and m.net == "IT":
+                layout.updatePort("IT", m.getCopy(), routeLayer="M3")

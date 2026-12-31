@@ -263,12 +263,12 @@ def osc():
          RST_N="RST_A", CMPO="CMPO_A", IBC="IBC[1]", **p)
     cell(s, "REYTEMP_CMP", "xcmp_b0", -1100, y + 300, IT="IT", RST="RST_A",
          RST_N="RST_B", CMPO="CMPO_B", IBC="IBC[0]", **p)
-    gate(s, "BFX1", "xl_buf0", -700, y, A="CMPO_A", Y="SA")
-    gate(s, "ORX1", "xl_or0", -700, y + 260, A="CMPO_B", B="PWRUP_N_1V8",
+    gate(s, "BFX1", "xlatch0", -700, y, A="CMPO_A", Y="SA")
+    gate(s, "ORX1", "xlatch3", -700, y + 260, A="CMPO_B", B="PWRUP_N_1V8",
          Y="SB")
-    gate(s, "NRX1", "xl_nor0", -400, y, A="RST_B", B="SA", Y="RST_A")
-    gate(s, "NRX1", "xl_nor1", -400, y + 260, A="SB", B="RST_A", Y="RST_B")
-    gate(s, "BFX1", "xl_buf1", -100, y + 260, A="RST_B", Y="OSC")
+    gate(s, "NRX1", "xlatch1", -400, y, A="RST_B", B="SA", Y="RST_A")
+    gate(s, "NRX1", "xlatch2", -400, y + 260, A="SB", B="RST_A", Y="RST_B")
+    gate(s, "BFX1", "xlatch4", -100, y + 260, A="RST_B", Y="OSC")
     return s
 
 
