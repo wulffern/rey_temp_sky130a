@@ -117,11 +117,10 @@ tile.
 
 ## Next
 
-1. The noise of the state machine in the oscillator, on the extracted tile.
-2. Corners and mismatch on the extracted layout, with sf at 1.7 V and -40 C.
-3. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
+1. Corners and mismatch on the extracted layout, with sf at 1.7 V and -40 C.
+2. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
    put the new numbers in the README.
-4. The `tapeout` repository, with `info.yaml`, `project.v` and the documentation.
+3. The `tapeout` repository, with `info.yaml`, `project.v` and the documentation.
 
 ## Power down
 
@@ -154,6 +153,23 @@ The sensor alone, before the state machine, with capacitance and no resistance.
 
 The fit for the layout is K = 1.270 and POLY = [738.17, -18.16]. It is not in
 `py/rey_temp.py` yet, since the sampler has moved after this. A run takes 6 minutes.
+
+## Does the state machine disturb the oscillator?
+
+No, at the one point that is simulated. `sim/TILE_CLOCK/clock.py`, on the extracted
+tile, with 5 ohm in VDPWR and in VGND. The frequency is that of the oscillator:
+
+| | Frequency | Period, rms | Supply | Current |
+|:--|--:|--:|--:|--:|
+| Clock stopped | 2.2218 MHz | 19 ps | 5 mV | 87 uA |
+| Sampler | -0.005 % | 113 ps | 47 mV | 125 uA |
+| State machine and sampler | 0.000 % | 118 ps | 47 mV | 133 uA |
+
+0.005 % is 0.01 C. With an ideal supply the period moves by 29 ps, so what there is
+comes through the supply.
+
+The extracted netlist has the area of the antenna diodes without a unit, and ngspice
+then makes them 1e12 times too large. The script corrects them.
 
 ## Simulations on 2026-12-31
 
@@ -190,8 +206,9 @@ wires between the rows take four tracks.
 
 - **Phase margin with SEL_REF high** is low, see above. The transients settle, but
   more capacitance on VD2 would help, if there is room.
-- **Clock coupling** into the oscillator is not simulated. It needs the layout.
-  On silicon, measure with two clock frequencies: `fa/fb` must not change.
+- **Clock coupling** is simulated on the extracted tile at one point only: typical,
+  25 C, SEL_REF low, 16 MHz, 4.5 us. On silicon, measure with two clock frequencies:
+  `fa/fb` must not change.
 - **Flicker noise** is simulated in the typical corner at 25 C only.
 - **The mirror of the amplifier** has one output transistor of 3 um2 on each side,
   which is most of the offset before CHOP. Two would take it from 7.9 to about
