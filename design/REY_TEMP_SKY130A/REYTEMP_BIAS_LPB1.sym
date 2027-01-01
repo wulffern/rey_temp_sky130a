@@ -3,9 +3,9 @@ K {type=subcircuit
 format="@name @pinlist @symname "
 template="name=x1 "
 } 
-B 5 -22.5 -2.5  -17.5 2.5 {name=LPI dir=inout }
+B 5 -22.5 -2.5  -17.5 2.5 {name=LPZ dir=inout }
 L 4 -20 0 0 0 {}
-T {LPI} 5 -5 0 0 0.2 0.2  {}
+T {LPZ} 5 -5 0 0 0.2 0.2  {}
 B 5 -22.5 17.5  -17.5 22.5 {name=VDD_1V8 dir=inout }
 L 4 -20 20 0 20 {}
 T {VDD_1V8} 5 15 0 0 0.2 0.2  {}

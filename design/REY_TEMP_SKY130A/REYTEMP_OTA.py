@@ -5,9 +5,9 @@
      5   cho0   mir_a        cb<0>  tie1   tie2   pwr2         mir_b  cho3
      4   chi2   mir_a  vcp   cb<1>  in_a   in_b   fill   vo    mir_b  chi1
      3   chi0   mir_a        cb<2>  in_a   in_b   fill         mir_b  chi3
-     2   cb     mir_a  vcp   cb<3>  in_a   in_b   fill   vo    mir_b  off3
-     1   cb     off1         cb<4>  in_a   in_b   fill         off2   cbd1
-     0   cb     off4   vcp   cb<5>  in_c1  in_c2  fill   vo    off5   fill
+     2   cb     mir_a  vcp   cb<3>  in_c1  in_c2  fill   vo    mir_b  off3
+     1   cb     off1         cb<4>  fill   fill   fill         off2   cbd1
+     0   cb     off4   vcp   cb<5>  fill   fill   fill   vo    off5   fill
 
 The order of the rows gives every net between the columns a
 straight line of its own on M3. VDD_1V8 and VSS are bars on M3 along the upper
@@ -191,17 +191,20 @@ class REYTEMP_OTA(SidecarCell):
         """A line on M3 over the columns `cols`, [(column, via, how)]. `how`
         is where it meets the net: "" at its pin, "on" or "M2" after a move
         to the height `y` on the layer of the pin or on M2, and "rail" on the
-        wire at the right end of its pin."""
+        wire at the right end of its pin, "left" at the other end."""
+        side = {"rail": lambda c: pin(c, net, "x2") - 0.25 * PITCH,
+                "left": lambda c: pin(c, net, "x1") + 0.25 * PITCH}
         out, last = [], cols[-1][0]
+        end = side.get(cols[-1][2], lambda c: pin(c, net, "x"))(last)
         for i, (col, via, how) in enumerate(cols):
             steps = [("up", "M2")] if how == "M2" else []
-            if how == "rail":
-                steps.append(("movex", pin(col, net, "x2") - 0.25 * PITCH))
+            if how in side:
+                steps.append(("movex", side[how](col)))
             if how:
                 steps.append(("movey", y))
             steps.append(("up", "M3"))
             if i == 0:
-                steps.append(("movex", pin(last, net, "x")))
+                steps.append(("movex", end))
             out.append(dict(net=net, start=(col, net), options=via,
                             stop=(last if i == 0 else cols[0][0], net),
                             steps=steps))
@@ -223,10 +226,11 @@ class REYTEMP_OTA(SidecarCell):
             + a("PWRUP_N_1V8", [("xn1a", TALL, ""), ("xn1b", TALL, ""),
                                 ("xn2b", TALL, "M2")],
                 at("xn1a", "PWRUP_N_1V8"))
-            + a("DA", [("xn1a", TALL, "on"), ("xpair_a", TWO, "")],
-                at("xpair_a", "DA"))
-            + a("DB", [("xn1b", TALL, "on"), ("xpair_b", TWO, "")],
-                at("xpair_b", "DB"))
+            #- between the lines of VIN and of GA
+            + a("DA", [("xn1a", TALL, "on"), ("xpair_a", TALL, "rail")],
+                at("xpair_a", "DA", 2.1))
+            + a("DB", [("xn1b", TALL, "on"), ("xpair_b", TALL, "left")],
+                at("xpair_b", "DB", 2.1))
             + a("CHOP_N", [("xn2a", TALL, "on"), ("xn2b", TALL, "on")],
                 vin(-3.5))
             + a("VIN", [("xn2a", TWO, ""), ("xn1a", TWO, "M2"),
@@ -272,7 +276,7 @@ class REYTEMP_OTA(SidecarCell):
                 up("xc_b", "VO", "xn1b", "OB", yo),
                 #- and down over the other three
                 dict(net="VO", start=("xc_b", "VO"), stop=("xc_b", "VO"),
-                     steps=[("movey", pin("xpair_a", "D3", "y"))]),
+                     steps=[("movey", pin("xn2a", "D3", "y"))]),
                 vdd("xc_a", "xp_c"), vdd("xc_b", "xp_d")]
 
     def afterPlace(self, layout):

@@ -155,6 +155,9 @@ def ota():
     part(x, "Fill and taps, for the layout")
     nch(s, "4C5F0", "xfill_n2b_0", x + 60, y + 90, VSS, VSS)
     pch(s, "11C5F0", "xfill_p_d", x + 300, y + 90, VDD, VDD, VDD, 5)
+    for k, h in enumerate("ab"):
+        pch(s, "11C5F0", f"xfill_pair_{h}", x + 540 + 240*k, y + 90, VDD, VDD, VDD,
+            4 - NIN, True)
     taps(s, "xtap_a", x + 60, y + 320, 17)
     taps(s, "xtap_b", x + 300, y + 320, 17)
     return s

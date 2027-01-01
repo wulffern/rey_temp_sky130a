@@ -35,7 +35,7 @@ class REYTEMP_BIAS(SidecarCell):
     class res(Block):
         "The resistors, with capacitors above."
         cell = "REYTEMP_RES"
-        groups = ["xr_one", "xr_two", "xr_tail", "xr_dum", "xc_vdt", "xc_lpa"]
+        groups = ["xr_one", "xr_two", "xr_tail", "xr_z", "xc_vdt", "xc_lpa"]
         ongrid = False
 
     class swp(Block):
@@ -64,7 +64,16 @@ class REYTEMP_BIAS(SidecarCell):
     class lpb2(_Cell):
         match = r"^xc_lpb<2>$"
 
-    rows = [[res, bip, swp, tap, mir, lpb0, lpb1, lpb2, ota]]
+    class vdb0(_Cell):
+        match = r"^xc_vdb<[0-2]>$"
+
+    class vdb1(_Cell):
+        match = r"^xc_vdb<[3-5]>$"
+
+    class vdb2(_Cell):
+        match = r"^xc_vdb<[6-8]>$"
+
+    rows = [[res, bip, swp, tap, mir, lpb0, lpb1, lpb2, vdb0, vdb1, vdb2, ota]]
     supplies = []
     routes = []
 
@@ -89,6 +98,8 @@ class REYTEMP_BIAS(SidecarCell):
                 ("xmir", 13, True, 0, half), ("xlpb0", 8, False, 3 * col, None),
                 ("xlpb1", 9, False, 3 * col, None),
                 ("xlpb2", 10, False, 3 * col, None),
+                ("xvdb0", 8, False, 0, None), ("xvdb1", 9, False, 0, None),
+                ("xvdb2", 10, False, 0, None),
                 ("xota", 0, True, up, half)):
             i = inst(name)
             if turned:
@@ -113,8 +124,22 @@ class REYTEMP_BIAS(SidecarCell):
     wires = [
         #- in the row of the resistors, from the bottom up
         ("RB0", "M1", 60.5, 11.2, V, ["M2", ("y", 4), "M3", ("x", 90.9), "M1"]),
-        ("LPI", "M3", 126, 4.4, V, [("x", 100.7), "M2", ("y", 24.25), "M3",
-                                    ("x", 89), "M5", ("x", 60)]),
+        ("LPI", "M3", 126, 4.4, V, [("x", 100.7), "M2", ("y", 24.25)]),
+        #- to the resistor at the far end, and from it to the capacitors, both
+        #- below the wires of the bipolars
+        ("LPI", "M2", 100.7, 4.4, H, [("y", 1.9), "M3", ("x", 13.28), "M2",
+                                      ("y", 4), "M1"]),
+        ("LPZ", "M1", 29.28, 3.2, H, ["M2", ("y", 2.9), "M3", ("x", 91), "M4",
+                                      ("y", 24.25), "M5", ("x", 60)]),
+        #- the nine capacitors above the bipolars, VD2 on top and VSS below
+        ("VD2", "M3", 89, 10.4, H, ["M5", ("x", 66)]),
+        ("VD2", "M5", 86, 4, H, [("x", 66)]),
+        ("VD2", "M5", 86, 20, H, [("x", 66)]),
+        ("VD2", "M5", 76, 4, H, [("y", 20)]),
+        ("VSS", "M3", 89, 0.8, H, ["M4", ("y", 4), ("x", 66)]),
+        ("VSS", "M4", 86, 12, H, [("x", 66)]),
+        ("VSS", "M4", 86, 20, H, [("x", 66)]),
+        ("VSS", "M4", 76, 4, H, [("y", 20)]),
         ("VB2", "M2", 86.23, 8, V, ["M3", ("x", 90.4)]),
         ("VB2", "M1", 90.4, 8, H, ["M3"]),
         ("VDS", "M1", 61.9, 8, H, ["M2", ("y", 9.2), "M3", ("x", 98.3), "M2",
@@ -144,7 +169,7 @@ class REYTEMP_BIAS(SidecarCell):
         ("VR1", "M2", 12.6, 8, V, [("x", 12.2), ("y", 40.8)]),
         ("VR1", "M2", 12.2, 13.2, V, ["M3"]),
         ("VTAIL", "M1", 61.9, 3.2, H, ["M2", ("x", 63.2), ("y", 32.95)]),
-        ("VTAIL", "M2", 63.2, 32.95, V, ["M3", ("x", 44.6), "M2", ("y", 47.2)]),
+        ("VTAIL", "M2", 63.2, 32.95, V, ["M3", ("x", 44.6), "M2", ("y", 51.2)]),
         ("VC", "M3", 72, 12, V, ["M2", ("y", 32.95), "M3", ("x", 67.85), "M2",
                                  ("y", 40.8)]),
         ("VCP", "M3", 119, 20.4, V, ["M2", ("y", 33.7), "M3", ("x", 60), "M2",

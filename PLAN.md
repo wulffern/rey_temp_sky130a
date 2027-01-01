@@ -117,27 +117,11 @@ tile.
 
 ## Next
 
-**The layout does not match the schematic since 2027-01-01**, so LVS of
-`REYTEMP_OTA`, `REYTEMP_BIAS`, `REY_TEMP` and the tile fails. The last commit where
-all of it is clean is `8bb44ae`.
-
-1. **Layout of the new amplifier and its compensation:**
-   - `REYTEMP_OTA`: `xp_in_a` and `xp_in_b` have two units each and not four. Two
-     places in each of the columns `pair_a` and `pair_b` are free: fill, or both
-     halves in one column. The block must stay 80 um wide, as the oscillator stands on
-     its last ring.
-   - `REYTEMP_RES`: `xr_z` takes the places of the two dummies `xr_dum`, from LPI to
-     LPZ. The upper plates of `xc_lpa` go to LPZ.
-   - `REYTEMP_BIAS`: `xc_lpb` to LPZ, and `xc_vdb`, nine capacitors on VD2, above the
-     bipolars. Look first at what is on met3 and met4 there.
-2. `make pm VIEW=Lay` in `sim/REYTEMP_BIAS`: at least 45 degrees in all corners. Keep
-   the wires of VR1, GA and GB short, 50 fF on one of them takes 5 degrees.
-3. The tile again: DRC, LVS, antenna, precheck, and `sim/TILE_CLOCK/clock.py`.
-4. Corners and mismatch on the extracted layout, with sf at 1.7 V and -40 C.
-5. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
+1. Corners and mismatch on the extracted layout, with sf at 1.7 V and -40 C.
+2. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
    put the new numbers in the README.
-6. The other schematics from figures, see below: BIAS, CMP, OSC, SD, REY_TEMP.
-7. The `tapeout` repository, with `info.yaml`, `project.v` and the documentation.
+3. The other schematics from figures, see below: BIAS, CMP, OSC, SD, REY_TEMP.
+4. The `tapeout` repository, with `info.yaml`, `project.v` and the documentation.
    The pins are in the README.
 
 ## The phase margin of the bandgap loop
@@ -154,7 +138,13 @@ also R2 with the capacitor on VD2. The schematic with the capacitance of the lay
 | and `xr_z`, a zero from 31 kohm in series with the 11 capacitors on LPI | 56.7 | 44.9 |
 | and 9 more capacitors on VD2 | 57.4 | 50.2 |
 
-In all corners 49.8 degrees, and 16 dB of gain margin. More capacitance on LPI alone
+In all corners 49.8 degrees, and 16 dB of gain margin. **The new layout has 52.8
+degrees at worst**, `make pm VIEW=Lay`, and 62 with SEL_REF low.
+
+In the layout the pair has two fill transistors below it in each column. `xr_z` stands
+where the two dummies were, and no current runs in it. The nine capacitors are above
+the bipolars, with VSS on the lower plates.
+ More capacitance on LPI alone
 gives 0.7 degrees for 50 fF. The noise of one state goes from 194 to 211 mK.
 
 ## Schematics from figures

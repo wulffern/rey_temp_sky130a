@@ -281,10 +281,20 @@ C {devices/lab_pin.sym} 1680 730 0 0 {name=l122 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} 1720 700 1 0 {name=l123 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} 1720 760 3 0 {name=l124 sig_type=std_logic lab=VDD_1V8}
 C {devices/lab_pin.sym} 1720 730 2 0 {name=l125 sig_type=std_logic lab=VDD_1V8}
+C {REY_ATR_SKY130A/REYATR_LVT_PCH_11C5F0.sym} 1920 730 0 0 {name=xfill_pair_a[1:0]}
+C {devices/lab_pin.sym} 1920 730 0 0 {name=l126 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 1960 700 1 0 {name=l127 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 1960 760 3 0 {name=l128 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 1960 730 2 0 {name=l129 sig_type=std_logic lab=VDD_1V8}
+C {REY_ATR_SKY130A/REYATR_LVT_PCH_11C5F0.sym} 2160 730 0 0 {name=xfill_pair_b[1:0]}
+C {devices/lab_pin.sym} 2160 730 0 0 {name=l130 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 2200 700 1 0 {name=l131 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 2200 760 3 0 {name=l132 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 2200 730 2 0 {name=l133 sig_type=std_logic lab=VDD_1V8}
 C {REY_TR_SKY130A/REYTR_TAPCELLB_CV.sym} 1440 960 0 0 {name=xtap_a[16:0]}
-C {devices/lab_pin.sym} 1440 940 1 0 {name=l126 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} 1440 980 3 0 {name=l127 sig_type=std_logic lab=VSS}
+C {devices/lab_pin.sym} 1440 940 1 0 {name=l134 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 1440 980 3 0 {name=l135 sig_type=std_logic lab=VSS}
 C {REY_TR_SKY130A/REYTR_TAPCELLB_CV.sym} 1680 960 0 0 {name=xtap_b[16:0]}
-C {devices/lab_pin.sym} 1680 940 1 0 {name=l128 sig_type=std_logic lab=VDD_1V8}
-C {devices/lab_pin.sym} 1680 980 3 0 {name=l129 sig_type=std_logic lab=VSS}
-P 4 5 -1490 -860 1840 -860 1840 1260 -1490 1260 -1490 -860 {dash=4}
+C {devices/lab_pin.sym} 1680 940 1 0 {name=l136 sig_type=std_logic lab=VDD_1V8}
+C {devices/lab_pin.sym} 1680 980 3 0 {name=l137 sig_type=std_logic lab=VSS}
+P 4 5 -1490 -860 2320 -860 2320 1260 -1490 1260 -1490 -860 {dash=4}

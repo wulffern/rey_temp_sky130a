@@ -1048,6 +1048,36 @@
                 "instances": [
                     {
                         "class": "",
+                        "name": "xfill_pair_b_0",
+                        "nodes": [
+                            "VDD_1V8",
+                            "VDD_1V8",
+                            "VDD_1V8",
+                            "VDD_1V8"
+                        ],
+                        "properties": {},
+                        "subcktName": "REYATR_LVT_PCH_11C5F0",
+                        "groupName": "xfill_pair_b_",
+                        "deviceName": "subckt",
+                        "groupTag": "0"
+                    },
+                    {
+                        "class": "",
+                        "name": "xfill_pair_b_1",
+                        "nodes": [
+                            "VDD_1V8",
+                            "VDD_1V8",
+                            "VDD_1V8",
+                            "VDD_1V8"
+                        ],
+                        "properties": {},
+                        "subcktName": "REYATR_LVT_PCH_11C5F0",
+                        "groupName": "xfill_pair_b_",
+                        "deviceName": "subckt",
+                        "groupTag": "1"
+                    },
+                    {
+                        "class": "",
                         "name": "xp_in_b<0>",
                         "nodes": [
                             "DB",
@@ -1075,36 +1105,6 @@
                         "groupName": "xp_in_b",
                         "deviceName": "subckt",
                         "groupTag": "<1>"
-                    },
-                    {
-                        "class": "",
-                        "name": "xp_in_b<2>",
-                        "nodes": [
-                            "DB",
-                            "GB",
-                            "VTAIL",
-                            "VDD_1V8"
-                        ],
-                        "properties": {},
-                        "subcktName": "REYATR_LVT_PCH_11C5F0",
-                        "groupName": "xp_in_b",
-                        "deviceName": "subckt",
-                        "groupTag": "<2>"
-                    },
-                    {
-                        "class": "",
-                        "name": "xp_in_b<3>",
-                        "nodes": [
-                            "DB",
-                            "GB",
-                            "VTAIL",
-                            "VDD_1V8"
-                        ],
-                        "properties": {},
-                        "subcktName": "REYATR_LVT_PCH_11C5F0",
-                        "groupName": "xp_in_b",
-                        "deviceName": "subckt",
-                        "groupTag": "<3>"
                     },
                     {
                         "class": "",
@@ -1157,168 +1157,6 @@
                 {
                     "class": "Instance",
                     "x1": 0,
-                    "y1": 20000,
-                    "x2": 80000,
-                    "y2": 60000,
-                    "layer": "PR",
-                    "net": "",
-                    "name": "REYATR_LVT_PCH_11C5F0",
-                    "has_pr": false,
-                    "abstract": false,
-                    "physicalOnly": false,
-                    "libcell": false,
-                    "ckt": {},
-                    "children": [
-                        {
-                            "class": "Port",
-                            "x1": 20800,
-                            "y1": 38000,
-                            "x2": 65600,
-                            "y2": 42000,
-                            "layer": "M1",
-                            "net": "",
-                            "name": "D3",
-                            "spicePort": true,
-                            "childName": "D"
-                        },
-                        {
-                            "class": "Port",
-                            "x1": 68800,
-                            "y1": 42000,
-                            "x2": 72000,
-                            "y2": 46000,
-                            "layer": "M1",
-                            "net": "",
-                            "name": "GB",
-                            "spicePort": true,
-                            "childName": "G"
-                        },
-                        {
-                            "class": "Port",
-                            "x1": 14400,
-                            "y1": 22000,
-                            "x2": 59200,
-                            "y2": 26000,
-                            "layer": "M1",
-                            "net": "",
-                            "name": "VTAIL",
-                            "spicePort": true,
-                            "childName": "S"
-                        },
-                        {
-                            "class": "Port",
-                            "x1": -4800,
-                            "y1": 38000,
-                            "x2": 4800,
-                            "y2": 42000,
-                            "layer": "M1",
-                            "net": "",
-                            "name": "VDD_1V8",
-                            "spicePort": true,
-                            "childName": "B"
-                        },
-                        {
-                            "class": "Text",
-                            "x1": 40000,
-                            "y1": 40000,
-                            "x2": 40000,
-                            "y2": 40000,
-                            "layer": "TXT",
-                            "net": "",
-                            "name": "xp_in_c2"
-                        }
-                    ],
-                    "instanceName": "xp_in_c2",
-                    "angle": "",
-                    "cell": "REYATR_LVT_PCH_11C5F0",
-                    "libpath": "REY_ATR_SKY130A",
-                    "xcell": 0,
-                    "ycell": 0
-                },
-                {
-                    "class": "Instance",
-                    "x1": 0,
-                    "y1": 60000,
-                    "x2": 80000,
-                    "y2": 100000,
-                    "layer": "PR",
-                    "net": "",
-                    "name": "REYATR_LVT_PCH_11C5F0",
-                    "has_pr": false,
-                    "abstract": false,
-                    "physicalOnly": false,
-                    "libcell": false,
-                    "ckt": {},
-                    "children": [
-                        {
-                            "class": "Port",
-                            "x1": 20800,
-                            "y1": 78000,
-                            "x2": 65600,
-                            "y2": 82000,
-                            "layer": "M1",
-                            "net": "",
-                            "name": "DB",
-                            "spicePort": true,
-                            "childName": "D"
-                        },
-                        {
-                            "class": "Port",
-                            "x1": 68800,
-                            "y1": 82000,
-                            "x2": 72000,
-                            "y2": 86000,
-                            "layer": "M1",
-                            "net": "",
-                            "name": "GB",
-                            "spicePort": true,
-                            "childName": "G"
-                        },
-                        {
-                            "class": "Port",
-                            "x1": 14400,
-                            "y1": 62000,
-                            "x2": 59200,
-                            "y2": 66000,
-                            "layer": "M1",
-                            "net": "",
-                            "name": "VTAIL",
-                            "spicePort": true,
-                            "childName": "S"
-                        },
-                        {
-                            "class": "Port",
-                            "x1": -4800,
-                            "y1": 78000,
-                            "x2": 4800,
-                            "y2": 82000,
-                            "layer": "M1",
-                            "net": "",
-                            "name": "VDD_1V8",
-                            "spicePort": true,
-                            "childName": "B"
-                        },
-                        {
-                            "class": "Text",
-                            "x1": 40000,
-                            "y1": 80000,
-                            "x2": 40000,
-                            "y2": 80000,
-                            "layer": "TXT",
-                            "net": "",
-                            "name": "xp_in_b<0>"
-                        }
-                    ],
-                    "instanceName": "xp_in_b<0>",
-                    "angle": "",
-                    "cell": "REYATR_LVT_PCH_11C5F0",
-                    "libpath": "REY_ATR_SKY130A",
-                    "xcell": 0,
-                    "ycell": 0
-                },
-                {
-                    "class": "Instance",
-                    "x1": 0,
                     "y1": 100000,
                     "x2": 80000,
                     "y2": 140000,
@@ -1339,7 +1177,7 @@
                             "y2": 122000,
                             "layer": "M1",
                             "net": "",
-                            "name": "DB",
+                            "name": "D3",
                             "spicePort": true,
                             "childName": "D"
                         },
@@ -1387,10 +1225,10 @@
                             "y2": 120000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xp_in_b<1>"
+                            "name": "xp_in_c2"
                         }
                     ],
-                    "instanceName": "xp_in_b<1>",
+                    "instanceName": "xp_in_c2",
                     "angle": "",
                     "cell": "REYATR_LVT_PCH_11C5F0",
                     "libpath": "REY_ATR_SKY130A",
@@ -1468,10 +1306,10 @@
                             "y2": 160000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xp_in_b<2>"
+                            "name": "xp_in_b<0>"
                         }
                     ],
-                    "instanceName": "xp_in_b<2>",
+                    "instanceName": "xp_in_b<0>",
                     "angle": "",
                     "cell": "REYATR_LVT_PCH_11C5F0",
                     "libpath": "REY_ATR_SKY130A",
@@ -1549,10 +1387,10 @@
                             "y2": 200000,
                             "layer": "TXT",
                             "net": "",
-                            "name": "xp_in_b<3>"
+                            "name": "xp_in_b<1>"
                         }
                     ],
-                    "instanceName": "xp_in_b<3>",
+                    "instanceName": "xp_in_b<1>",
                     "angle": "",
                     "cell": "REYATR_LVT_PCH_11C5F0",
                     "libpath": "REY_ATR_SKY130A",
@@ -1724,6 +1562,50 @@
                 {
                     "class": "Instance",
                     "x1": 0,
+                    "y1": 60000,
+                    "x2": 80000,
+                    "y2": 100000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_LVT_PCH_11C5F0",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": true,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [],
+                    "instanceName": "xfill_pair_b_0",
+                    "angle": "",
+                    "cell": "REYATR_LVT_PCH_11C5F0",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Instance",
+                    "x1": 0,
+                    "y1": 20000,
+                    "x2": 80000,
+                    "y2": 60000,
+                    "layer": "PR",
+                    "net": "",
+                    "name": "REYATR_LVT_PCH_11C5F0",
+                    "has_pr": false,
+                    "abstract": false,
+                    "physicalOnly": true,
+                    "libcell": false,
+                    "ckt": {},
+                    "children": [],
+                    "instanceName": "xfill_pair_b_1",
+                    "angle": "",
+                    "cell": "REYATR_LVT_PCH_11C5F0",
+                    "libpath": "REY_ATR_SKY130A",
+                    "xcell": 0,
+                    "ycell": 0
+                },
+                {
+                    "class": "Instance",
+                    "x1": 0,
                     "y1": 0,
                     "x2": 80000,
                     "y2": 20000,
@@ -1764,6 +1646,33 @@
                     "libpath": "REY_ATR_SKY130A",
                     "xcell": 0,
                     "ycell": 0
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 78500,
+                    "x2": 80000,
+                    "y2": 81500,
+                    "layer": "M1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 0,
+                    "y1": 38500,
+                    "x2": 80000,
+                    "y2": 41500,
+                    "layer": "M1",
+                    "net": ""
+                },
+                {
+                    "class": "Rect",
+                    "x1": 38500,
+                    "y1": 10000,
+                    "x2": 41500,
+                    "y2": 80000,
+                    "layer": "M1",
+                    "net": ""
                 },
                 {
                     "class": "Path",
@@ -1834,7 +1743,7 @@
                 {
                     "class": "Path",
                     "x1": 62600,
-                    "y1": 78000,
+                    "y1": 158000,
                     "x2": 65600,
                     "y2": 202000,
                     "layer": "PR",
@@ -1849,7 +1758,7 @@
                         {
                             "class": "Rect",
                             "x1": 62600,
-                            "y1": 78000,
+                            "y1": 158000,
                             "x2": 65600,
                             "y2": 202000,
                             "layer": "M1",
@@ -1873,7 +1782,7 @@
                 {
                     "class": "Path",
                     "x1": 68900,
-                    "y1": 42000,
+                    "y1": 122000,
                     "x2": 71900,
                     "y2": 206000,
                     "layer": "PR",
@@ -1888,7 +1797,7 @@
                         {
                             "class": "Rect",
                             "x1": 68900,
-                            "y1": 42000,
+                            "y1": 122000,
                             "x2": 71900,
                             "y2": 206000,
                             "layer": "M1",
@@ -1912,7 +1821,7 @@
                 {
                     "class": "Path",
                     "x1": 14400,
-                    "y1": 22000,
+                    "y1": 102000,
                     "x2": 17400,
                     "y2": 186000,
                     "layer": "PR",
@@ -1927,7 +1836,7 @@
                         {
                             "class": "Rect",
                             "x1": 14400,
-                            "y1": 22000,
+                            "y1": 102000,
                             "x2": 17400,
                             "y2": 186000,
                             "layer": "M1",
@@ -2039,7 +1948,7 @@
                             "anchor": {
                                 "kind": "pin",
                                 "axis": "x",
-                                "instance": "xp_in_b<3>",
+                                "instance": "xp_in_b<1>",
                                 "terminal": "GB"
                             },
                             "noext": false
@@ -2049,7 +1958,7 @@
                             "anchor": {
                                 "kind": "pin",
                                 "axis": "y",
-                                "instance": "xp_in_b<3>",
+                                "instance": "xp_in_b<1>",
                                 "terminal": "GB"
                             },
                             "noext": false
@@ -2080,9 +1989,9 @@
                 {
                     "class": "Port",
                     "x1": 20800,
-                    "y1": 38000,
+                    "y1": 118000,
                     "x2": 65600,
-                    "y2": 42000,
+                    "y2": 122000,
                     "layer": "M1",
                     "net": "",
                     "name": "D3",
@@ -2091,9 +2000,9 @@
                 {
                     "class": "Port",
                     "x1": 20800,
-                    "y1": 118000,
+                    "y1": 158000,
                     "x2": 65600,
-                    "y2": 122000,
+                    "y2": 162000,
                     "layer": "M1",
                     "net": "",
                     "name": "DB",
@@ -2146,9 +2055,9 @@
                 {
                     "class": "Port",
                     "x1": 14400,
-                    "y1": 102000,
+                    "y1": 142000,
                     "x2": 59200,
-                    "y2": 106000,
+                    "y2": 146000,
                     "layer": "M1",
                     "net": "",
                     "name": "VTAIL",
@@ -2173,9 +2082,9 @@
                     "ports": [
                         {
                             "x1": 20800.0,
-                            "y1": 38000.0,
+                            "y1": 118000.0,
                             "x2": 65600.0,
-                            "y2": 42000.0,
+                            "y2": 122000.0,
                             "layer": "M1",
                             "net": "D3",
                             "name": "D3",
@@ -2272,9 +2181,9 @@
                             "ports": [
                                 {
                                     "x1": 20800.0,
-                                    "y1": 38000.0,
+                                    "y1": 118000.0,
                                     "x2": 65600.0,
-                                    "y2": 42000.0,
+                                    "y2": 122000.0,
                                     "layer": "M1",
                                     "net": "D3",
                                     "name": "D3",
@@ -2360,10 +2269,10 @@
                                 "xp_in_c2",
                                 "xp_in_b<0>",
                                 "xp_in_b<1>",
-                                "xp_in_b<2>",
-                                "xp_in_b<3>",
                                 "xp_tie2",
-                                "xp_out2"
+                                "xp_out2",
+                                "xfill_pair_b_0",
+                                "xfill_pair_b_1"
                             ],
                             "tap_instances": [
                                 "xstack_pair_b_bot",

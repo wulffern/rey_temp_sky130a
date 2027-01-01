@@ -96,8 +96,9 @@ class REY_TEMP(SidecarCell):
             ("IBC<0>", "M2", 139.84, 28, V, [
                 ("y", 33.7), "M3", ("x", 153.4), "M2", ("y", 67.6),
                 ("x", 154.55)]),
-            #- the output of the amplifier, on the upper plates
-            ("LPI", "M3", 76, 63.2, V, [("x", 77.5), "M5", ("y", 28)]),
+            #- the output of the amplifier, between the rows to the gates of the mirror
+            ("LPI", "M3", 76, 63.2, V, [("x", 77.5), "M5", ("y", 34),
+                                        ("x", 100.7), ("y", 24.25), "M2"]),
             #- the oscillator to the sampler
             ("OSC", "M3", 106.2, 57.6, V, ["M2"] + into(100.8, 8)),
             #- the control pins, from the inverters. The first three tracks are

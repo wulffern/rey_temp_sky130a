@@ -10,13 +10,14 @@ A block of the layout only: the resistors are in the schematic of REYTEMP_BIAS.
      3   two<1>    two<8>   two<14>   one<3>
      2   two<0>    two<9>   two<13>   one<4>
      1   tail<1>   two<10>  two<12>   one<5>
-     0   tail<0>   two<11>  dummy     dummy
+     0   tail<0>   two<11>  z<0>      z<1>
 
 The string goes up the first column, down the next, up the third and down the
 last, from RB0 to VR1, with VD2 between the last two. The links in a column are
-on M1, and those between the columns on M3.
+on M1, and those between the columns on M3. `xr_z` is in series with the
+capacitors on LPZ. No current runs in it, so it is the dummy at the edge too.
 
-Two capacitors stand beside each other above each column: on LPI above the
+Two capacitors stand beside each other above each column: on LPZ above the
 first, with the lower plate on VDD_1V8, and on VD2 above the others.
 """
 from cicpy.core.path import PITCH, pin, tab_lane
@@ -49,12 +50,6 @@ def _links(nets):
             for n in nets]
 
 
-def _dummy(self, entry):
-    "Both ends of the dummy to its own guard ring."
-    self.layout.addConnectivityRoute("M1", "^VSS$", "-|--", "", 1, "",
-                                     r"^xr_dum<\d>$")
-
-
 class _Caps(Stack):
     group = "cap"
     fill = False
@@ -81,17 +76,15 @@ class REYTEMP_RES(SidecarCell):
         paths = _links([f"RB<{k}>" for k in range(6, 12)])
 
     class third(_Res):
-        match = r"^(xr_dum<0>|xr_two<1[2-7]>)$"
-        order = ["xr_dum<0>"] + [f"xr_two<{k}>" for k in range(12, 18)]
+        match = r"^(xr_z<0>|xr_two<1[2-7]>)$"
+        order = ["xr_z<0>"] + [f"xr_two<{k}>" for k in range(12, 18)]
         paths = _links([f"RB<{k}>" for k in range(13, 18)])
-        beforeRoute = _dummy
 
     class one(_Res):
-        match = r"^(xr_dum<1>|xr_one<\d>)$"
-        order = ["xr_dum<1>"] + [f"xr_one<{k}>" for k in range(5, -1, -1)]
+        match = r"^(xr_z<1>|xr_one<\d>)$"
+        order = ["xr_z<1>"] + [f"xr_one<{k}>" for k in range(5, -1, -1)]
         turned = False
         paths = _links([f"RA<{k}>" for k in range(1, 6)])
-        beforeRoute = _dummy
 
     class c0(_Caps):
         match = r"^xc_lpa<[0-3]>$"
@@ -125,15 +118,16 @@ class REYTEMP_RES(SidecarCell):
     def paths(self):
         out = []
         for net, a, b in (("RB<5>", "xlow", "xsecond"),
-                          ("RB<12>", "xsecond", "xthird"),
-                          ("VD2", "xthird", "xone")):
+                          ("RB<12>", "xthird", "xsecond"),
+                          ("VD2", "xthird", "xone"),
+                          ("RZ<1>", "xthird", "xone")):
             out += [dict(net=net, start=(a, net), stop=(b, net), options=TWO,
                          steps=[("up", "M3"), ("movex", pin(b, net, "x"))]),
                     dict(net=net, start=(b, net), stop=(a, net), options=TWO,
                          steps=[("up", "M3"), ("movey", pin(a, net, "y"))])]
         #- the plates: over the height of the string, and across at the pins
         low, high = pin("xlow", "VTAIL", "y"), pin("xlow", "RB<5>", "y")
-        for net, cols in (("LPI", (0, 1)), ("VDD_1V8", (0, 1)),
+        for net, cols in (("LPZ", (0, 1)), ("VDD_1V8", (0, 1)),
                           ("VD2", range(2, 8)), ("VSS", range(2, 8))):
             for k in cols:
                 out += [dict(net=net, start=(f"xc{k}", net),

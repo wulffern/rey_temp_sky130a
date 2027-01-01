@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1798671600
+timestamp 1798758000
 << checkpaint >>
 rect 0 0 1600 6400
 << metal4 >>
@@ -21,7 +21,7 @@ use REYATR_CAPX1 xc_lpa<3> ../REY_ATR_SKY130A
 transform 1 0 0 0 1 4800
 box 0 4800 1600 6400
 << labels >>
-flabel metal4 s 80 4800 1520 4900 0 FreeSans 400 0 0 0 LPI
+flabel metal4 s 80 4800 1520 4900 0 FreeSans 400 0 0 0 LPZ
 port 1 nsew signal bidirectional
 flabel metal3 s 80 0 1520 100 0 FreeSans 400 0 0 0 VDD_1V8
 port 2 nsew power bidirectional

@@ -1,23 +1,21 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1798671600
+timestamp 1798758000
 << checkpaint >>
 rect 0 0 3200 6400
 << locali >>
-rect 0 1000 156 1060
-rect 156 760 544 820
-rect 156 920 544 980
-rect 156 760 216 1060
 rect 514 4920 574 5640
 rect 514 4120 574 4840
 rect 514 3320 574 4040
 rect 514 2520 574 3240
 rect 514 1720 574 2440
+rect 288 760 800 840
+rect 288 920 800 1000
 rect 288 5720 800 5800
 rect 288 1560 800 1640
 rect -96 1000 96 1080
-use REYATR_RES_36C2F0 xr_dum<1> ../REY_ATR_SKY130A
+use REYATR_RES_36C2F0 xr_z<1> ../REY_ATR_SKY130A
 transform 1 0 0 0 1 400
 box 0 400 3200 1200
 use REYATR_RES_36C2F0 xr_one<5> ../REY_ATR_SKY130A
@@ -45,12 +43,16 @@ use REYATR_RES_36CTAPTOPS xstack_one_top ../REY_ATR_SKY130A
 transform 1 0 0 0 1 6000
 box 0 6000 3200 6400
 << labels >>
-flabel locali s 288 5720 800 5800 0 FreeSans 400 0 0 0 VD2
+flabel locali s 288 760 800 840 0 FreeSans 400 0 0 0 LPI
 port 1 nsew signal bidirectional
-flabel locali s 288 1560 800 1640 0 FreeSans 400 0 0 0 VR1
+flabel locali s 288 920 800 1000 0 FreeSans 400 0 0 0 RZ<1>
 port 2 nsew signal bidirectional
+flabel locali s 288 5720 800 5800 0 FreeSans 400 0 0 0 VD2
+port 3 nsew signal bidirectional
+flabel locali s 288 1560 800 1640 0 FreeSans 400 0 0 0 VR1
+port 4 nsew signal bidirectional
 flabel locali s -96 1000 96 1080 0 FreeSans 400 0 0 0 VSS
-port 3 nsew ground bidirectional
+port 5 nsew ground bidirectional
 << properties >>
 string FIXED_BBOX 0 0 3200 6400
 << end >>
