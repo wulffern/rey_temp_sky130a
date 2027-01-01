@@ -13,6 +13,9 @@ PREFIX=
 LIB=REY_TEMP_SKY130A
 CELL=REY_TEMP
 
+#- The gates of the digital block, for LVS. They are not in a schematic
+VERILOG_FILE=../rtl/REYTEMP_CTRL.pnl.v
+
 #- Provide cells you want to check for the lvsall drcall commands
 CELLS = REY_TEMP tt_um_rey_temp_analogicus
 

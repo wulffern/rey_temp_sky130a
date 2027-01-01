@@ -32,3 +32,7 @@ results/
 sim/*/xdut.spi
 sim/tb_rey_temp/design
 *.csv
+sim/tb_ctrl/design
+rtl/librelane/runs/
+# magic copies this block from its gds
+!design/REY_TEMP_SKY130A/REYTEMP_CTRL.gds

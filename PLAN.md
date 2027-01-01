@@ -3,13 +3,14 @@
 Status 2026-12-31: schematics drawn and simulated, and the layout is drawn, with the
 Tiny Tapeout tile. The tile is clean in DRC (magic and KLayout), LVS and antenna, and
 passes the Tiny Tapeout precheck, run on this layout with a stub in Verilog and an
-`info.yaml` from `lelo_temp`. **Nothing is simulated with the parasitics yet.** The
-rows are 32 um:
+`info.yaml` from `lelo_temp`. Corners and mismatch are not simulated with the
+parasitics yet. The rows are 32 um:
 
 | Block | um | What |
 |:--|--:|:--|
 | `REYTEMP_OSC` | 80 x 32 | Two halves, `REYTEMP_CMP`, mirrored, each with its part of the latch |
-| `tt_um_rey_temp_analogicus` | 161 x 111.52 | The tile: `REY_TEMP`, a diode on each input, and the unused outputs tied to VGND |
+| `tt_um_rey_temp_analogicus` | 161 x 111.52 | The tile: `REY_TEMP` and `REYTEMP_CTRL` |
+| `REYTEMP_CTRL` | 88 x 36 | The state machine, from SystemVerilog with LibreLane |
 | `REY_TEMP` | 160.99 x 111.3 | The sensor, with its pins where the tile has them |
 | `REYTEMP_INV` | 17 x 10 | The inverters of the control pins. A block of the layout only |
 | `REYTEMP_BIAS` | 145 x 69 | All of the below, in two rows. The oscillator has its place beside the amplifier |
@@ -22,12 +23,16 @@ rows are 32 um:
 
 ## The top
 
-    .                       | sampler | inverters |            | VDD | VSS
+    REYTEMP_CTRL              | sampler | inverters |          | VDD | VSS
     amplifier, in the bias  | oscillator                       |     |
     the rest of the bias                                       |     |
 
-- **The flip-flops are 15 um from the timing capacitors.** That takes 15 % more wire
-  than the shortest placement, 522 um and not 452 um, which has them right above.
+- **The state machine has the space above the amplifier**, 88 x 36 um, and is 90 %
+  full. The sampler had to move to the right for it, and is 12 um above the timing
+  capacitors. Before that it was 15 um away.
+- **The wires from the input pins go over the sampler on met4** to the right side of
+  the state machine. Each pin further to the left turns at a higher level, so they do
+  not cross.
 - **The amplifier and the oscillator fill the width of the tile.** The guard ring at
   the right edge is 0.22 um narrower for that, in `REYTEMP_EDGE_*`, made by
   `py/gen_edge.py` from the cells of `rey_atr`. Run it again if those change.
@@ -74,6 +79,24 @@ rows are 32 um:
   for VDD_1V8 and one on the lower for VSS, with the outline of the guard ring,
   `addGuardBar` in cicpy.
 
+## The state machine
+
+`rtl/REYTEMP_CTRL.sv`. `make` in `rtl/` checks it, runs LibreLane and puts the
+layout in `design/`, and `sim/tb_ctrl` has the test bench, for the RTL and the gates.
+
+- With AUTO low the sensor is controlled by the pins, as before.
+- SEL_REF is a pin in both cases, so one measurement gives fa or fb. Two results at
+  the same time take 3480 um2, and there is room for 2600.
+- It keeps the plain mean over SWAP, not the geometric one in `py/rey_temp.py`. With
+  4 % mismatch in the model that is 0.1 C, and it goes with the square.
+- The bit from the sampler is taken on the falling edge, since the two have the same
+  clock but not the same clock tree.
+- The outputs stand still during a measurement.
+- It has the small standard cells, which LibreLane leaves out by default. Without
+  them it is 25 % larger and does not fit.
+- Magic copies the block from `REYTEMP_CTRL.gds`. When it writes the cells itself it
+  adds small shapes between them, and two of those break a rule.
+
 ## Area
 
 It must fit in a Tiny Tapeout 1x1 tile, 161 x 111.52 um = 17955 um2. The sum of
@@ -94,7 +117,7 @@ tile.
 
 ## Next
 
-1. Extraction, and one typical run on it, to see that it works.
+1. The noise of the state machine in the oscillator, on the extracted tile.
 2. Corners and mismatch on the extracted layout, with sf at 1.7 V and -40 C.
 3. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
    put the new numbers in the README.
@@ -118,6 +141,19 @@ and 5 nA at 25 C. High threshold pmos in the logic would give about 0.03 uA.
 
 The flip-flops of `REYTEMP_SD` have no reset, so an operating point can put them at
 half the supply, with a large current. Use a transient, with some clocks first.
+
+## The extracted layout, typical, 2027-01-01
+
+The sensor alone, before the state machine, with capacitance and no resistance.
+
+| | Schematic | Layout |
+|:--|--:|--:|
+| Error, -40 to 125 C, with its own fit | +-0.05 C | +-0.02 C |
+| The same, calibrated at 25 C | -0.09 to +0.02 C | 0 to +0.05 C |
+| Frequency at 25 C, SEL_REF low / high | 2.54 / 4.30 MHz | 2.22 / 3.77 MHz |
+
+The fit for the layout is K = 1.270 and POLY = [738.17, -18.16]. It is not in
+`py/rey_temp.py` yet, since the sampler has moved after this. A run takes 6 minutes.
 
 ## Simulations on 2026-12-31
 

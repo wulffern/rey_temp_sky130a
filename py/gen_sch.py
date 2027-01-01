@@ -364,10 +364,24 @@ def top():
     return s
 
 
-#- REY_TEMP pin: Tiny Tapeout pin
-TT = {"PWRUP_1V8": "ui_in[0]", "SEL_REF_1V8": "ui_in[1]",
-      "CHOP_1V8": "ui_in[2]", "SWAP_1V8": "ui_in[3]", "SD_1V8": "ui_in[4]",
-      "CK_1V8": "clk", "OSC_TEMP_1V8": "uo_out[0]", "BS_1V8": "uo_out[1]"}
+#- in the order of rtl/REYTEMP_CTRL.pnl.v, since a netlist goes by position
+CTRL = [("auto_i", "in"), ("bs", "in"), ("busy", "out"), ("chop", "out"),
+        ("chop_i", "in"), ("clk", "in"), ("done", "out"), ("long_i", "in"),
+        ("pwrup", "out"), ("pwrup_i", "in"), ("rst_n", "in"), ("sd", "out"),
+        ("sd_i", "in"), ("start_i", "in"), ("swap", "out"), ("swap_i", "in"),
+        ("VPWR", "in"), ("VGND", "in"), ("data[7:0]", "out"),
+        ("mon[3:0]", "out"), ("oe[7:0]", "out")]
+
+
+def ctrl(out):
+    """The symbol of REYTEMP_CTRL, which has no schematic but Verilog."""
+    Sheet("REYTEMP_CTRL", CTRL, SEARCH, "").write(out)
+    (Path(out) / "REYTEMP_CTRL.sch").unlink()
+    sym = Path(out) / "REYTEMP_CTRL.sym"
+    pins = " ".join("@@" + name for name, _ in CTRL)
+    sym.write_text(sym.read_text()
+                   .replace("type=subcircuit", "type=primitive")
+                   .replace("@pinlist @symname", f"{pins} @symname"))
 
 
 def tt():
@@ -376,21 +390,24 @@ def tt():
                   ("ui_in[7:0]", "in"), ("uio_in[7:0]", "in"), ("ena", "in"),
                   ("rst_n", "in"), ("clk", "in"), ("uo_out[7:0]", "out"),
                   ("uio_out[7:0]", "out")], SEARCH,
-              f"{c}: REY_TEMP in a Tiny Tapeout tile")
-    cell(s, "REY_TEMP", "x1", -1000, -400,
-         **{VDD: "VDPWR", VSS: "VGND"}, **TT)
-    s.text("Antenna diodes on the inputs", -1400, -200)
-    for i, n in enumerate(n for n in TT.values() if n[:2] != "uo"):
-        s.inst("sky130_fd_pr/diode.sym", f"D{i}", -1300 + 220*i, -70,
-               "model=diode_pw2nd_05v5 area=2.025e11 perim=1.8e6 "
-               "spiceprefix=X", d0="VGND", d1=n)
-    s.text("Outputs nothing drives, tied low through a metal resistor each",
+              f"{c}: REY_TEMP and its control in a Tiny Tapeout tile")
+    cell(s, "REYTEMP_CTRL", "x2", -1100, -300, VPWR="VDPWR", VGND="VGND",
+         pwrup_i="ui_in[0]", chop_i="ui_in[2]", swap_i="ui_in[3]",
+         sd_i="ui_in[4]", auto_i="ui_in[5]", start_i="ui_in[6]",
+         long_i="ui_in[7]", clk="clk", rst_n="rst_n", bs="uo_out[1]",
+         busy="uo_out[2]", done="uo_out[3]", pwrup="PWRUP", chop="CHOP",
+         swap="SWAP", sd="SD", **{"mon[3:0]": "uo_out[7:4]",
+                                  "data[7:0]": "uio_out[7:0]",
+                                  "oe[7:0]": "uio_oe[7:0]"})
+    cell(s, "REY_TEMP", "x1", -400, -300, **{VDD: "VDPWR", VSS: "VGND"},
+         PWRUP_1V8="PWRUP", SEL_REF_1V8="ui_in[1]", CHOP_1V8="CHOP",
+         SWAP_1V8="SWAP", SD_1V8="SD", CK_1V8="clk",
+         OSC_TEMP_1V8="uo_out[0]", BS_1V8="uo_out[1]")
+    s.text("Antenna diode. The other inputs have theirs in REYTEMP_CTRL",
            -1400, 80)
-    for i, (n, w) in enumerate([("uio_oe[7:0]", 8), ("uio_out[7:0]", 8),
-                                ("uo_out[7:2]", 6)]):
-        s.inst("sky130_fd_pr/res_generic_m4.sym", bus(f"R{i}", w),
-               -1300 + 300*i, 250,
-               "W=0.3 L=0.3 model=res_generic_m4 mult=1", P=n, M="VGND")
+    s.inst("sky130_fd_pr/diode.sym", "D0", -1300, 210,
+           "model=diode_pw2nd_05v5 area=2.025e11 perim=1.8e6 spiceprefix=X",
+           d0="VGND", d1="ui_in[1]")
     return s
 
 
@@ -402,6 +419,7 @@ def main():
     #- the bottom cells first: a sheet reads the symbols of its children
     for f in (ota, pnp, bip, tappd, bias, cmp, osc, sd, top):
         f().write(str(out))
+    ctrl(str(out))
     tt().write(str(out), symbol=False)
 
 

@@ -1,11 +1,11 @@
 """REY_TEMP: the top, 161 x 110 um, for a Tiny Tapeout tile.
 
-    .                       | sampler | inverters |            | VDD | VSS
+    (room for REYTEMP_CTRL)    | sampler | inverters |         | VDD | VSS
     amplifier, in the bias  | oscillator                       |     |
     the rest of the bias                                       |     |
 
-The sampler is where the flip-flops are 15 um from the timing capacitors, which
-takes 15 % more wire than the shortest there is.
+The sampler stands to the right, so that the state machine of the tile gets one
+piece of space above the amplifier. It is 12 um above the timing capacitors.
 """
 from cicpy.core.rect import Rect
 from cicpy.sidecar import Block, SidecarCell, Stack
@@ -45,8 +45,8 @@ class REY_TEMP(SidecarCell):
 
     #- (block, x, y) in um, of the first metal of the block from the corner of
     #- the tile. The oscillator is on the last guard ring of the amplifier
-    PLACE = [("xbias", 0, 0.2), ("xosc", 80.22, 37.2), ("xsd", 64.5, 80.2),
-             ("xinv", 93.5, 80.2)]
+    PLACE = [("xbias", 0, 0.2), ("xosc", 80.22, 37.2), ("xsd", 96, 80.2),
+             ("xinv", 123.6, 80.2)]
 
     def afterPlace(self, layout):
         super().afterPlace(layout)
@@ -69,11 +69,14 @@ class REY_TEMP(SidecarCell):
     T = [69.9 + 0.8 * k for k in range(13)]
     LOGIC = ["M4", ("y", 80.2)]
     TOP = ("y", 110.4)
-    #- the pins of the tile, from the right in the Tiny Tapeout template, see
-    #- tt_um_rey_temp_analogicus.py for where the sensor is in the tile
+    #- the outputs go all the way up to the tile's pins uo_out[0] and uo_out[1],
+    #- see tt_um_rey_temp_analogicus.py for where the sensor is in the tile
     PINS = {net: 146.135 - 2.76 * k for net, k in (
-        ("CK_1V8", 1), ("PWRUP_1V8", 3), ("SEL_REF_1V8", 4), ("CHOP_1V8", 5),
-        ("SWAP_1V8", 6), ("SD_1V8", 7), ("OSC_TEMP_1V8", 19), ("BS_1V8", 20))}
+        ("OSC_TEMP_1V8", 19), ("BS_1V8", 20))}
+    #- the inputs, on M4 at the edge of the block they go to
+    INPUTS = {"PWRUP_1V8": (130, 89.62), "SEL_REF_1V8": (126.8, 89.62),
+              "CHOP_1V8": (133.2, 89.62), "SWAP_1V8": (136.4, 89.62),
+              "SD_1V8": (114.4, 80), "CK_1V8": (116, 80)}
 
     def wires(self):
         V, H, T, LOGIC, TOP, x = (self.V, self.H, self.T, self.LOGIC, self.TOP,
@@ -96,48 +99,38 @@ class REY_TEMP(SidecarCell):
             #- the output of the amplifier, on the upper plates
             ("LPI", "M3", 76, 63.2, V, [("x", 77.5), "M5", ("y", 28)]),
             #- the oscillator to the sampler
-            ("OSC", "M3", 106.2, 57.6, V, ["M2"] + into(69.3, 0)),
-            #- the control pins, from the inverters
+            ("OSC", "M3", 106.2, 57.6, V, ["M2"] + into(100.8, 8)),
+            #- the control pins, from the inverters. The first three tracks are
+            #- the only ones below the state machine
             ("PWRUP_B", "M3", 45, 61.2, V, [
-                "M2", ("y", T[1]), "M3", ("x", 114), "M2", ("y", 41.2), "M3",
+                "M2", ("y", T[0]), "M3", ("x", 114), "M2", ("y", 41.2), "M3",
                 ("x", 118)]),
-            ("PWRUP_B", "M3", 95.1, T[1], V, LOGIC),
-            ("CHOP_B", "M2", 73.66, 64.8, V, into(107.9, 2)),
-            ("CHOP_N", "M2", 74.56, 61, V, [("x", 74.25)] + into(106.3, 3)),
-            ("SEL_N", "M2", 88.96, 18.4, V, into(98.3, 4)),
-            ("SWAP_B", "M2", 89.66, 28.4, V, into(109.5, 5)),
-            ("SWAP_N", "M2", 90.56, 24.4, V, into(104.7, 6)),
+            ("PWRUP_B", "M3", 114, T[0], V, [("x", 125.2)] + LOGIC),
+            ("CHOP_B", "M2", 73.66, 64.8, V, into(138, 1)),
+            ("CHOP_N", "M2", 74.56, 61, V, [("x", 74.25)] + into(136.4, 2)),
+            ("SEL_N", "M2", 88.96, 18.4, V, into(128.4, 3)),
+            ("SWAP_B", "M2", 89.66, 28.4, V, into(139.6, 4)),
+            ("SWAP_N", "M2", 90.56, 24.4, V, into(134.8, 5)),
             ("SEL_B", "M1", 88.96, 4, V, ["M2", ("y", 5.4), "M3", ("x", 94.9),
-                                          "M2"] + into(93.5, 7)),
-            ("PWRUP_N", "M3", 91.2, 34.45, V, ["M2"] + into(96.7, 8)),
+                                          "M2"] + into(123.6, 6)),
+            ("PWRUP_N", "M3", 91.2, 34.45, V, ["M2"] + into(126.8, 7)),
             ("PWRUP_N", "M2", 91.2, 45.2, V, ["M3"]),
-            #- the pins of the tile
-            ("CK_1V8", "M5", x["CK_1V8"], 110.4, V, [
-                ("y", T[9]), "M3", ("x", 84.5)] + LOGIC),
-            ("SD_1V8", "M5", x["SD_1V8"], 110.4, V, [
-                ("y", T[10]), "M3", ("x", 82.9)] + LOGIC),
-            ("OSC_TEMP_1V8", "M4", 81.3, 80.2, V, [
-                ("y", T[11]), "M3", ("x", 92.3), "M5", ("y", 109.4),
-                ("x", x["OSC_TEMP_1V8"]), TOP]),
-            ("BS_1V8", "M4", 86.1, 80.2, V, [
+            #- the outputs
+            ("OSC_TEMP_1V8", "M4", 112.8, 80.2, V, [
+                ("y", T[9]), "M3", ("x", x["OSC_TEMP_1V8"]), "M5", TOP]),
+            ("BS_1V8", "M4", 117.6, 80.2, V, [
                 ("y", T[12]), "M3", ("x", x["BS_1V8"]), "M5", TOP]),
-        ] + [
-            (net, "M5", x[net], 110.4, V, [("y", y), "M3", ("x", to), "M4",
-                                           ("y", 89.7)])
-            for net, y, to in (("PWRUP_1V8", 91, 99.9),
-                               ("SEL_REF_1V8", 91.8, 96.7),
-                               ("CHOP_1V8", 92.6, 103.1),
-                               ("SWAP_1V8", 93.4, 106.3))]
+        ]
 
     #- the supplies: (net, layer, x1, y1, x2, y2), and where a bar meets the
     #- wide wire of its net, on M5 to the right
-    BARS = [("VDD_1V8", "M5", 149, 2, 153.5, 109.1),
-            ("VSS", "M5", 155, 2, 159.5, 109.1),
+    BARS = [("VDD_1V8", "M5", 149, 2, 153.5, 110.6),
+            ("VSS", "M5", 155, 2, 159.5, 110.6),
             ("VSS", "M3", 95, 0.2, 159.5, 1.4),
             ("VDD_1V8", "M3", 143, 30.6, 153.5, 31.8),
-            ("VSS", "M2", 88, 80, 159.5, 80.96),
-            ("VDD_1V8", "M2", 109, 88.96, 153.5, 89.92),
-            ("VDD_1V8", "M2", 88, 108.16, 153.5, 109.12)]
+            ("VSS", "M2", 119, 80, 159.5, 80.96),
+            ("VDD_1V8", "M2", 139, 88.96, 153.5, 89.92),
+            ("VDD_1V8", "M2", 119, 108.16, 153.5, 109.12)]
     VIAS = [("VSS", "M3", 157.25, 37.6), ("VSS", "M2", 157.25, 80.48),
             ("VDD_1V8", "M3", 151.25, 68), ("VDD_1V8", "M3", 151.25, 31.2),
             ("VDD_1V8", "M2", 151.25, 89.44), ("VDD_1V8", "M2", 151.25, 108.64)]
@@ -169,5 +162,8 @@ class REY_TEMP(SidecarCell):
         for net, x in self.PINS.items():
             layout.updatePort(net, self.rect(layout, net, "M5", x - 0.15, 109.9,
                                              x + 0.15, 110.4))
+        for net, (x, y) in self.INPUTS.items():
+            layout.updatePort(net, self.rect(layout, net, "M4", x - 0.15, y,
+                                             x + 0.15, y + 0.3))
         for bar in self.BARS[:2]:
             layout.updatePort(bar[0], self.rect(layout, *bar))

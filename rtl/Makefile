@@ -13,8 +13,7 @@ layout:
 	python3 librelane/pins.py librelane/pins.def
 	librelane --pdk sky130A --pdk-root ${PDK_ROOT} --manual-pdk --run-tag last --overwrite librelane/config.yaml
 	cp ${RUN}/final/pnl/${NAME}.pnl.v ${NAME}.pnl.v
-	perl -pe 's#^(use sky130_\S+ +\S+) *$$#$$1 \$$PDKPATH/libs.ref/sky130_fd_sc_hd/mag#' \
-		${RUN}/final/mag/${NAME}.mag > ../design/REY_TEMP_SKY130A/${NAME}.mag
+	python3 librelane/mag.py ${RUN}/final ${NAME} ../design/REY_TEMP_SKY130A
 
 gates:
 	${MAKE} -C ../sim/tb_ctrl gates

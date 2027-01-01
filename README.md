@@ -13,7 +13,7 @@ A temperature sensor where the microcontroller chooses between low power and
 high accuracy. It is based on
 [lelo_temp](https://github.com/wulffern/lelo_temp_sky130a).
 
-**The layout is drawn, but not simulated with its parasitics yet**, see
+**The layout is drawn, and simulated with its parasitics in the typical corner only**, see
 [PLAN.md](PLAN.md). The numbers on this page are from the schematic, before the
 switches got a low threshold.
 
@@ -44,6 +44,33 @@ and the last sample. The clock must be more than twice the oscillator frequency,
 16 MHz is enough. [py/rey_temp.py](py/rey_temp.py) has the filter, the mean
 values, the conversion to temperature and the calibration.
 
+## The state machine
+
+The MCU can leave the work to the chip. Set `AUTO`, choose `SEL_REF`, and raise
+`START`. The chip powers up the sensor, measures in the four states of `CHOP` and
+`SWAP`, weighs the bits with the triangle, and powers down. `DONE` goes high after
+0.14 ms with a 16 MHz clock. With `LONG` it runs all of it 16 times, in 2.3 ms.
+
+Keep `START` high, and read the result one byte at a time. `CHOP` and `SWAP` choose
+the byte:
+
+| `CHOP` | `SWAP` | `uio[7:0]` |
+|:-:|:-:|:--|
+| 0 | 0 | bits 7 to 0 |
+| 0 | 1 | bits 15 to 8 |
+| 1 | 0 | bits 21 to 16 |
+
+Lower `START`, and the next measurement can begin. Keep `SEL_REF` and `LONG` still
+while `BUSY` is high. The frequency is
+
+$$ f = \frac{result}{65792 N}\frac{f_{clk}}{2} $$
+
+where N is 4, or 64 with `LONG`. The clock should be at least 12 MHz, and at most
+32 MHz, so that the 64 clocks before each window are 2 us or more.
+
+With `AUTO` low, the pins control the sensor directly. The code is
+[rtl/REYTEMP_CTRL.sv](rtl/REYTEMP_CTRL.sv).
+
 ## Low power or high accuracy
 
 The noise is flicker noise up to about 60 kHz, so a longer measurement in one
@@ -71,6 +98,8 @@ eight states now and then, and use the difference to correct the short ones.
 | Schematics | `design/REY_TEMP_SKY130A/`, drawn by `py/gen_sch.py` |
 | Verilog model | `design/REY_TEMP_SKY130A/REY_TEMP.v` |
 | What the MCU does | `py/rey_temp.py` |
+| State machine, and its LibreLane setup | `rtl/` |
+| Test bench of the state machine | `sim/tb_ctrl/` |
 | Accuracy and bitstream | `sim/REY_TEMP/` |
 | Loop stability and noise | `sim/REYTEMP_BIAS/` |
 | Verilog testbench, error against time | `sim/tb_rey_temp/` |
@@ -87,8 +116,16 @@ eight states now and then, and use the difference to correct the short ones.
 | SWAP_1V8 | Input | ui[3] | Swap the mirror transistors |
 | SD_1V8 | Input | ui[4] | Low: oscillator out. High: bitstream out |
 | CK_1V8 | Input | clk | Sampling clock |
+| AUTO | Input | ui[5] | The state machine controls the sensor |
+| START | Input | ui[6] | Start a measurement. Low again after the result is read |
+| LONG | Input | ui[7] | 16 rounds |
+| RST_N | Input | rst_n | Reset of the state machine, active low |
 | OSC_TEMP_1V8 | Output | uo[0] | Oscillator |
 | BS_1V8 | Output | uo[1] | Bitstream |
+| BUSY | Output | uo[2] | A measurement is going on |
+| DONE | Output | uo[3] | The result is ready |
+| MON | Output | uo[5:4] | CHOP and SWAP, as the sensor gets them |
+| DATA | Output | uio[7:0] | One byte of the result |
 
 # Key parameters
 
