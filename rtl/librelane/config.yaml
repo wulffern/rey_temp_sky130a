@@ -1,0 +1,54 @@
+# LibreLane configuration of REYTEMP_CTRL. Run it with make in rtl/
+DESIGN_NAME: REYTEMP_CTRL
+VERILOG_FILES: dir::../REYTEMP_CTRL.sv
+CLOCK_PORT: clk
+CLOCK_PERIOD: 20
+PNR_SDC_FILE: dir::REYTEMP_CTRL.sdc
+SIGNOFF_SDC_FILE: dir::REYTEMP_CTRL.sdc
+
+SYNTH_EXCLUDED_CELL_FILE: dir::no_synth.cells
+
+# 13 rows, which is the height over the amplifier in the tile. The rows start at a
+# multiple of 2.72 um and the tracks count from the corner in 0.68 um
+FP_SIZING: absolute
+DIE_AREA: [0, 2.04, 88.32, 38.42]
+CORE_AREA: [0.92, 2.72, 87.4, 38.08]
+FP_DEF_TEMPLATE: dir::pins.def
+PL_TARGET_DENSITY_PCT: 90
+# The inputs come from Tiny Tapeout's own buffers
+DESIGN_REPAIR_BUFFER_INPUT_PORTS: false
+PL_RESIZER_HOLD_SLACK_MARGIN: 0.05
+GRT_RESIZER_HOLD_SLACK_MARGIN: 0.05
+# The antenna diodes of the inputs of the tile
+DIODE_ON_PORTS: in
+# A small clock tree for 45 flip-flops
+CTS_ROOT_BUFFER: sky130_fd_sc_hd__clkbuf_4
+CTS_CLK_BUFFERS: [sky130_fd_sc_hd__clkbuf_4, sky130_fd_sc_hd__clkbuf_2]
+SYNTH_STRATEGY: AREA 0
+
+# The straps stand between the pins at the top. Met5 is not for a tile
+RT_MAX_LAYER: met4
+PDN_MULTILAYER: false
+PDN_VWIDTH: 1.2
+PDN_VSPACING: 1.56
+PDN_VOFFSET: 9.9
+PDN_VPITCH: 40
+VDD_PIN: VPWR
+GND_PIN: VGND
+
+# The PDK has these under other names than LibreLane 3.0.19 reads
+DEFAULT_CORNER: nom_tt_025C_1v80
+LIB:
+  "*_tt_025C_1v80": pdk_dir::libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+  "*_ff_n40C_1v95": pdk_dir::libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib
+  "*_ss_100C_1v60": pdk_dir::libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib
+
+# No pads in a block. Magic cannot read all of their shapes
+PAD_GDS: []
+PAD_LEFS: []
+PAD_LIBS: {}
+PAD_VERILOG_MODELS: []
+PAD_CDLS: []
+
+# make kdrc in work/ does this, on the block and on the tile
+RUN_KLAYOUT_DRC: false

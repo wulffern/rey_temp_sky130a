@@ -37,6 +37,14 @@ def frequency(bits, fs):
     return rate(bits, fs)/2
 
 
+def from_ctrl(result, fs, long=0, window=512):
+    """Oscillator frequency from the three bytes of REYTEMP_CTRL. It adds up the
+    windows of the four states of CHOP and SWAP, 16 times with LONG. The sum of
+    the weights in a window is 2(1 + 2 + .. + window/2)."""
+    states = 64 if long else 4
+    return np.asarray(result, float)/(states*window/2*(window/2 + 1))*fs/2
+
+
 def combine(f):
     """One frequency from f[chop][swap]. The amplifier offset adds to a voltage,
     so its mean is the plain one. The mirror error is a ratio that turns
