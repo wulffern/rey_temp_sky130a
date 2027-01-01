@@ -12,7 +12,8 @@
 * OPTIONS
 *-----------------------------------------------------------------
 .option TNOM=27 GMIN=1e-12 reltol=1e-4 method=gear
-.options sparse
+*- KLU is 30 times faster on the extracted netlist, with the same waveforms.
+.options klu
 
 *-----------------------------------------------------------------
 * PARAMETERS
@@ -25,20 +26,21 @@
 *- The MCU steps through the eight states without a power down between them.
 *- a: SEL_REF 0, b: SEL_REF 1, then CHOP and SWAP
 *-      2u  a00
-*-      7u  a10
-*-     12u  a11
-*-     17u  a01
-*-     22u  b01
-*-   25.5u  b11
-*-     29u  b10
-*-   32.5u  b00
+*-      8u  a10
+*-     14u  a11
+*-     20u  a01
+*-     26u  b01
+*-   29.5u  b11
+*-     33u  b10
+*-   36.5u  b00
+*- Room for four periods 1.9 us after the pins changed, at the lowest frequency.
 VSS  VSS  0     dc 0
 *- To 0, not to VSS: with VSS here ngspice can end up with tiny time steps.
 VDD  VDD_1V8  0  pwl 0 0 10n {AVDD}
 VPWR PWRUP_1V8 VSS pwl 0 0 2u 0 2.001u {AVDD}
-VSEL SEL_REF_1V8 VSS pwl 0 0 22u 0 22.001u {AVDD}
-VCHO CHOP_1V8 VSS pwl 0 0 7u 0 7.001u {AVDD} 17u {AVDD} 17.001u 0 25.5u 0 25.501u {AVDD} 32.5u {AVDD} 32.501u 0
-VSWA SWAP_1V8 VSS pwl 0 0 12u 0 12.001u {AVDD} 29u {AVDD} 29.001u 0
+VSEL SEL_REF_1V8 VSS pwl 0 0 26u 0 26.001u {AVDD}
+VCHO CHOP_1V8 VSS pwl 0 0 8u 0 8.001u {AVDD} 20u {AVDD} 20.001u 0 29.5u 0 29.501u {AVDD} 36.5u {AVDD} 36.501u 0
+VSWA SWAP_1V8 VSS pwl 0 0 14u 0 14.001u {AVDD} 33u {AVDD} 33.001u 0
 VSD  SD_1V8 VSS dc 0
 VCK  CK_1V8 VSS dc 0
 
@@ -52,6 +54,9 @@ VCK  CK_1V8 VSS dc 0
 *----------------------------------------------------------------
 .save v(pwrup_1v8) v(sel_ref_1v8) v(chop_1v8) v(osc_temp_1v8) v(bs_1v8)
 .save i(vdd)
+#ifdef Lay
+.save v(xdut.xbias.xbias0.lpi) v(xdut.xbias.xbias0.xbip.vd2)
+#endif
 #ifdef Sch
 .save v(xdut.vc) v(xdut.lpi) v(xdut.xbias0.vr1) v(xdut.xbias0.vd2)
 .save v(xdut.it) v(xdut.xosc0.xcmp_a0.vt) v(xdut.xosc0.xcmp_b0.vt)
@@ -71,7 +76,7 @@ unset askquit
 set fend = .raw
 foreach vtemp {temperatures}
   option temp=$vtemp
-  tran 1n 36u
+  tran 1n 40u
   write {cicname}_T$vtemp$fend
 end
 quit
