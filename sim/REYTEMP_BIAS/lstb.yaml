@@ -2,7 +2,7 @@ pm:
   src: pm
   desc: Phase margin
   typ: 60
-  min: 40
+  min: 45
   max: 90
   scale: 1
   digits: 1

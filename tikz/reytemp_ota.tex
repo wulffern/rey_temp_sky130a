@@ -1,0 +1,102 @@
+% REYTEMP_OTA: current mirror OTA with choppers.
+%
+% This is also the source of the schematic: py/gen_sch.py places every
+% transistor and wire where it is here. What is left out here, such as bulks and
+% power down, is listed there.
+  % input pair on a diode connected load each
+  \draw (0,0) \vground \lvnmos{M3}{};
+  \draw (3.2,0) \vground \lvmnmos{M4}{};
+  \draw (0,1.6) -- (0,2.0) -- (0,2.4);
+  \draw (3.2,1.6) -- (3.2,2.0) -- (3.2,2.4);
+  \draw (0,2.4) \lvpmos{M1}{$G_A$};
+  \draw (3.2,2.4) \lvmpmos{M2}{$G_B$};
+  \draw (0,4.0) -- (0,4.4) -- (1.6,4.4) -- (3.2,4.4) -- (3.2,4.0);
+  \draw (1.6,4.4) -- (1.6,4.9) \portIn{$V_{TAIL}$};
+
+  % mirrored 4:1 to the output branches
+  \draw (-3.2,0) \vground \lvmnmos{M5}{};
+  \draw (6.4,0) \vground \lvnmos{M6}{};
+  \draw (-2.22,0.8) -- (-0.98,0.8) -- (-0.98,2.0) -- (0,2.0);
+  \draw (5.42,0.8) -- (4.18,0.8) -- (4.18,2.0) -- (3.2,2.0);
+
+  % the output branches, with a mirror at the top
+  \draw (-3.2,1.6) -- (-3.2,5.4) -- (-3.2,7.4);
+  \draw (6.4,1.6) -- (6.4,6.2) -- (6.4,7.4);
+  \draw (-3.2,7.4) \lvmpmos{M7}{};
+  \draw (-3.2,9.0) \vsupply;
+  \draw (6.4,7.4) \lvpmos{M8}{};
+  \draw (6.4,9.0) \vsupply;
+  \draw (-2.22,8.2) -- (1.6,8.2) -- (5.42,8.2);
+  \draw (1.6,8.2) -- (1.6,7.6) \portIn{$V_{BP}$};
+
+  % output chopper: one branch drives the gates, the other is the output
+  \draw (8.6,5.0) rectangle (10.2,6.6);
+  \draw[dashed] (8.6,5.4) -- (10.2,6.2);
+  \draw[dashed] (8.6,6.2) -- (10.2,5.4);
+  \node[anchor=south] at (9.4,6.65) {CHOP};
+  \draw (-3.2,5.4) -- (8.6,5.4);
+  \draw (6.4,6.2) -- (8.6,6.2);
+  \draw (10.2,5.4) -- (10.8,5.4) \portmIn{$V_{BP}$};
+  \draw (10.2,6.2) -- (11.2,6.2) -- (11.8,6.2) \portmIn{$V_O$};
+  \draw (11.2,6.2) \vcapacitor{$5C$};
+  \draw (11.2,7.8) \vsupply;
+
+  % input chopper
+  \draw (-9.0,2.4) rectangle (-7.4,4.0);
+  \draw[dashed] (-9.0,3.6) -- (-7.4,2.8);
+  \draw[dashed] (-9.0,2.8) -- (-7.4,3.6);
+  \node[anchor=south] at (-8.2,4.05) {CHOP};
+  \draw (-9.0,3.6) -- (-9.6,3.6) \portIn{$V_{IN}$};
+  \draw (-9.0,2.8) -- (-9.6,2.8) \portIn{$V_{IP}$};
+  \draw (-7.4,3.6) -- (-6.8,3.6) \portmIn{$G_A$};
+  \draw (-7.4,2.8) -- (-6.8,2.8) \portmIn{$G_B$};
+
+  % cascode bias, which follows the tail current
+  \draw (13.6,0) \vground \lvmnmos{M11}{};
+  \draw (13.6,1.6) -- (13.6,2.0);
+  \draw (12,2.4) -- (12,2.0) -- (13.6,2.0) -- (14.58,2.0) -- (15.2,2.0) -- (15.2,2.4);
+  \draw (12,2.4) \lvpmos{M9}{$G_A$};
+  \draw (15.2,2.4) \lvmpmos{M10}{$G_B$};
+  \draw (12,4.0) -- (12,4.4) -- (13.6,4.4) -- (15.2,4.4) -- (15.2,4.0);
+  \draw (13.6,4.4) -- (13.6,4.9) \portIn{$V_{TAIL}$};
+  \draw (19.2,0) \vground \lvnmos{M12}{};
+  \draw (18.22,0.8) -- (14.58,0.8) -- (14.58,2.0);
+  \draw (19.2,1.6) -- (19.2,2.2) -- (19.2,2.8);
+  \draw (19.2,2.8) \lvpmos{M13}{};
+  \draw (19.2,4.4) \vsupply;
+  \draw (18.22,3.6) -- (18.22,2.2) -- (19.2,2.2) -- (22.4,2.2) -- (23.0,2.2) \portmIn{$V_{CP}$};
+  \draw (22.4,2.2) \vcapacitor{$3C$};
+  \draw (22.4,3.8) \vsupply;
+
+  % junctions
+  \fill (0,2) circle (0.075);
+  \fill (3.2,2) circle (0.075);
+  \fill (-0.98,0.8) circle (0.075);
+  \fill (4.18,0.8) circle (0.075);
+  \fill (1.6,4.4) circle (0.075);
+  \fill (1.6,8.2) circle (0.075);
+  \fill (-3.2,5.4) circle (0.075);
+  \fill (6.4,6.2) circle (0.075);
+  \fill (11.2,6.2) circle (0.075);
+  \fill (13.6,2) circle (0.075);
+  \fill (14.58,2) circle (0.075);
+  \fill (14.58,0.8) circle (0.075);
+  \fill (13.6,4.4) circle (0.075);
+  \fill (19.2,2.2) circle (0.075);
+  \fill (22.4,2.2) circle (0.075);
+
+  % names and sizes, in units
+  \node[anchor=west, scale=0.8] at (0.3,3.2) {M1, 2};
+  \node[anchor=east, scale=0.8] at (2.9,3.2) {M2, 2};
+  \node[anchor=west, scale=0.8] at (0.3,0.8) {M3, 4};
+  \node[anchor=east, scale=0.8] at (2.9,0.8) {M4, 4};
+  \node[anchor=east, scale=0.8] at (-3.5,0.8) {M5, 1};
+  \node[anchor=west, scale=0.8] at (6.7,0.8) {M6, 1};
+  \node[anchor=east, scale=0.8] at (-3.5,8.2) {M7, 1};
+  \node[anchor=west, scale=0.8] at (6.7,8.2) {M8, 1};
+  \node[anchor=west, scale=0.8] at (12.3,3.2) {M9, 1};
+  \node[anchor=east, scale=0.8] at (14.9,3.2) {M10, 1};
+  \node[anchor=east, scale=0.8] at (13.3,0.8) {M11, 1};
+  \node[anchor=west, scale=0.8] at (19.5,0.8) {M12, 3};
+  \node[anchor=west, scale=0.8] at (19.5,3.6) {M13, 6 in series};
+

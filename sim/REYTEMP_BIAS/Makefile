@@ -15,6 +15,10 @@ typical: netlist
 etc: netlist
 	cicsim run --threads ${THREADS} --name ${VIEW}_etc ${TB} ${OPT} ${VIEW} "Ma,Mb" Gt "Kss,Kff" "Tl,Th" "Vl,Vh"
 
+#- Phase margin in all corners, VIEW=Lay for the layout
+pm:
+	python3 pm.py --view ${VIEW}
+
 #- Flicker noise per group of transistors, and what is left after averaging
 noise:
 	cd ../../work && make xsch CELL=REY_TEMP

@@ -53,6 +53,9 @@ def ngspice(name, deck):
     #- the netlist ends in .end, which would end the deck
     (OUT / NET.name).write_text(re.sub(r"(?m)^\.end\s*$", "", NET.read_text()))
     (OUT / f"{name}.cir").write_text(deck)
+    #- or a run that fails would leave the results of the last one
+    for old in (OUT / f"{name}.raw", OUT / f"{name}.dat"):
+        old.unlink(missing_ok=True)
     r = subprocess.run(["ngspice", "-b", f"{name}.cir"], cwd=OUT,
                        capture_output=True, text=True)
     (OUT / f"{name}.log").write_text(r.stdout + r.stderr)
@@ -81,8 +84,8 @@ VT IT 0 0.4
 V0 I0 0 0.6
 V1 I1 0 0.6
 XB PW PWN SEL SELN CH CHN SW SWN VDD VSS LPI IT I1 I0 VCX LPI REYTEMP_BIAS
-.ic v(vcx)=0.7 v(xb.vr1)=0.7 v(lpi)=0.7
-Bx nx 0 V = ln(i(VT)*1e6)-ln(v(vcx))
+.nodeset v(vcx)=0.7 v(xb.vr1)=0.7 v(lpi)=0.7
+Bx nx 0 V = ln(abs(i(VT))*1e6+1e-6)-ln(abs(v(vcx))+1e-6)
 VAC dum 0 dc 0 ac 1
 RAC dum 0 1
 .control

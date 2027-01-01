@@ -32,6 +32,17 @@ frequency. Four pins let the MCU choose what is measured, and how.
 All pins are static during a measurement. Change one, wait 2 us, and measure
 again.
 
+## The amplifier
+
+The amplifier in the bandgap is a current mirror OTA. `CHOP` swaps its inputs, and
+at the same time which of the two output branches drives the mirror at the top, so
+the polarity stays. To the right is the bias of the cascodes, which follows the tail
+current.
+
+![](media/reytemp_ota.svg)
+
+The figure leaves out bulks, power down and what is there for the layout.
+
 ## The bitstream
 
 The phase of the oscillator is the integral of the frequency. The sampler takes
@@ -79,10 +90,10 @@ state hardly helps. Many short ones do, with all the states in turn. See
 
 | Measurement | Time [ms] | Energy [nJ] | Noise [mK rms] |
 |:--|--:|--:|--:|
-| One state, $f_b$ kept from before | 0.032 | 5 | 194 |
-| CHOP and SWAP, $f_b$ kept from before | 0.128 | 20 | 48 |
-| All eight states | 0.256 | 50 | 46 |
-| All eight states, 16 times | 4.1 | 796 | 21 |
+| One state, $f_b$ kept from before | 0.032 | 5 | 211 |
+| CHOP and SWAP, $f_b$ kept from before | 0.128 | 20 | 51 |
+| All eight states | 0.256 | 49 | 49 |
+| All eight states, 16 times | 4.1 | 785 | 21 |
 
 ![](sim/REYTEMP_BIAS/noise.svg)
 
@@ -96,6 +107,7 @@ eight states now and then, and use the difference to correct the short ones.
 | What | Where |
 |:--|:--|
 | Schematics | `design/REY_TEMP_SKY130A/`, drawn by `py/gen_sch.py` |
+| Figures the schematics are made from | `tikz/` |
 | Verilog model | `design/REY_TEMP_SKY130A/REY_TEMP.v` |
 | What the MCU does | `py/rey_temp.py` |
 | State machine, and its LibreLane setup | `rtl/` |

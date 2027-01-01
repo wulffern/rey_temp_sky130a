@@ -117,10 +117,56 @@ tile.
 
 ## Next
 
-1. Corners and mismatch on the extracted layout, with sf at 1.7 V and -40 C.
-2. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
+**The layout does not match the schematic since 2027-01-01**, so LVS of
+`REYTEMP_OTA`, `REYTEMP_BIAS`, `REY_TEMP` and the tile fails. The last commit where
+all of it is clean is `8bb44ae`.
+
+1. **Layout of the new amplifier and its compensation:**
+   - `REYTEMP_OTA`: `xp_in_a` and `xp_in_b` have two units each and not four. Two
+     places in each of the columns `pair_a` and `pair_b` are free: fill, or both
+     halves in one column. The block must stay 80 um wide, as the oscillator stands on
+     its last ring.
+   - `REYTEMP_RES`: `xr_z` takes the places of the two dummies `xr_dum`, from LPI to
+     LPZ. The upper plates of `xc_lpa` go to LPZ.
+   - `REYTEMP_BIAS`: `xc_lpb` to LPZ, and `xc_vdb`, nine capacitors on VD2, above the
+     bipolars. Look first at what is on met3 and met4 there.
+2. `make pm VIEW=Lay` in `sim/REYTEMP_BIAS`: at least 45 degrees in all corners. Keep
+   the wires of VR1, GA and GB short, 50 fF on one of them takes 5 degrees.
+3. The tile again: DRC, LVS, antenna, precheck, and `sim/TILE_CLOCK/clock.py`.
+4. Corners and mismatch on the extracted layout, with sf at 1.7 V and -40 C.
+5. Refit `K` and `POLY` in `py/rey_temp.py` from the extracted typical run, and
    put the new numbers in the README.
-3. The `tapeout` repository, with `info.yaml`, `project.v` and the documentation.
+6. The other schematics from figures, see below: BIAS, CMP, OSC, SD, REY_TEMP.
+7. The `tapeout` repository, with `info.yaml`, `project.v` and the documentation.
+   The pins are in the README.
+
+## The phase margin of the bandgap loop
+
+It was 31 degrees at worst in the extracted layout: fast R and C, 125 C, SEL_REF
+high. `sim/REYTEMP_BIAS/pm.py` has all 126 corners. What takes the phase is the gate
+capacitance of the input pair on VR1, after the 92 kohm of R1, and with SEL_REF high
+also R2 with the capacitor on VD2. The schematic with the capacitance of the layout:
+
+| | SEL_REF low | SEL_REF high |
+|:--|--:|--:|
+| Before | 36.8 | 31.1 |
+| Input pair of 2 units and not 4 on each side | 48.2 | 37.3 |
+| and `xr_z`, a zero from 31 kohm in series with the 11 capacitors on LPI | 56.7 | 44.9 |
+| and 9 more capacitors on VD2 | 57.4 | 50.2 |
+
+In all corners 49.8 degrees, and 16 dB of gain margin. More capacitance on LPI alone
+gives 0.7 degrees for 50 fF. The noise of one state goes from 194 to 211 mK.
+
+## Schematics from figures
+
+`tikz/<cell>.tex` is a cictikz figure, and `py/tikzsch.py` puts every transistor and
+wire in the same place in the xschem schematic. cictikz finds the nets. A table in
+`py/gen_sch.py` says which transistors a symbol in the figure stands for. Bulks, power
+down, dummies and taps are not in the figure, but in the lower part of the sheet.
+
+`REYTEMP_OTA` is made this way. To convert a cell: draw the figure, keep the names of
+the instances, and compare the netlist before and after, which must be the same. For
+the README: `cictikz render tikz/<cell>.tex --wrap --svg`.
 
 ## Power down
 
@@ -178,7 +224,6 @@ The README still has the numbers from before that.
 
 - Typical: +-0.05 C, and 0.11 C at most when calibrated at 25 C.
 - 15 mismatch samples: -1.3 to +2.8 C calibrated at 25 C, with CHOP and SWAP.
-- Phase margin: 41 degrees in typical and 37 in the worst corner.
 - **Not to be trusted yet:** the corner sf at 1.7 V and -40 C, where no control
   signal ever moved in the simulator. The circuit is not the cause. Run it
   again, with a largest time step if needed.
@@ -204,8 +249,6 @@ wires between the rows take four tracks.
 
 ## Open
 
-- **Phase margin with SEL_REF high** is low, see above. The transients settle, but
-  more capacitance on VD2 would help, if there is room.
 - **Clock coupling** is simulated on the extracted tile at one point only: typical,
   25 C, SEL_REF low, 16 MHz, 4.5 us. On silicon, measure with two clock frequencies:
   `fa/fb` must not change.

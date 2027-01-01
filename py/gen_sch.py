@@ -15,11 +15,13 @@ from pathlib import Path
 
 import click
 from cicpy.eda.schgen import Sheet, bus, RIGHT, LEFT
+from tikzsch import Device, Figure
 
 log = logging.getLogger("gen_sch")
 
 LIB = "REY_TEMP_SKY130A"
 DESIGN = Path(__file__).resolve().parent.parent / "design"
+TIKZ = DESIGN.parent / "tikz"
 PDK = Path(os.environ["PDK_ROOT"]) / "sky130A/libs.tech/xschem"
 SEARCH = [str(DESIGN), str(PDK)]
 
@@ -30,11 +32,14 @@ NR2 = 18        # added below R1 when SEL_REF is high, V_C stands over R1 + R2
 NC_LPI = 11     # compensation of the bandgap loop, and
 NC_VO = 5       # these, which are in the amplifier
 NC_VCP = 3      # cascode bias
-NC_VD2 = 24     # keeps the loop stable when SEL_REF is high
+NC_VD2 = 24     # keeps the loop stable when SEL_REF is high, above the resistors,
+NC_VD2B = 9     # and above the bipolars
+NRZ = 2         # in series with NC_LPI: a zero above the unity gain frequency
 NC_OSC = 5      # timing capacitor, one for each half period
 #- Transistors
 NMIR = 8        # mirror ratio, and number of bipolars in Q2
-NIN = 4         # units on each side of the OTA input pair
+NIN = 2         # units on each side of the OTA input pair. Its gate capacitance is
+                # on VR1, after the 92 kohm of R1, and takes phase from the loop
 
 A, T = "REY_ATR_SKY130A/REYATR_", "REY_TR_SKY130A/REYTR_"
 VDD, VSS = "VDD_1V8", "VSS"
@@ -96,57 +101,62 @@ def ota():
     s = Sheet("REYTEMP_OTA", OTA, SEARCH,
               "REYTEMP_OTA: current mirror OTA with choppers. CHOP swaps the "
               "two halves, the polarity from VIP to VO stays")
-    y = -560
-    s.text("Input chopper", -1400, y - 150)
-    switches(s, "xn_chi", -1300, y, [
+    P, PL, N = A + "PCH_11C5F0.sym", A + "LVT_PCH_11C5F0.sym", A + "NCH_4C5F0.sym"
+    dev = lambda ref, name, n=1, **pins: Device(ref, bus(name, n), pins)
+    pair = lambda name, n=1: dev(PL, name, n, B=VDD)
+    load = lambda name, n=1: dev(N, name, n, B=VSS)
+    fig = Figure(TIKZ / "reytemp_ota.tex", origin=(-600, 220),
+                 nets={"V_IP": "VIP", "V_IN": "VIN", "G_A": "GA", "G_B": "GB",
+                       "V_TAIL": "VTAIL", "V_O": "VO", "V_CP": "VCP",
+                       "V_BP": "VBP"},
+                 names={"DA": ("M1", "drain"), "DB": ("M2", "drain"),
+                        "OA": ("M5", "drain"), "OB": ("M6", "drain"),
+                        "D3": ("M11", "drain")})
+    fig.draw(s, {
+        "M1": pair("xp_in_a", NIN), "M2": pair("xp_in_b", NIN),
+        "M3": load("xn_mir_a", 4), "M4": load("xn_mir_b", 4),
+        "M5": load("xn_out1"), "M6": load("xn_out2"),
+        "M7": dev(P, "xp_out1", B=VDD), "M8": dev(P, "xp_out2", B=VDD),
+        "M9": pair("xp_in_c1"), "M10": pair("xp_in_c2"),
+        "M11": load("xn_cbd1"), "M12": load("xn_cb", 3),
+        "M13": dev(A + "PCH_4C1F2.sym", "xp_cb", 6, B=VDD,
+                   S=VDD + ",CB[1:5]", D="CB[1:5],VCP"),
+        "$5C$": dev(A + "CAPX1.sym", "xc_vo", NC_VO),
+        "$3C$": dev(A + "CAPX1.sym", "xc_vcp", NC_VCP)})
+    fig.box(s, (-9, 2.4), (-7.4, 4), "xn_chi")
+    fig.box(s, (8.6, 5), (10.2, 6.6), "xn_cho")
+
+    y = 640
+    s.text("What the figure leaves out", -1400, y - 130, 0.5)
+    part = lambda x, t: s.text(t, x, y - 60)
+    x = -1400
+    part(x, "Input chopper")
+    switches(s, "xn_chi", x + 60, y + 90, [
         ("VIN", "GA", "CHOP_N"), ("VIP", "GB", "CHOP_N"),
         ("VIP", "GA", "CHOP"), ("VIN", "GB", "CHOP")])
-    x = -700
-    s.text("Input pair and loads", x - 60, y - 150)
-    pch(s, "11C5F0", "xp_in_a", x, y, "GA", "VTAIL", "DA", NIN, True)
-    pch(s, "11C5F0", "xp_in_b", x + 240, y, "GB", "VTAIL", "DB", NIN, True)
-    nch(s, "4C5F0", "xn_mir_a", x, y + 210, "DA", "DA", n=4)
-    nch(s, "4C5F0", "xn_mir_b", x + 240, y + 210, "DB", "DB", n=4)
-    nch(s, "4C5F0", "xn_off1", x, y + 420, "PWRUP_N_1V8", "DA")
-    nch(s, "4C5F0", "xn_off2", x + 240, y + 420, "PWRUP_N_1V8", "DB")
-    x = -120
-    s.text("Output branches", x - 60, y - 150)
-    pch(s, "11C5F0", "xp_out1", x, y, "VBP", VDD, "OA")
-    pch(s, "11C5F0", "xp_out2", x + 240, y, "VBP", VDD, "OB")
-    nch(s, "4C5F0", "xn_out1", x, y + 210, "DA", "OA")
-    nch(s, "4C5F0", "xn_out2", x + 240, y + 210, "DB", "OB")
-    pch(s, "11C5F0", "xp_pwr2", x, y + 430, "PWRUP_1V8", VDD, "VBP")
-    pch(s, "11C5F0", "xp_pwr3", x + 240, y + 430, "PWRUP_1V8", VDD, "VO")
-    x = 420
-    s.text("Output chopper", x, y - 150)
-    switches(s, "xn_cho", x + 60, y, [
+    x += 560
+    part(x, "Output chopper")
+    switches(s, "xn_cho", x + 60, y + 90, [
         ("OA", "VBP", "CHOP_N"), ("OB", "VO", "CHOP_N"),
         ("OA", "VO", "CHOP"), ("OB", "VBP", "CHOP")])
-    x = 1000
-    s.text("Cascode bias", x + 70, y - 150)
-    s.inst(A + "PCH_4C1F2.sym", bus("xp_cb", 6), x, y, G="VCP", B=VDD,
-           S=VDD + ",CB[1:5]", D="CB[1:5],VCP")
-    nch(s, "4C5F0", "xn_cb", x, y + 230, "D3", "VCP", n=3)
-    pch(s, "11C5F0", "xp_pwr4", x + 240, y, "PWRUP_1V8", VDD, "VCP")
-    pch(s, "11C5F0", "xp_in_c1", x, y + 440, "GA", "VTAIL", "D3", 1, True)
-    pch(s, "11C5F0", "xp_in_c2", x + 240, y + 440, "GB", "VTAIL", "D3", 1, True)
-    nch(s, "4C5F0", "xn_cbd1", x, y + 650, "D3", "D3")
-    nch(s, "4C5F0", "xn_off3", x + 240, y + 650, "PWRUP_N_1V8", "D3")
-    s.text("Fill, for the layout grid", x - 1060, y + 600)
-    nch(s, "4C5F0", "xfill_n2b_0", x - 1000, y + 700, VSS, VSS)
-    s.text("Holds the inputs in power down", x - 1000, y + 860)
-    nch(s, "4C5F0", "xn_off4", x - 940, y + 1000, "PWRUP_N_1V8", "VIN")
-    nch(s, "4C5F0", "xn_off5", x - 700, y + 1000, "PWRUP_N_1V8", "VIP")
-    s.text("Taps below the capacitors", x - 460, y + 600)
-    taps(s, "xtap_a", x - 360, y + 700, 17)
-    taps(s, "xtap_b", x - 120, y + 700, 17)
-    s.text("Always off: a drain on the gates of the pair", x - 1880, y + 1000)
-    pch(s, "2C5F0", "xp_tie1", x - 1700, y + 1150, VDD, VDD, "GA")
-    pch(s, "2C5F0", "xp_tie2", x - 1440, y + 1150, VDD, VDD, "GB")
-    pch(s, "11C5F0", "xfill_p_d", x - 1100, y + 1150, VDD, VDD, VDD, 5)
-    s.text("Compensation", x - 1880, y + 600)
-    cap(s, "xc_vo", x - 1700, y + 760, VDD, "VO", NC_VO)
-    cap(s, "xc_vcp", x - 1440, y + 760, VDD, "VCP", NC_VCP)
+    x += 560
+    part(x, "Power down")
+    for k, d in enumerate(("DA", "DB", "D3", "VIN", "VIP")):
+        nch(s, "4C5F0", f"xn_off{k + 1}", x + 60 + 270*(k % 3), y + 90 + 190*(k//3),
+            "PWRUP_N_1V8", d)
+    for k, d in enumerate(("VBP", "VO", "VCP")):
+        pch(s, "11C5F0", f"xp_pwr{k + 2}", x + 60 + 270*k, y + 500, "PWRUP_1V8",
+            VDD, d)
+    x += 900
+    part(x, "Always off: a drain on the gates of the pair")
+    pch(s, "2C5F0", "xp_tie1", x + 60, y + 90, VDD, VDD, "GA")
+    pch(s, "2C5F0", "xp_tie2", x + 300, y + 90, VDD, VDD, "GB")
+    x += 760
+    part(x, "Fill and taps, for the layout")
+    nch(s, "4C5F0", "xfill_n2b_0", x + 60, y + 90, VSS, VSS)
+    pch(s, "11C5F0", "xfill_p_d", x + 300, y + 90, VDD, VDD, VDD, 5)
+    taps(s, "xtap_a", x + 60, y + 320, 17)
+    taps(s, "xtap_b", x + 300, y + 320, 17)
     return s
 
 
@@ -207,8 +217,7 @@ def bias():
          VB2="VB2", VSS=VSS)
     string(s, "xr_one", x + 520, y + 430, "VR1", "VD2", "RA", NR1)
     string(s, "xr_two", x + 520, y + 560, "VD2", "RB0", "RB", NR2)
-    s.inst(A + "RES_36C2F0.sym", bus("xr_dum", 2), x + 520, y + 690, B=VSS,
-           P=VSS, N=VSS)
+    string(s, "xr_z", x + 520, y + 690, "LPI", "LPZ", "RZ", NRZ)
     nch(s, "4C5F0", "xn_su0", x + 900, y + 430, "VR1", "VR1", "VD2")
     x = -200
     s.text("Amplifier", x - 60, y - 150)
@@ -241,12 +250,13 @@ def bias():
     pch(s, "2C5F0", "xfill_start", x + 2240, y + 250, VDD, VDD, VDD, 3)
     s.text("Compensation", x - 60, y + 400)
     #- the first ones are above the resistors
-    cap(s, "xc_lpa", x + 40, y + 540, VDD, "LPI", 8)
-    cap(s, "xc_lpb", x + 40, y + 700, VDD, "LPI", NC_LPI - 8)
+    cap(s, "xc_lpa", x + 40, y + 540, VDD, "LPZ", 8)
+    cap(s, "xc_lpb", x + 40, y + 700, VDD, "LPZ", NC_LPI - 8)
     taps(s, "xtap_c", x + 600, y + 700, 16)
     cell(s, "REYTEMP_TAPPD", "xtap_vsu", x + 860, y + 700, D="VSU",
          G="PWRUP_N_1V8", **{VDD: VDD, VSS: VSS})
     cap(s, "xc_vdt", x + 300, y + 540, VSS, "VD2", NC_VD2)
+    cap(s, "xc_vdb", x + 300, y + 860, VSS, "VD2", NC_VD2B)
     return s
 
 
